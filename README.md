@@ -21,14 +21,17 @@ clean, editorial dark design.
   hamburger navigation on mobile.
 - **Design system:** CSS custom properties for colors and typography
   (Fraunces, Instrument Sans, Spline Sans Mono), consistent across components.
-- **3D signature piece:** A self-contained WebGL crystal cube rendered with
-  Three.js (no external assets).
+- **3D signature piece:** A WebGL cube rendered with Three.js, loaded only once
+  the page is idle so it never delays first paint.
+- **Prerendered:** The page ships as static HTML and is hydrated by React, so
+  search engines and AI agents can read it without running JavaScript.
+- **Agent-friendly:** `llms.txt`, schema.org JSON-LD, semantic landmarks.
 - **Motion that respects users:** staggered load-in, scroll reveals, and a
   subtle cursor glow - all disabled under `prefers-reduced-motion`.
 - **Component-Based Architecture:** Built with reusable React components.
 - **Optimized Build:** Fast development and production builds.
-- **Automated Quality Checks:** Formatting, linting, and testing steps are
-  enforced via GitHub Actions.
+- **Lighthouse 100s:** Performance, Accessibility, Best Practices, SEO and
+  Agentic Browsing on both mobile and desktop.
 
 ## Installation
 
@@ -36,7 +39,7 @@ clean, editorial dark design.
 
    ```bash
    git clone https://github.com/IagoPorto/portfolio.git
-   cd portfolio
+   cd portfolio/portfolio
    ```
 
 2. **Install Dependencies**:
@@ -56,20 +59,15 @@ The following commands are available:
 
 | Command	| Description|
 |-----------|------------|
+| npm run dev	| Start the development server|
+| npm run build	| Production build with prerendered HTML in `dist/`|
+| npm run preview	| Serve the production build locally|
+| npm test	| Run the test suite|
 | npm run format:check	| Check code formatting with Prettier|
 | npm run format:fix	| Automatically fix code formatting|
 | npm run lint:check	| Check code for linting errors|
 | npm run lint:fix	| Automatically fix linting issues|
 | npm run test:coverage	| Run tests and display code coverage report|
-
-## Continuous Integration
-GitHub Actions are configured to run automatically on each Pull Request. These steps include:
-
-- format:check
-- lint:check
-- test:coverage
-
-This ensures that all code contributions meet the project's standards before being merged.
 
 ## Disclaimer
 This code is provided as-is, without any warranties or guarantees. Use it at your own risk.
