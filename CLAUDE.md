@@ -1,0 +1,68 @@
+# CLAUDE.md
+
+Personal portfolio of Iago Porto: a single-page React 19 + Vite site served from
+GitHub Pages at https://iagoporto.github.io/portfolio/.
+
+## Layout
+
+The app lives in `portfolio/`, not the repo root. Run every npm command from there.
+
+```
+portfolio/
+  index.html               SEO/OG meta, JSON-LD, font loading, <!--app-html--> placeholder
+  src/main.jsx             hydrates prerendered HTML (createRoot fallback in dev)
+  src/entry-server.jsx     SSR entry used only by the prerender step
+  src/App.jsx              layout: <aside> (intro, menu, globe, contacts) + <main>
+  src/components/          one component per file, CSS next to it
+  src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
+  src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
+  scripts/prerender.js     injects SSR markup into dist/index.html
+  scripts/obj-to-bin.js    converts an OBJ model into public/3D/cube.bin
+  public/                  copied as-is: llms.txt, robots.txt, sitemap.xml, resume.pdf, 3D/
+```
+
+## Commands (in `portfolio/`)
+
+- `npm run dev`: dev server (client-only rendering, no prerender)
+- `npm run build`: client build, SSR build, then prerender into `dist/index.html`
+- `npm run preview`: serve `dist/` at http://localhost:4173/portfolio/
+- `npm test`: Vitest (jsdom)
+- `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
+
+Before committing, run `npm test`, `npm run lint:check` and `npm run format:check`.
+There is no CI in the repo, so nothing else will catch failures.
+
+## Rules that are easy to break
+
+- **Base path is `/portfolio/`.** Use `import.meta.env.BASE_URL` (or a literal
+  `/portfolio/...`) for public assets; a bare `/foo` 404s on GitHub Pages.
+- **Markup must render identically on server and client.** The page is
+  prerendered and hydrated: no `window`, `document`, `Date.now()` or random
+  values during render. Put browser-only work in `useEffect`.
+- **Keep the 3D globe off the critical path.** `Globe3D` renders an empty,
+  fixed-size container and imports `globeScene.js` (and three.js) only after
+  `load` + `requestIdleCallback`. Do not import `three` anywhere else.
+- **The hero text is the LCP element.** Do not fade `.presentation` in from
+  `opacity: 0`; it only slides.
+- **Content must stay visible without JS.** Scroll-reveal hiding is scoped to
+  `.js .reveal`; the `js` class is set by an inline script in `index.html`.
+- **The 3D model is pre-baked.** To change it, run
+  `node scripts/obj-to-bin.js <model.obj> public/3D/cube.bin [scale]`.
+- **Keep agent/SEO files in sync with content.** When experience, projects or
+  contact details change, update `public/llms.txt`, the JSON-LD in
+  `index.html`, and `lastmod` in `public/sitemap.xml`.
+- ESLint enforces `no-magic-numbers` (warn): use named constants.
+- ESLint stays on v9 until `eslint-plugin-react` supports v10.
+
+## Quality bar
+
+Lighthouse (mobile and desktop) scores 100 in Performance, Accessibility, Best
+Practices, SEO and Agentic Browsing. Check against a production build:
+
+```bash
+npm run build && npm run preview
+npx lighthouse http://localhost:4173/portfolio/ --view
+```
+
+Project-specific skills for accessibility, SEO and frontend design are in
+`.agents/skills/`.
