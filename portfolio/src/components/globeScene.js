@@ -1,10 +1,10 @@
 import {
-  AmbientLight,
   BufferAttribute,
   BufferGeometry,
-  DirectionalLight,
+  Color,
+  Fog,
   Mesh,
-  MeshStandardMaterial,
+  MeshBasicMaterial,
   PerspectiveCamera,
   Scene,
   WebGLRenderer,
@@ -14,13 +14,14 @@ const CAMERA_FOV = 75;
 const CAMERA_NEAR = 0.1;
 const CAMERA_FAR = 1000;
 const CAMERA_INITIAL_Z = 5;
-const CAMERA_DISTANCE_FACTOR = 7;
+const CAMERA_DISTANCE_FACTOR = 5;
 
-const LIGHT_COLOR = 0xf8cdc6;
-const LIGHT_INTENSITY = 1;
-const MODEL_COLOR = 0x9ec1cc;
-const MODEL_METALNESS = 0.9;
-const MODEL_ROUGHNESS = 0.1;
+// Fallbacks for the page's --accent / --bg custom properties.
+const FALLBACK_ACCENT = "#f8cdc6";
+const FALLBACK_BG = "#101112";
+// Lines behind the duck fade into the background, like a vector display.
+const FOG_NEAR_OFFSET = -2;
+const FOG_FAR_OFFSET = 9;
 const MAX_PIXEL_RATIO = 2;
 const HEADER_BYTES = 8;
 const XYZ = 3;
@@ -73,19 +74,19 @@ export function mountGlobe(container, speedRef) {
   renderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO),
   );
-  renderer.setClearColor(LIGHT_COLOR, 0);
+  renderer.setClearColor(0x000000, 0);
   renderer.domElement.setAttribute("aria-hidden", "true");
   container.appendChild(renderer.domElement);
 
-  scene.add(new AmbientLight(LIGHT_COLOR, LIGHT_INTENSITY));
-  const directional = new DirectionalLight(LIGHT_COLOR, LIGHT_INTENSITY);
-  directional.position.set(1, 1, 1);
-  scene.add(directional);
+  const cssVar = (name, fallback) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
+    fallback;
+  const fog = new Fog(new Color(cssVar("--bg", FALLBACK_BG)), 0, 1);
+  scene.fog = fog;
 
-  const material = new MeshStandardMaterial({
-    color: MODEL_COLOR,
-    metalness: MODEL_METALNESS,
-    roughness: MODEL_ROUGHNESS,
+  // Unlit, flat neon lines in the page's accent pink.
+  const material = new MeshBasicMaterial({
+    color: new Color(cssVar("--accent", FALLBACK_ACCENT)),
   });
 
   let model = null;
@@ -144,6 +145,8 @@ export function mountGlobe(container, speedRef) {
       CAMERA_DISTANCE_FACTOR * (CAMERA_FAR / width),
     );
     camera.updateProjectionMatrix();
+    fog.near = camera.position.z + FOG_NEAR_OFFSET;
+    fog.far = camera.position.z + FOG_FAR_OFFSET;
     renderer.setSize(width, height);
     render();
   };

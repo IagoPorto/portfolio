@@ -149,6 +149,7 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: clamp(1.75rem, 5vh, 3rem);
 }
 
 .right-section {

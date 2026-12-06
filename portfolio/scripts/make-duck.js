@@ -1,8 +1,9 @@
 // Generates the rubber duck shown in the sidebar (public/3D/duck.bin).
 //
-// Same idea as the original cube: a shape drawn only with thin metallic line
-// loops. The duck is defined as a signed distance field, sliced horizontally,
-// and every contour of every slice becomes a thin closed tube.
+// Same idea as the original cube: a shape drawn only with thin line loops,
+// here as an 80s vector-display wireframe. The duck is a signed distance
+// field, sliced by horizontal planes (rings) and by vertical planes around its
+// axis (meridians); every contour becomes a thin closed tube.
 //
 // Usage: node scripts/make-duck.js [output.bin]
 /* eslint-disable no-magic-numbers -- shape parameters are the content here */
@@ -15,15 +16,21 @@ const output = process.argv[2] ?? "public/3D/duck.bin";
 // ---- Shape (model units, y up, beak towards +x) ---------------------------
 
 const BOTTOM = -0.5; // flat bottom, the duck floats
-const SLICES = 26;
 const TOP = 1.66;
 const GRID = 0.025;
-const BOUNDS = { x: [-1.7, 1.8], z: [-1.1, 1.1] };
+const BOUNDS = { x: [-1.7, 1.8], y: [BOTTOM - 0.1, TOP + 0.1], z: [-1.1, 1.1] };
+
+// Wireframe: horizontal rings (latitudes) plus vertical planes rotating
+// around the body's axis (meridians), like an 80s vector-display model.
+const RINGS = 22;
+const MERIDIANS = 12;
+const MERIDIAN_AXIS_X = 0.15;
+const MERIDIAN_REACH = 1.9;
 
 /** World size: matches the old cube, about 13 units across. */
 const SCALE = 4.4;
-const TUBE_RADIUS = 0.05; // world units
-const TUBE_SIDES = 5;
+const TUBE_RADIUS = 0.04; // world units
+const TUBE_SIDES = 4;
 const EYE_RADIUS = 0.075;
 
 const length3 = (x, y, z) => Math.hypot(x, y, z);
@@ -72,18 +79,22 @@ function walkLoops(links, points) {
   return loops;
 }
 
-// ---- Marching squares: contours of one horizontal slice ------------------
+// ---- Marching squares: contours of the duck on one plane ----------------
 
-function sliceContours(y) {
-  const [x0, x1] = BOUNDS.x;
-  const [z0, z1] = BOUNDS.z;
+/**
+ * @param {(u: number, v: number) => number[]} toPoint plane coords -> xyz
+ * @param {number[]} uRange
+ * @param {number[]} vRange
+ * @returns {number[][][]} closed loops of xyz points
+ */
+function sliceContours(toPoint, [x0, x1], [z0, z1]) {
   const nx = Math.ceil((x1 - x0) / GRID);
   const nz = Math.ceil((z1 - z0) / GRID);
   const value = [];
   for (let i = 0; i <= nx; i += 1) {
     value.push([]);
     for (let j = 0; j <= nz; j += 1) {
-      value[i].push(duck([x0 + i * GRID, y, z0 + j * GRID]));
+      value[i].push(duck(toPoint(x0 + i * GRID, z0 + j * GRID)));
     }
   }
 
@@ -95,11 +106,10 @@ function sliceContours(y) {
       const [i2, j2] = horizontal ? [i + 1, j] : [i, j + 1];
       const a = value[i][j];
       const t = a / (a - value[i2][j2]);
-      points.set(key, [
-        x0 + (i + (i2 - i) * t) * GRID,
-        y,
-        z0 + (j + (j2 - j) * t) * GRID,
-      ]);
+      points.set(
+        key,
+        toPoint(x0 + (i + (i2 - i) * t) * GRID, z0 + (j + (j2 - j) * t) * GRID),
+      );
     }
     return key;
   };
@@ -144,22 +154,36 @@ const toWorld = ([x, y, z]) =>
     (z - center[2]) * SCALE,
   );
 
+const loops = [];
+for (let s = 0; s < RINGS; s += 1) {
+  // Offset by half a step so no ring sits exactly on the flat bottom.
+  const y = BOTTOM + ((s + 0.5) * (TOP - BOTTOM)) / RINGS;
+  loops.push(...sliceContours((u, v) => [u, y, v], BOUNDS.x, BOUNDS.z));
+}
+for (let m = 0; m < MERIDIANS; m += 1) {
+  const angle = (m * Math.PI) / MERIDIANS;
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  loops.push(
+    ...sliceContours(
+      (u, v) => [MERIDIAN_AXIS_X + u * cos, v, u * sin],
+      [-MERIDIAN_REACH, MERIDIAN_REACH],
+      BOUNDS.y,
+    ),
+  );
+}
+
 const geometries = [];
-for (let s = 0; s < SLICES; s += 1) {
-  // Offset by half a step so no slice sits exactly on the flat bottom.
-  const y = BOTTOM + ((s + 0.5) * (TOP - BOTTOM)) / SLICES;
-  for (const loop of sliceContours(y)) {
-    const step = Math.max(1, Math.floor(loop.length / 90));
-    const curve = new CatmullRomCurve3(
-      loop.filter((_, i) => i % step === 0).map(toWorld),
-      true,
-      "centripetal",
-    );
-    const segments = Math.max(20, Math.round(curve.getLength() * 4));
-    geometries.push(
-      new TubeGeometry(curve, segments, TUBE_RADIUS, TUBE_SIDES, true),
-    );
-  }
+for (const loop of loops) {
+  const step = Math.max(1, Math.floor(loop.length / 90));
+  const curve = new CatmullRomCurve3(
+    loop.filter((_, i) => i % step === 0).map(toWorld),
+    true,
+    "centripetal",
+  );
+  const segments = Math.max(20, Math.round(curve.getLength() * 3));
+  geometries.push(
+    new TubeGeometry(curve, segments, TUBE_RADIUS, TUBE_SIDES, true),
+  );
 }
 
 // Two small solid eyes, so it reads as a duck from every side.
