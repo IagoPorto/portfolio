@@ -23,7 +23,8 @@ const DESKTOP_QUERY = "(min-width: 769px)"; // same breakpoint as App.css
 // the zoom never crops it in a narrow container.
 const MODEL_SPAN = 15;
 const FIT_MARGIN = 1.15;
-const DEG_TO_RAD = Math.PI / 180;
+const HALF_TURN_DEG = 180;
+const DEG_TO_RAD = Math.PI / HALF_TURN_DEG;
 const HALF = 2;
 
 // Fallbacks for the page's --accent / --bg custom properties.
