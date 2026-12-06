@@ -70,6 +70,18 @@ The following commands are available:
 | npm run lint:fix	| Automatically fix linting issues|
 | npm run test:coverage	| Run tests and display code coverage report|
 
+## Continuous Integration and Deployment
+
+GitHub Actions run on every pull request and push to `master`:
+
+- format:check
+- lint:check
+- test:coverage
+
+When all three pass on a push to `master`, the site is built (with
+prerendered HTML) and deployed to the `gh-pages` branch, which GitHub Pages
+serves at https://iagoporto.github.io/portfolio/.
+
 ## Disclaimer
 This code is provided as-is, without any warranties or guarantees. Use it at your own risk.
 
