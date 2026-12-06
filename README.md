@@ -21,7 +21,8 @@ clean, editorial dark design.
   hamburger navigation on mobile.
 - **Design system:** CSS custom properties for colors and typography
   (Fraunces, Instrument Sans, Spline Sans Mono), consistent across components.
-- **3D signature piece:** A WebGL cube rendered with Three.js, loaded only once
+- **3D signature piece:** A rubber duck (every programmer needs one) drawn as a
+  glowing pink 80s wireframe in Three.js, loaded only once
   the page is idle so it never delays first paint.
 - **Prerendered:** The page ships as static HTML and is hydrated by React, so
   search engines and AI agents can read it without running JavaScript.

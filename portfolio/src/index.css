@@ -176,3 +176,24 @@ h3 {
   min-height: 300px;
   contain: strict;
 }
+
+/* 80s vector-display glow around the wireframe duck */
+.globe canvas {
+  filter: drop-shadow(0 0 3px var(--accent))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+/* Desktop sidebar: the duck takes whatever height is left, so the menu keeps
+   its distance from the intro on short screens. Its (transparent) canvas also
+   reaches into the empty gaps above and below and out to the sidebar edges:
+   the duck is always fitted well inside the canvas (see fitCamera), so it
+   gets bigger without crowding the menu or the icons. */
+@media (min-width: 769px) {
+  .left-section .globe {
+    flex: 1 1 0;
+    width: auto;
+    height: auto;
+    min-height: 180px;
+    margin: calc(-1 * var(--sidebar-gap)) calc(-1 * var(--sidebar-pad-x));
+  }
+}
