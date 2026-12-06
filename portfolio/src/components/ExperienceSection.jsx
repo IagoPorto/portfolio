@@ -7,14 +7,27 @@ export function ExperienceSection() {
       <h2 className="section-title">Experience</h2>
 
       <Experience
+        position="Software Engineer"
+        companyName="BlueAtlantIQ"
+        companyUrl="https://www.hermasa.com/"
+        initDate="November 2026"
+        finalDate="Present"
+        details={[
+          "Joined BlueAtlantIQ, the new data and AI company of the Hermasa group (Vigo), which builds digital solutions for canning plants on top of Hermasa's canning machinery.",
+          "Develop TunaView, the platform that monitors productivity and yield across tuna processing lines in real time.",
+          "Build the Blue Edge agent, the software that runs at the edge, inside the canning plants, right next to the production lines.",
+        ]}
+      />
+
+      <Experience
         position="Software Engineer &amp; Product Owner"
         companyName="Technica Engineering Spain"
         companyUrl="https://www.technica-engineering.de/"
         initDate="August 2026"
-        finalDate="Present"
+        finalDate="October 2026"
         details={[
-          "Own the product backlog: write and refine user stories, prioritize by business value, and plan sprints that keep the team shipping.",
-          "Align stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
+          "Owned the product backlog: wrote and refined user stories, prioritized by business value, and planned sprints that kept the team shipping.",
+          "Aligned stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
           "Facilitated Agile ceremonies, sprint planning, and code reviews, keeping the team aligned and shipping value instead of Jira tickets.",
           "Built a test harness that automates vehicle test setups, so engineers run scenarios without manual wiring or configuration.",
           "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to the team's internal tooling.",
