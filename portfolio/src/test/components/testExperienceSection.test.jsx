@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import { ExperienceSection } from "../../components/ExperienceSection";
 
 const headingLevel = 2;
-const headingLevel3 = 3; // Assuming the heading level is 2 for the section title
+const headingLevel3 = 3; // job titles
+const jobCount = 4;
 
 describe("ExperienceSection", () => {
   it("renders the section with a proper heading", () => {
@@ -16,13 +17,14 @@ describe("ExperienceSection", () => {
     expect(heading).toBeInTheDocument();
   });
 
-  it("renders three experience entries", () => {
+  it("renders four experience entries, current job first", () => {
     render(<ExperienceSection />);
 
     const jobHeadings = screen.getAllByRole("heading", {
       level: headingLevel3,
     });
-    expect(jobHeadings).toHaveLength(3);
+    expect(jobHeadings).toHaveLength(jobCount);
+    expect(jobHeadings[0]).toHaveTextContent(/BlueAtlantIQ/);
 
     expect(screen.getAllByText("Technica Engineering Spain")).toHaveLength(2);
     expect(screen.getByText("Imatia Innovation")).toBeInTheDocument();
@@ -49,8 +51,8 @@ describe("ExperienceSection", () => {
     render(<ExperienceSection />);
 
     const poDetails = [
-      "Own the product backlog: write and refine user stories, prioritize by business value, and plan sprints that keep the team shipping.",
-      "Align stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
+      "Owned the product backlog: wrote and refined user stories, prioritized by business value, and planned sprints that kept the team shipping.",
+      "Aligned stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
       "Facilitated Agile ceremonies, sprint planning, and code reviews, keeping the team aligned and shipping value instead of Jira tickets.",
       "Built a test harness that automates vehicle test setups, so engineers run scenarios without manual wiring or configuration.",
       "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to the team's internal tooling.",
@@ -62,6 +64,18 @@ describe("ExperienceSection", () => {
     poDetails.forEach((detail) => {
       expect(screen.getByText(detail)).toBeInTheDocument();
     });
+  });
+
+  it("renders the BlueAtlantIQ role", () => {
+    render(<ExperienceSection />);
+
+    expect(screen.getByText("BlueAtlantIQ")).toHaveAttribute(
+      "href",
+      "https://www.hermasa.com/",
+    );
+    expect(screen.getByText(/Develop TunaView/)).toBeInTheDocument();
+    expect(screen.getByText(/Blue Edge agent/)).toBeInTheDocument();
+    expect(screen.getByText("August 2026 - October 2026")).toBeInTheDocument();
   });
 
   it("renders all details for Imatia Innovation", () => {
