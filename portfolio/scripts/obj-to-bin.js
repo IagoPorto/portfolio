@@ -4,12 +4,9 @@
 //
 // Usage: node scripts/obj-to-bin.js <input.obj> <output.bin> [scale]
 //
-// Layout (little-endian):
-//   Uint32 vertexCount, Uint32 indexCount
-//   Float32[vertexCount * XYZ] positions
-//   Int8[vertexCount * XYZ]    normals (normalized), padded to 4 bytes
-//   Uint16|Uint32[indexCount] indices (Uint32 when vertexCount > 65535)
-import { readFileSync, writeFileSync } from "node:fs";
+// Output format: see scripts/mesh-bin.js.
+import { readFileSync } from "node:fs";
+import { writeMeshBin } from "./mesh-bin.js";
 
 const FIRST_ARG = 2;
 
@@ -20,13 +17,8 @@ if (!input || !output) {
   );
 }
 const scale = Number(scaleArg);
-const INT8_MAX = 127;
-const UINT16_MAX = 65535;
-const HEADER_BYTES = 8;
 const XYZ = 3;
 const HALF = 2;
-const HEADER_FIELDS = 2;
-const ALIGN = 4;
 
 const v = [];
 const vn = [];
@@ -58,7 +50,6 @@ for (const line of readFileSync(input, "utf8").split("\n")) {
   }
 }
 
-const vertexCount = positions.length / XYZ;
 const min = [Infinity, Infinity, Infinity];
 const max = [-Infinity, -Infinity, -Infinity];
 for (let i = 0; i < positions.length; i += 1) {
@@ -67,32 +58,9 @@ for (let i = 0; i < positions.length; i += 1) {
 }
 const center = min.map((m, i) => (m + max[i]) / HALF);
 
-const normalBytes = Math.ceil((vertexCount * XYZ) / ALIGN) * ALIGN;
-const IndexArray = vertexCount > UINT16_MAX ? Uint32Array : Uint16Array;
-const buffer = new ArrayBuffer(
-  HEADER_BYTES +
-    vertexCount * XYZ * Float32Array.BYTES_PER_ELEMENT +
-    normalBytes +
-    indices.length * IndexArray.BYTES_PER_ELEMENT,
-);
-
-let offset = 0;
-new Uint32Array(buffer, offset, HEADER_FIELDS).set([
-  vertexCount,
-  indices.length,
-]);
-offset += HEADER_BYTES;
-new Float32Array(buffer, offset, vertexCount * XYZ).set(
+writeMeshBin(
+  output,
   positions.map((p, i) => (p - center[i % XYZ]) * scale),
-);
-offset += vertexCount * XYZ * Float32Array.BYTES_PER_ELEMENT;
-new Int8Array(buffer, offset, vertexCount * XYZ).set(
-  normals.map((n) => Math.round(n * INT8_MAX)),
-);
-offset += normalBytes;
-new IndexArray(buffer, offset, indices.length).set(indices);
-
-writeFileSync(output, Buffer.from(buffer));
-process.stdout.write(
-  `${output}: ${vertexCount} vertices, ${indices.length / XYZ} triangles, ${buffer.byteLength} bytes\n`,
+  normals,
+  indices,
 );
