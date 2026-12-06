@@ -176,3 +176,19 @@ h3 {
   min-height: 300px;
   contain: strict;
 }
+
+/* 80s vector-display glow around the wireframe duck */
+.globe canvas {
+  filter: drop-shadow(0 0 3px var(--accent))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+/* Desktop sidebar: the duck takes whatever height is left, so the menu keeps
+   its distance from the intro on short screens. */
+@media (min-width: 769px) {
+  .left-section .globe {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 180px;
+  }
+}
