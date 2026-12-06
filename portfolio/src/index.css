@@ -107,8 +107,23 @@ h3 {
   }
 }
 
+/* The hero (LCP element) only slides in: fading it from opacity 0 would delay
+   Largest Contentful Paint until the animation finishes. */
+@keyframes slide {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .left-section > * {
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.left-section > .presentation {
+  animation-name: slide;
 }
 
 .left-section > *:nth-child(2) {
@@ -123,7 +138,9 @@ h3 {
   animation-delay: 0.36s;
 }
 
-.reveal {
+/* Content stays visible without JS (crawlers, agents, no-JS users); the
+   `js` class is set on <html> by an inline script in index.html. */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -131,7 +148,7 @@ h3 {
     transform 0.7s ease;
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -145,9 +162,17 @@ h3 {
     animation: none;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
+}
+
+.globe {
+  width: 100%;
+  height: 56vh;
+  max-height: 680px;
+  min-height: 300px;
+  contain: strict;
 }
