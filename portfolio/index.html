@@ -3,65 +3,162 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iago Porto · Software Engineer &amp; Product Owner</title>
     <meta
       name="description"
       content="Iago Porto, Software Engineer & Product Owner. I ship end-to-end features, own the backlog, and build software and products that scale."
     />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="author" content="Iago Porto" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+    <meta name="theme-color" content="#101112" />
+    <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://iagoporto.github.io/portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://iagoporto.github.io/portfolio/llms.txt"
+      title="Plain-text summary for LLMs and agents"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
 
-    <!-- Fonts -->
+    <!-- Fonts: loaded without blocking first paint -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap"
+    />
+    <link
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@IagoPortoSWE" />
-    <meta name="twitter:title" content="Iago Porto - Portfolio" />
-    <meta
-      name="twitter:description"
-      content="Software Engineer & Product Owner."
-    />
-    <meta
-      name="twitter:image"
-      content="https://iagoporto.github.io/portfolio/twitter-card.png"
-    />
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Iago Porto" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://iagoporto.github.io/portfolio/" />
-    <meta property="og:title" content="Iago Porto - Portfolio" />
+    <meta
+      property="og:title"
+      content="Iago Porto · Software Engineer & Product Owner"
+    />
     <meta
       property="og:description"
-      content="Software Engineer & Product Owner."
+      content="I ship end-to-end features, own the backlog, and build software and products that scale."
     />
     <meta
       property="og:image"
       content="https://iagoporto.github.io/portfolio/twitter-card.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta
+      property="og:image:alt"
+      content="Iago Porto, Software Engineer & Product Owner"
+    />
+    <meta property="profile:first_name" content="Iago" />
+    <meta property="profile:last_name" content="Porto" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@IagoPortoSWE" />
+    <meta name="twitter:creator" content="@IagoPortoSWE" />
+    <meta
+      name="twitter:title"
+      content="Iago Porto · Software Engineer & Product Owner"
+    />
+    <meta
+      name="twitter:description"
+      content="I ship end-to-end features, own the backlog, and build software and products that scale."
+    />
+    <meta
+      name="twitter:image"
+      content="https://iagoporto.github.io/portfolio/twitter-card.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Iago Porto, Software Engineer & Product Owner"
+    />
 
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <title>Iago Porto</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Iago Porto",
-        "url": "https://iagoporto.github.io/portfolio/",
-        "jobTitle": "Software Engineer & Product Owner",
-        "sameAs": [
-          "https://github.com/IagoPorto",
-          "https://www.linkedin.com/in/iagoportomontes/",
-          "https://twitter.com/IagoPortoSWE"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://iagoporto.github.io/portfolio/#website",
+            "url": "https://iagoporto.github.io/portfolio/",
+            "name": "Iago Porto",
+            "inLanguage": "en",
+            "author": { "@id": "https://iagoporto.github.io/portfolio/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://iagoporto.github.io/portfolio/#profile",
+            "url": "https://iagoporto.github.io/portfolio/",
+            "name": "Iago Porto · Software Engineer & Product Owner",
+            "isPartOf": {
+              "@id": "https://iagoporto.github.io/portfolio/#website"
+            },
+            "mainEntity": {
+              "@id": "https://iagoporto.github.io/portfolio/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://iagoporto.github.io/portfolio/#person",
+            "name": "Iago Porto",
+            "url": "https://iagoporto.github.io/portfolio/",
+            "image": "https://iagoporto.github.io/portfolio/twitter-card.png",
+            "jobTitle": "Software Engineer & Product Owner",
+            "description": "Software engineer and product owner who ships end-to-end features, owns the backlog, and builds software and products that scale.",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Technica Engineering",
+              "url": "https://www.technica-engineering.de/"
+            },
+            "knowsAbout": [
+              "Product Ownership",
+              "Scrum",
+              "Domain-Driven Design",
+              "Java",
+              "Spring",
+              "Python",
+              "Django",
+              "FastAPI",
+              "TypeScript",
+              "React",
+              "PostgreSQL",
+              "Android",
+              "CI/CD",
+              "Model Context Protocol"
+            ],
+            "sameAs": [
+              "https://github.com/IagoPorto",
+              "https://www.linkedin.com/in/iagoportomontes/",
+              "https://twitter.com/IagoPortoSWE"
+            ]
+          }
         ]
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

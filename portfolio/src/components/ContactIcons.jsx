@@ -2,7 +2,7 @@ import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
 
 const ContactIcons = () => {
   return (
-    <div className="contact-icons">
+    <nav className="contact-icons" aria-label="Contact">
       <a
         href="https://github.com/IagoPorto"
         target="_blank"
@@ -19,19 +19,23 @@ const ContactIcons = () => {
       >
         <FaLinkedin className="icon" />
       </a>
-      <a href="mailto:iagoportomontes@gmail.com" aria-label="Send an email">
+      <a
+        href="mailto:iagoportomontes@gmail.com"
+        aria-label="Email iagoportomontes@gmail.com"
+      >
         <FaEnvelope className="icon" />
       </a>
       <a
         href="/portfolio/resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="View resume"
-        title="Look at my resume"
+        aria-label="Resume (PDF)"
+        title="Resume (PDF)"
+        type="application/pdf"
       >
         <FaFileAlt className="icon" />
       </a>
-    </div>
+    </nav>
   );
 };
 

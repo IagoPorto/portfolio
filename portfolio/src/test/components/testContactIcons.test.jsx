@@ -57,6 +57,6 @@ describe("ContactIcons", () => {
     expect(resumeLink).toBeDefined();
     expect(resumeLink).toHaveAttribute("target", "_blank");
     expect(resumeLink).toHaveAttribute("rel", "noopener noreferrer");
-    expect(resumeLink).toHaveAttribute("title", "Look at my resume");
+    expect(resumeLink).toHaveAttribute("title", "Resume (PDF)");
   });
 });

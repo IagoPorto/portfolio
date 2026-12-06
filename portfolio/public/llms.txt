@@ -1,0 +1,32 @@
+# Iago Porto
+
+> Software Engineer & Product Owner based in Spain. I ship end-to-end features, own the backlog, and build software and products that scale. Currently at Technica Engineering.
+
+This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript.
+
+## Contact
+
+- Email: iagoportomontes@gmail.com
+- GitHub: https://github.com/IagoPorto
+- LinkedIn: https://www.linkedin.com/in/iagoportomontes/
+- X / Twitter: https://twitter.com/IagoPortoSWE
+- Resume (PDF): https://iagoporto.github.io/portfolio/resume.pdf
+
+## Experience
+
+- **Software Engineer & Product Owner, Technica Engineering Spain** (August 2026 – present): owns the product backlog and roadmap, runs Agile ceremonies, built a vehicle test harness, an MCP server for internal tooling, GitLab CI/CD pipelines, and a DDD backend on PostgreSQL/SQLite.
+- **Software Engineer, Technica Engineering Spain** (April 2025 – September 2026): full-stack testing platform (React, TypeScript, Python, FastAPI, Django, Docker), CI/CD, automated tests (pytest, Vitest), mentoring.
+- **Software Engineer, Imatia Innovation** (May 2023 – March 2025): Java/Spring microservices and REST APIs for industrial automation, Oracle/PostgreSQL tuning with Liquibase, JavaFX and Android monitoring panels, a C++ OCR microservice.
+
+## Projects
+
+- [AutoGuard](https://github.com/IagoPorto/autoguard): real-time Android app that monitors driver attention and drowsiness with MediaPipe Face Mesh.
+- [Firefly Drone](https://github.com/IagoPorto/Dron-Firefly): embedded flight controller on Raspberry Pi + Navio with C++ PID loops, Kalman filtering and Zenoh telemetry.
+
+## Skills
+
+Product ownership, Scrum, SAFe, Domain-Driven Design, Java, Spring, Python, Django, FastAPI, TypeScript, React, PostgreSQL, SQLite, Oracle, Android, C++, Docker, GitLab CI.
+
+## Optional
+
+- [Source code of this site](https://github.com/IagoPorto/portfolio)
