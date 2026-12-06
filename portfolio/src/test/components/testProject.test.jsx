@@ -33,7 +33,7 @@ describe("Project", () => {
     render(<Project {...props} />);
     const image = screen.getByRole("img");
     expect(image).toHaveAttribute("src", "/img/1.jpg");
-    expect(image).toHaveAttribute("alt", "Test Project slide 1");
+    expect(image).toHaveAttribute("alt", "Test Project screenshot 1 of 3");
   });
 
   it("cycles images every 3 seconds", () => {

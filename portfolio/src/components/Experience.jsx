@@ -11,7 +11,7 @@ export function Experience({
   technologies = [],
 }) {
   return (
-    <div className="job">
+    <article className="job">
       <h3>
         {position} at{" "}
         <a href={companyUrl} target="_blank" rel="noopener noreferrer">
@@ -36,7 +36,7 @@ export function Experience({
           ))}
         </div>
       )}
-    </div>
+    </article>
   );
 }
 

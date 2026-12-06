@@ -24,7 +24,7 @@ export function Menu() {
       setActiveSection(currentSection);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -38,7 +38,7 @@ export function Menu() {
   };
 
   return (
-    <nav className={`menu ${open ? "open" : ""}`}>
+    <nav className={`menu ${open ? "open" : ""}`} aria-label="Main">
       <button
         type="button"
         className="hamburger"
@@ -56,6 +56,7 @@ export function Menu() {
             <a
               href={`#${id}`}
               className={`menu-item ${activeSection === id ? "active" : ""}`}
+              aria-current={activeSection === id ? "location" : undefined}
               onClick={(e) => handleClick(id, e)}
             >
               {id.toUpperCase()}

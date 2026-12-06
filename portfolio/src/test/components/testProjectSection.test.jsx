@@ -18,7 +18,7 @@ describe("ProjectsSection", () => {
     ).toBeInTheDocument();
 
     const autoGuardLink = screen.getByRole("link", {
-      name: /AutoGuard slide 1/i,
+      name: /AutoGuard source code on GitHub/i,
     });
     expect(autoGuardLink).toHaveAttribute(
       "href",
@@ -26,7 +26,7 @@ describe("ProjectsSection", () => {
     );
 
     const fireflyDroneLink = screen.getByRole("link", {
-      name: /Firefly Drone slide 1/i,
+      name: /Firefly Drone source code on GitHub/i,
     });
     expect(fireflyDroneLink).toHaveAttribute(
       "href",
