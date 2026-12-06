@@ -48,6 +48,10 @@ There is no CI in the repo, so nothing else will catch failures.
   `opacity: 0`; it only slides.
 - **Content must stay visible without JS.** Scroll-reveal hiding is scoped to
   `.js .reveal`; the `js` class is set by an inline script in `index.html`.
+- **The duck must never touch the canvas edge.** `fitCamera()` in
+  `globeScene.js` places the camera from the mesh's spin envelope; don't
+  zoom the camera or move it closer by hand, or the duck gets clipped as it
+  turns. Make it bigger by giving `.globe` more room instead.
 - **The 3D model is pre-baked.** The duck is procedural: edit the shape or line
   density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
   `duck.bin` under ~200 KB gzipped. To use an OBJ instead:

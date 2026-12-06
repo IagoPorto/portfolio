@@ -14,28 +14,23 @@ const CAMERA_FOV = 75;
 const CAMERA_NEAR = 0.1;
 const CAMERA_FAR = 1000;
 const CAMERA_INITIAL_Z = 5;
-const CAMERA_DISTANCE_FACTOR = 5;
-// Desktop sidebar: zoom the lens (not the camera position, which would
-// exaggerate perspective) so the duck reads bigger.
-const DESKTOP_ZOOM = 1.3;
-const DESKTOP_QUERY = "(min-width: 769px)"; // same breakpoint as App.css
-// Widest the duck gets while spinning (world units), plus breathing room, so
-// the zoom never crops it in a narrow container.
-const MODEL_SPAN = 15;
-const FIT_MARGIN = 1.15;
 const HALF_TURN_DEG = 180;
 const DEG_TO_RAD = Math.PI / HALF_TURN_DEG;
 const HALF = 2;
+// Breathing room around the spinning duck (and its CSS glow), as a factor on
+// the minimum camera distance.
+const FIT_MARGIN = 1.08;
+const FOG_FAR_RADII = 1.25;
 
 // Fallbacks for the page's --accent / --bg custom properties.
 const FALLBACK_ACCENT = "#f8cdc6";
 const FALLBACK_BG = "#101112";
 // Lines behind the duck fade into the background, like a vector display.
 const FOG_NEAR_OFFSET = -2;
-const FOG_FAR_OFFSET = 9;
 const MAX_PIXEL_RATIO = 2;
 const HEADER_BYTES = 8;
 const XYZ = 3;
+const Z = 2; // offset of z within an xyz triple
 const HEADER_FIELDS = 2;
 const ALIGN = 4;
 const UINT16_MAX = 65535;
@@ -63,6 +58,29 @@ export function decodeMesh(buffer) {
   geometry.setAttribute("normal", new BufferAttribute(normals, XYZ, true));
   geometry.setIndex(new BufferAttribute(indices, 1));
   return geometry;
+}
+
+/**
+ * Measures how much room the mesh needs while it spins around the y axis.
+ * @param {ArrayLike<number>} positions xyz triples
+ * @param {number} tanHalfFov tan of half the camera's vertical field of view
+ * @returns {{ radius: number, verticalDistance: number }} `radius`: furthest
+ *   any vertex gets from the axis; `verticalDistance`: closest the camera can
+ *   be without any vertex leaving the top or bottom edge at any angle.
+ */
+export function spinEnvelope(positions, tanHalfFov) {
+  let radius = 0;
+  let verticalDistance = 0;
+  for (let i = 0; i < positions.length; i += XYZ) {
+    const r = Math.hypot(positions[i], positions[i + Z]);
+    radius = Math.max(radius, r);
+    // Worst case: the vertex swings round to face the camera (depth = r).
+    verticalDistance = Math.max(
+      verticalDistance,
+      r + Math.abs(positions[i + 1]) / tanHalfFov,
+    );
+  }
+  return { radius, verticalDistance };
 }
 
 /**
@@ -101,6 +119,7 @@ export function mountGlobe(container, speedRef) {
   });
 
   let model = null;
+  let envelope = null;
   let frame = 0;
   let onScreen = true;
   let disposed = false;
@@ -134,6 +153,11 @@ export function mountGlobe(container, speedRef) {
     })
     .then(async (buffer) => {
       geometry = decodeMesh(buffer);
+      envelope = spinEnvelope(
+        geometry.getAttribute("position").array,
+        Math.tan((CAMERA_FOV * DEG_TO_RAD) / HALF),
+      );
+      resize();
       model = new Mesh(geometry, material);
       scene.add(model);
       // Compile shaders off the main thread where supported.
@@ -146,32 +170,31 @@ export function mountGlobe(container, speedRef) {
       if (error.name !== "AbortError") console.warn("Globe3D:", error);
     });
 
-  const resize = () => {
+  // Place the camera as close as possible while the whole duck stays inside
+  // the canvas at every rotation angle, so it never gets clipped.
+  function fitCamera() {
+    if (!envelope) return;
+    const halfV = (CAMERA_FOV * DEG_TO_RAD) / HALF;
+    const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+    // A circle of `radius` stays in view horizontally from distance r/sin.
+    const horizontal = envelope.radius / Math.sin(halfH);
+    const distance =
+      Math.max(horizontal, envelope.verticalDistance) * FIT_MARGIN;
+    camera.position.z = distance;
+    fog.near = distance + FOG_NEAR_OFFSET;
+    fog.far = distance + envelope.radius * FOG_FAR_RADII;
+  }
+
+  function resize() {
     const width = container.clientWidth;
     const height = container.clientHeight;
     if (!width || !height) return;
     camera.aspect = width / height;
-    camera.position.z = Math.max(
-      CAMERA_INITIAL_Z,
-      CAMERA_DISTANCE_FACTOR * (CAMERA_FAR / width),
-    );
-    const visibleWidth =
-      HALF *
-      camera.position.z *
-      Math.tan((CAMERA_FOV * DEG_TO_RAD) / HALF) *
-      camera.aspect;
-    camera.zoom = window.matchMedia?.(DESKTOP_QUERY)?.matches
-      ? Math.max(
-          1,
-          Math.min(DESKTOP_ZOOM, visibleWidth / (MODEL_SPAN * FIT_MARGIN)),
-        )
-      : 1;
+    fitCamera();
     camera.updateProjectionMatrix();
-    fog.near = camera.position.z + FOG_NEAR_OFFSET;
-    fog.far = camera.position.z + FOG_FAR_OFFSET;
     renderer.setSize(width, height);
     render();
-  };
+  }
 
   const visibilityObserver =
     typeof IntersectionObserver === "undefined"
@@ -185,7 +208,11 @@ export function mountGlobe(container, speedRef) {
 
   const onVisibilityChange = () => (document.hidden ? stop() : schedule());
 
-  window.addEventListener("resize", resize);
+  // The container's size follows the sidebar layout, not just the window.
+  const resizeObserver =
+    typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+  if (resizeObserver) resizeObserver.observe(container);
+  else window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", onVisibilityChange);
   resize();
 
@@ -194,6 +221,7 @@ export function mountGlobe(container, speedRef) {
     abort.abort();
     stop();
     visibilityObserver?.disconnect();
+    resizeObserver?.disconnect();
     window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     material.dispose();
