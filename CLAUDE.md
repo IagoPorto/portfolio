@@ -51,7 +51,8 @@ There is no CI in the repo, so nothing else will catch failures.
 - **The duck must never touch the canvas edge.** `fitCamera()` in
   `globeScene.js` places the camera from the mesh's spin envelope; don't
   zoom the camera or move it closer by hand, or the duck gets clipped as it
-  turns. Make it bigger by giving `.globe` more room instead.
+  turns. Make it bigger by giving `.globe` more room instead (on desktop its
+  canvas already bleeds into the sidebar gaps and side padding).
 - **The 3D model is pre-baked.** The duck is procedural: edit the shape or line
   density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
   `duck.bin` under ~200 KB gzipped. To use an OBJ instead:

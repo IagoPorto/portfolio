@@ -145,11 +145,13 @@ section {
   left: 0;
   width: min(46%, 580px);
   height: 100vh;
-  padding: clamp(2.5rem, 7vh, 4.5rem) clamp(2.25rem, 5.5vw, 4.5rem);
+  --sidebar-gap: clamp(1.75rem, 5vh, 3rem);
+  --sidebar-pad-x: clamp(2.25rem, 5.5vw, 4.5rem);
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--sidebar-pad-x);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(1.75rem, 5vh, 3rem);
+  gap: var(--sidebar-gap);
 }
 
 .right-section {
