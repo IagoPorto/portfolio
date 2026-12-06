@@ -17,7 +17,9 @@ portfolio/
   src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
   scripts/prerender.js     injects SSR markup into dist/index.html
-  scripts/obj-to-bin.js    converts an OBJ model into public/3D/cube.bin
+  scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
+  scripts/obj-to-bin.js    converts any OBJ model into the same binary format
+  scripts/mesh-bin.js      shared writer for that format
   public/                  copied as-is: llms.txt, robots.txt, sitemap.xml, resume.pdf, 3D/
 ```
 
@@ -46,8 +48,10 @@ There is no CI in the repo, so nothing else will catch failures.
   `opacity: 0`; it only slides.
 - **Content must stay visible without JS.** Scroll-reveal hiding is scoped to
   `.js .reveal`; the `js` class is set by an inline script in `index.html`.
-- **The 3D model is pre-baked.** To change it, run
-  `node scripts/obj-to-bin.js <model.obj> public/3D/cube.bin [scale]`.
+- **The 3D model is pre-baked.** The duck is procedural: edit the shape or line
+  density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
+  `duck.bin` under ~200 KB gzipped. To use an OBJ instead:
+  `node scripts/obj-to-bin.js <model.obj> public/3D/duck.bin [scale]`.
 - **Keep agent/SEO files in sync with content.** When experience, projects or
   contact details change, update `public/llms.txt`, the JSON-LD in
   `index.html`, and `lastmod` in `public/sitemap.xml`.

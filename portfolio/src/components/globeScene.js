@@ -28,11 +28,11 @@ const HEADER_FIELDS = 2;
 const ALIGN = 4;
 const UINT16_MAX = 65535;
 
-// Pre-baked, pre-scaled mesh produced by scripts/obj-to-bin.js.
-const MODEL_URL = `${import.meta.env.BASE_URL}3D/cube.bin`;
+// Pre-baked, pre-scaled mesh produced by scripts/make-duck.js.
+const MODEL_URL = `${import.meta.env.BASE_URL}3D/duck.bin`;
 
 /**
- * Decodes the binary mesh written by scripts/obj-to-bin.js.
+ * Decodes the binary mesh format written by scripts/mesh-bin.js.
  * @param {ArrayBuffer} buffer
  * @returns {BufferGeometry}
  */
