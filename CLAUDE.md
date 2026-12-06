@@ -32,7 +32,9 @@ portfolio/
 - `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
 
 Before committing, run `npm test`, `npm run lint:check` and `npm run format:check`.
-There is no CI in the repo, so nothing else will catch failures.
+CI (`.github/workflows/main.yml`) runs the same checks on every PR and push to
+`master`; a push to `master` that passes them builds and deploys `portfolio/dist`
+to the `gh-pages` branch, which GitHub Pages serves.
 
 ## Rules that are easy to break
 
