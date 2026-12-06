@@ -15,6 +15,16 @@ const CAMERA_NEAR = 0.1;
 const CAMERA_FAR = 1000;
 const CAMERA_INITIAL_Z = 5;
 const CAMERA_DISTANCE_FACTOR = 5;
+// Desktop sidebar: zoom the lens (not the camera position, which would
+// exaggerate perspective) so the duck reads bigger.
+const DESKTOP_ZOOM = 1.3;
+const DESKTOP_QUERY = "(min-width: 769px)"; // same breakpoint as App.css
+// Widest the duck gets while spinning (world units), plus breathing room, so
+// the zoom never crops it in a narrow container.
+const MODEL_SPAN = 15;
+const FIT_MARGIN = 1.15;
+const DEG_TO_RAD = Math.PI / 180;
+const HALF = 2;
 
 // Fallbacks for the page's --accent / --bg custom properties.
 const FALLBACK_ACCENT = "#f8cdc6";
@@ -144,6 +154,17 @@ export function mountGlobe(container, speedRef) {
       CAMERA_INITIAL_Z,
       CAMERA_DISTANCE_FACTOR * (CAMERA_FAR / width),
     );
+    const visibleWidth =
+      HALF *
+      camera.position.z *
+      Math.tan((CAMERA_FOV * DEG_TO_RAD) / HALF) *
+      camera.aspect;
+    camera.zoom = window.matchMedia?.(DESKTOP_QUERY)?.matches
+      ? Math.max(
+          1,
+          Math.min(DESKTOP_ZOOM, visibleWidth / (MODEL_SPAN * FIT_MARGIN)),
+        )
+      : 1;
     camera.updateProjectionMatrix();
     fog.near = camera.position.z + FOG_NEAR_OFFSET;
     fog.far = camera.position.z + FOG_FAR_OFFSET;
