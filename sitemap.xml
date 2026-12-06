@@ -2,8 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://iagoporto.github.io/portfolio/</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://iagoporto.github.io/portfolio/llms.txt</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

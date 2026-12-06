@@ -1,3 +1,4 @@
+# Everyone, including search engines and AI agents, is welcome.
 User-agent: *
 Allow: /
 
