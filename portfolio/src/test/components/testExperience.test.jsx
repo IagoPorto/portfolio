@@ -44,4 +44,13 @@ describe("Experience", () => {
       expect(items[index]).toHaveTextContent(detail);
     });
   });
+
+  it("renders an optional note under the dates", () => {
+    const note = "Promoted to lead in 2024.";
+    const { container, rerender } = render(<Experience {...props} />);
+    expect(container.querySelector(".job-note")).not.toBeInTheDocument();
+
+    rerender(<Experience {...props} note={note} />);
+    expect(screen.getByText(note)).toHaveClass("job-note");
+  });
 });
