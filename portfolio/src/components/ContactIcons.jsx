@@ -1,13 +1,15 @@
+import { useI18n } from "../i18n/index.js";
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
 
 const ContactIcons = () => {
+  const { t } = useI18n();
   return (
-    <nav className="contact-icons" aria-label="Contact">
+    <nav className="contact-icons" aria-label={t.contact.label}>
       <a
         href="https://github.com/IagoPorto"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="GitHub profile"
+        aria-label={t.contact.github}
       >
         <FaGithub className="icon" />
       </a>
@@ -15,22 +17,19 @@ const ContactIcons = () => {
         href="https://www.linkedin.com/in/iagoportomontes/"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="LinkedIn profile"
+        aria-label={t.contact.linkedin}
       >
         <FaLinkedin className="icon" />
       </a>
-      <a
-        href="mailto:iagoportomontes@gmail.com"
-        aria-label="Email iagoportomontes@gmail.com"
-      >
+      <a href="mailto:iagoportomontes@gmail.com" aria-label={t.contact.email}>
         <FaEnvelope className="icon" />
       </a>
       <a
         href="/portfolio/resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Resume (PDF)"
-        title="Resume (PDF)"
+        aria-label={t.contact.resume}
+        title={t.contact.resume}
         type="application/pdf"
       >
         <FaFileAlt className="icon" />

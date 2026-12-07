@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Project.css";
 import "./ProjectSkeleton.css";
+import { useI18n } from "../i18n/index.js";
 
 const WORDS = [
   "This",
@@ -30,7 +31,8 @@ const WORDS = [
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 export function ProjectSkeleton() {
-  const targetTitle = "Coming Soon...";
+  const { t } = useI18n();
+  const targetTitle = t.projects.comingSoon;
   const [title, setTitle] = useState(targetTitle.split(""));
   const [desc, setDesc] = useState([]);
 
@@ -60,12 +62,12 @@ export function ProjectSkeleton() {
     }, 140);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [targetTitle]);
 
   return (
     <div className="project skeleton hacker">
       <h3>
-        <span className="visually-hidden">Coming Soon...</span>
+        <span className="visually-hidden">{targetTitle}</span>
         <span aria-hidden="true">
           {title.map((c, i) => (
             <span key={i} className="fade-char">

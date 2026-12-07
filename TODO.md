@@ -5,15 +5,16 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Prioridad alta
 
-- [ ] **Sección de servicios.** Decir que trabajo como freelance y qué ofrezco:
+- [x] **Sección de servicios.** Decir que trabajo como freelance y qué ofrezco:
       webs y aplicaciones a medida, automatizar procesos que hoy van con Excel,
       integraciones con IA, backend y APIs. Incluir cómo trabajo (pasos) y,
       opcionalmente, un precio orientativo ("desde…").
-- [ ] **Botón de contacto claro.** Tipo "¿Tienes un proyecto? Hablemos", con
+- [x] **Botón de contacto claro.** Tipo "¿Tienes un proyecto? Hablemos", con
       correo o enlace para reservar una llamada (p. ej. Cal.com). Visible en la
       cabecera y al final de la página, no solo en los iconos laterales.
-- [ ] **Versión en español**, con palabras clave locales ("desarrollador
-      freelance Vigo / Galicia").
+- [x] **Versión en español**, con palabras clave locales ("desarrollador
+      freelance Vigo / Galicia"). Hecho también en gallego (`/es/` y `/gl/`).
+      Falta: el CV en PDF sigue solo en inglés.
 - [ ] **Casos reales en lugar de "Coming soon".** Quitar la tarjeta
       `ProjectSkeleton` y añadir 2-3 casos (problema → solución → resultado),
       contando trabajo profesional sin nombrar al cliente si hace falta:
@@ -44,7 +45,7 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
       2026): juntarlo como una evolución dentro de la misma empresa.
 - [ ] Quitar la frase repetida "Built CI/CD pipelines that removed manual
       deployment steps… hero moments", que aparece en dos puestos.
-- [ ] El enlace de BlueAtlantIQ lleva a hermasa.com: enlazar a la web de
+- [x] El enlace de BlueAtlantIQ lleva a hermasa.com: enlazar a la web de
       BlueAtlantIQ si existe.
 
 ## Medir

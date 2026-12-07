@@ -1,38 +1,76 @@
+/* Top bar: language selector over the sidebar, section menu over the
+   content, both on one line and fixed while the content scrolls. */
+:root {
+  --sidebar-width: min(46%, 580px);
+  --sidebar-pad-x: clamp(2.25rem, 5.5vw, 4.5rem);
+  --content-pad-x: clamp(2rem, 6vw, 6rem);
+  --topbar-height: clamp(3.75rem, 9vh, 5.25rem);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  align-items: center;
+  height: var(--topbar-height);
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.topbar .language-switcher {
+  padding: 0 var(--sidebar-pad-x);
+}
+
 .menu {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 var(--content-pad-x);
+  /* Transparent, but blurs the content scrolling underneath so the links
+     stay readable. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .menu ul {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px clamp(14px, 2.2vw, 30px);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .menu-item {
+  display: inline-block;
+  padding: 6px 0;
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
   transition:
     color 0.3s,
-    letter-spacing 0.3s;
+    border-color 0.3s;
 }
 
 .menu-item:hover {
   color: var(--accent);
-  letter-spacing: 0.28em;
 }
 
 .menu-item.active {
   color: var(--accent);
-  font-weight: 700;
+  border-color: var(--accent);
 }
 
 .hamburger {
@@ -89,6 +127,7 @@
 
 section {
   margin-bottom: clamp(3rem, 10vh, 8rem);
+  scroll-margin-top: var(--topbar-height);
 }
 
 .right-section > section:last-of-type {
@@ -113,6 +152,50 @@ section {
   margin: 0;
   color: var(--muted);
   max-width: 26rem;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.availability:hover {
+  border-color: var(--accent);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7ddc9a;
+  box-shadow: 0 0 0 0 rgba(125, 220, 154, 0.6);
+  animation: availability-pulse 2.4s ease-out infinite;
+}
+
+@keyframes availability-pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(125, 220, 154, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(125, 220, 154, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot {
+    animation: none;
+  }
 }
 
 .section-title {
@@ -143,11 +226,11 @@ section {
   position: fixed;
   top: 0;
   left: 0;
-  width: min(46%, 580px);
+  width: var(--sidebar-width);
   height: 100vh;
   --sidebar-gap: clamp(1.75rem, 5vh, 3rem);
-  --sidebar-pad-x: clamp(2.25rem, 5.5vw, 4.5rem);
-  padding: clamp(2.5rem, 7vh, 4.5rem) var(--sidebar-pad-x);
+  padding: calc(var(--topbar-height) + clamp(0.75rem, 3vh, 2rem))
+    var(--sidebar-pad-x) clamp(2.5rem, 7vh, 4.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -155,8 +238,9 @@ section {
 }
 
 .right-section {
-  margin-left: min(46%, 580px);
-  padding: clamp(2rem, 6vh, 4rem) clamp(2rem, 6vw, 6rem) 0;
+  margin-left: var(--sidebar-width);
+  padding: calc(var(--topbar-height) + clamp(0.75rem, 3vh, 2rem))
+    var(--content-pad-x) 0;
   flex: 1;
   z-index: 1;
 }
@@ -184,8 +268,24 @@ section {
     gap: 28px;
   }
 
+  .topbar {
+    position: sticky;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 32px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar .language-switcher {
+    padding: 0;
+  }
+
   .menu {
-    gap: 12px;
+    position: relative;
+    padding: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .hamburger {
@@ -197,7 +297,17 @@ section {
   }
 
   .menu.open ul {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 12rem;
+    padding: 12px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
   }
 
   .contact-icons {
