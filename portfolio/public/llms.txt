@@ -2,7 +2,7 @@
 
 > Software Engineer & Product Owner based in Spain. I ship end-to-end features, own the backlog, and build software and products that scale. Currently at BlueAtlantIQ, the data and AI company of the Hermasa canning-technology group.
 
-This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript. It is available in English (https://iagoporto.github.io/portfolio/), Spanish (https://iagoporto.github.io/portfolio/es/) and Galician (https://iagoporto.github.io/portfolio/gl/).
+This file is a plain-text summary of https://iagoporto.com/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript. It is available in English (https://iagoporto.com/), Spanish (https://iagoporto.com/es/) and Galician (https://iagoporto.com/gl/).
 
 ## Contact
 
@@ -10,7 +10,7 @@ This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for 
 - GitHub: https://github.com/IagoPorto
 - LinkedIn: https://www.linkedin.com/in/iagoportomontes/
 - X / Twitter: https://twitter.com/IagoPortoSWE
-- Resume (PDF): https://iagoporto.github.io/portfolio/resume.pdf
+- Resume (PDF): https://iagoporto.com/resume.pdf
 
 ## Freelance services
 

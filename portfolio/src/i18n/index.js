@@ -6,7 +6,7 @@ import gl from "./gl.js";
 export const DEFAULT_LANG = "en";
 export const DICTIONARIES = { en, es, gl };
 export const LANGUAGES = Object.keys(DICTIONARIES);
-export const SITE_URL = "https://iagoporto.github.io";
+export const SITE_URL = "https://iagoporto.com";
 
 const BASE = import.meta.env.BASE_URL;
 

@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://iagoporto.github.io/portfolio/</loc>
+    <loc>https://iagoporto.com/</loc>
     <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.github.io/portfolio/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.github.io/portfolio/es/" />
-    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.github.io/portfolio/gl/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.github.io/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
+    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.com/" />
   </url>
   <url>
-    <loc>https://iagoporto.github.io/portfolio/es/</loc>
+    <loc>https://iagoporto.com/es/</loc>
     <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.github.io/portfolio/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.github.io/portfolio/es/" />
-    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.github.io/portfolio/gl/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.github.io/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
+    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.com/" />
   </url>
   <url>
-    <loc>https://iagoporto.github.io/portfolio/gl/</loc>
+    <loc>https://iagoporto.com/gl/</loc>
     <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.github.io/portfolio/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.github.io/portfolio/es/" />
-    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.github.io/portfolio/gl/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.github.io/portfolio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
+    <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iagoporto.com/" />
   </url>
   <url>
-    <loc>https://iagoporto.github.io/portfolio/llms.txt</loc>
+    <loc>https://iagoporto.com/llms.txt</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
