@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
+import { useI18n } from "../i18n/index.js";
 
-const MENU_ITEMS = ["about", "experience", "projects"];
+const MENU_ITEMS = ["about", "services", "experience", "projects"];
+// A section is active when it crosses the line a third of the way down.
+const ACTIVE_LINE_DIVISOR = 3;
 
 export function Menu() {
   const [activeSection, setActiveSection] = useState("");
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,10 +17,8 @@ export function Menu() {
         const section = document.getElementById(id);
         if (section) {
           const rect = section.getBoundingClientRect();
-          if (
-            rect.top <= window.innerHeight / MENU_ITEMS.length &&
-            rect.bottom >= window.innerHeight / MENU_ITEMS.length
-          ) {
+          const line = window.innerHeight / ACTIVE_LINE_DIVISOR;
+          if (rect.top <= line && rect.bottom >= line) {
             currentSection = id;
           }
         }
@@ -38,11 +40,11 @@ export function Menu() {
   };
 
   return (
-    <nav className={`menu ${open ? "open" : ""}`} aria-label="Main">
+    <nav className={`menu ${open ? "open" : ""}`} aria-label={t.menu.label}>
       <button
         type="button"
         className="hamburger"
-        aria-label="Toggle navigation"
+        aria-label={t.menu.toggle}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
       >
@@ -59,7 +61,7 @@ export function Menu() {
               aria-current={activeSection === id ? "location" : undefined}
               onClick={(e) => handleClick(id, e)}
             >
-              {id.toUpperCase()}
+              {t.menu.items[id]}
             </a>
           </li>
         ))}

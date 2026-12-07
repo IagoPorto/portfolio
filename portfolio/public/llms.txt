@@ -2,7 +2,7 @@
 
 > Software Engineer & Product Owner based in Spain. I ship end-to-end features, own the backlog, and build software and products that scale. Currently at BlueAtlantIQ, the data and AI company of the Hermasa canning-technology group.
 
-This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript.
+This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript. It is available in English (https://iagoporto.github.io/portfolio/), Spanish (https://iagoporto.github.io/portfolio/es/) and Galician (https://iagoporto.github.io/portfolio/gl/).
 
 ## Contact
 
@@ -11,6 +11,17 @@ This file is a plain-text summary of https://iagoporto.github.io/portfolio/ for 
 - LinkedIn: https://www.linkedin.com/in/iagoportomontes/
 - X / Twitter: https://twitter.com/IagoPortoSWE
 - Resume (PDF): https://iagoporto.github.io/portfolio/resume.pdf
+
+## Freelance services
+
+Available for freelance projects with companies and startups. To start one, email iagoportomontes@gmail.com.
+
+- **Web apps & APIs**: internal tools, dashboards and client portals, from the database to the interface.
+- **Automation & integrations**: replacing manual steps and spreadsheet workflows with software, connecting existing systems, CI/CD.
+- **AI integration**: assistants, MCP servers and LLM features with safe, controlled access to a company's own data and tools.
+- **Product & MVP**: shaping an idea into a scoped MVP and a realistic roadmap.
+
+How a project runs: an intro call about the problem, a written proposal (scope, timeline, budget), short iterations with working demos, then delivery (deployed, documented, handed over).
 
 ## Experience
 

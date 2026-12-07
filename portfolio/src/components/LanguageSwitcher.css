@@ -1,0 +1,31 @@
+.language-switcher ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.language-switcher a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.language-switcher a:hover {
+  color: var(--accent);
+}
+
+.language-switcher a[aria-current="page"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
