@@ -1,26 +1,138 @@
-.project {
-  margin-bottom: 20px;
+.projects-subtitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.project h3 {
-  font-size: 1.5em;
-  margin-bottom: 5px;
+.projects-subtitle ~ .projects-subtitle {
+  margin-top: 3.5rem;
 }
 
-.project p {
-  line-height: 1.6;
+.projects-intro {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
 }
 
-.project a {
+.case-study {
+  padding: 1.5rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.case-study + .case-study {
+  margin-top: 1rem;
+}
+
+.case-context {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-study h4,
+.side-project h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.case-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.case-steps div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+}
+
+.case-steps dt {
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-steps dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.side-projects {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side-project {
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
+.side-project h4 {
+  display: inline;
+  font-size: 1.15rem;
+}
+
+.side-project a {
   color: var(--text);
   text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 
-.project a:hover {
-  text-decoration: underline;
+.side-project a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
-.projects > .project + .project {
-  padding-top: 2rem;
-  border-top: 1px solid var(--border);
+.side-project-label {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.side-project p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.side-project .side-project-stack {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .case-study {
+    padding: 1.25rem;
+  }
+
+  .case-steps div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
 }

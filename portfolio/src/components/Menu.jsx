@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useI18n } from "../i18n/index.js";
 
-const MENU_ITEMS = ["about", "services", "experience", "projects"];
+const MENU_ITEMS = ["about", "services", "projects", "experience"];
 // A section is active when it crosses the line a third of the way down.
 const ACTIVE_LINE_DIVISOR = 3;
 
