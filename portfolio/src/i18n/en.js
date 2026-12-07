@@ -5,19 +5,20 @@ const en = {
   meta: {
     title: "Iago Porto · Software Engineer & Product Owner",
     description:
-      "Iago Porto, Software Engineer & Product Owner. I ship end-to-end features, own the backlog, and build software and products that scale. Available for freelance projects.",
+      "Iago Porto, Software Engineer & Product Owner. I build custom software for industrial companies and growing businesses, from the idea to production. Open to freelance projects.",
     socialDescription:
-      "I ship end-to-end features, own the backlog, and build software and products that scale.",
+      "I build custom software for industrial companies and growing businesses, from the idea to production.",
     ogLocale: "en_US",
     imageAlt: "Iago Porto, Software Engineer & Product Owner",
   },
   skipLink: "Skip to content",
   presentation: {
     role: "Software Engineer & Product Owner",
-    taglineBefore: "I bring ",
-    taglineStrong: "applications to life",
-    taglineAfter: ", turning ideas into profitable projects.",
-    cta: "Available for freelance projects",
+    taglineBefore: "I build ",
+    taglineStrong: "custom software",
+    taglineAfter:
+      " for industrial companies and growing businesses, from the idea to production.",
+    cta: "Open to freelance projects",
   },
   menu: {
     label: "Main",
@@ -40,10 +41,10 @@ const en = {
   about: {
     title: "About Me",
     paragraphs: [
-      "I'm Iago Porto, a software engineer and product owner who enjoys making complex systems look effortless. I care about building solutions that aren't just technically correct, but profitable: reducing costs, removing friction, and improving the user experience so the product can actually grow.",
-      "I don't just ship code, I decide what to build and why. As a Product Owner I own the backlog, prioritize what brings the most value, and align stakeholders around a clear roadmap, while as an engineer I still get my hands dirty with the implementation.",
-      "Tech stack? I use whatever helps us win. From Java/Spring and Python/Django to PostgreSQL, React or Android. I adapt to what the project needs and keep an eye on maintainability and best practices, because shipping fast is great, but maintaining what we build should be even faster.",
-      "In companies like Technica Engineering and Imatia, I've delivered new features end-to-end, automated pipelines, and connected backend services with desktop and web frontends. I focus on clean architecture and long-term value: every refactor, query optimization or CI step is one step closer to a product that scales.",
+      "I'm Iago Porto, a software engineer and product owner. I've spent the last few years building software for industry: automation platforms at Imatia, vehicle testing tools at Technica Engineering, and now real-time monitoring for canning plants at BlueAtlantIQ.",
+      "I work on the whole product, not just the code. I sit down with the people who will use it to work out what is worth building, then build it end to end, from the database to the interface, with tests and CI/CD so it stays easy to change.",
+      "I care about software that pays off: fewer manual steps, lower costs and tools people actually want to use. My usual stack is Python (FastAPI, Django), Java/Spring, TypeScript/React and PostgreSQL, with Android or C++ when the project needs them.",
+      "Alongside my role at BlueAtlantIQ, I take on small and medium freelance projects. If you have one in mind, or just want to talk about software, write to me.",
       "When I'm not writing code, you can probably find me climbing, somewhere in a mountain, or trying not to misidentify a mushroom.",
     ],
   },
@@ -111,32 +112,20 @@ const en = {
           "Build the Blue Edge agent, the software that runs at the edge, inside the canning plants, right next to the production lines.",
         ],
       },
-      technicaPo: {
+      technica: {
         position: "Software Engineer & Product Owner",
-        start: "August 2026",
+        start: "April 2025",
         end: "October 2026",
+        note: "Joined as a Software Engineer and took on the Product Owner role in August 2026.",
         details: [
+          "Designed and delivered a full-stack testing platform that replaced spreadsheet-driven workflows: engineers now launch vehicle tests with a single click (actual cheering witnessed).",
           "Owned the product backlog: wrote and refined user stories, prioritized by business value, and planned sprints that kept the team shipping.",
           "Aligned stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
-          "Facilitated Agile ceremonies, sprint planning, and code reviews, keeping the team aligned and shipping value instead of Jira tickets.",
+          "Led the platform's architecture and structured the backend around Domain-Driven Design, with PostgreSQL for relational data and SQLite for embedded, offline-friendly storage.",
           "Built a test harness that automates vehicle test setups, so engineers run scenarios without manual wiring or configuration.",
           "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to the team's internal tooling.",
-          "Built GitLab CI/CD pipelines that removed manual deployment steps and made releases predictable instead of hero moments.",
-          "Designed the data layer with PostgreSQL for relational workloads and SQLite for embedded, offline-friendly storage.",
-          "Led the platform's architecture design and structured the backend around Domain-Driven Design, keeping the domain model close to the business.",
-        ],
-      },
-      technicaSwe: {
-        position: "Software Engineer",
-        start: "April 2025",
-        end: "September 2026",
-        details: [
-          "Designed and delivered a full-stack testing platform that replaced spreadsheet-driven workflows and reduced time-to-test for engineers.",
-          "Connected backend automation with a React UI, letting the team kick off vehicle tests with a single click (actual cheering witnessed).",
-          "Built CI/CD pipelines that removed manual deployment steps and made releases predictable instead of hero moments.",
-          "Collaborated closely with UX testers and hardware engineers to reduce friction and remove unnecessary complexity from daily workflows.",
-          "Mentored junior developers and guided our intern through feature delivery, helping them become more independent and confident contributing to the codebase.",
-          "Added automated tests (pytest + Vitest) so we can sleep at night without wondering whether a commit broke something.",
+          "Built GitLab CI/CD pipelines and automated tests (pytest + Vitest) that made releases predictable instead of hero moments.",
+          "Mentored junior developers and our intern, and facilitated the team's Agile ceremonies and code reviews.",
         ],
       },
       imatia: {

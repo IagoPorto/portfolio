@@ -4,19 +4,20 @@ const gl = {
   meta: {
     title: "Iago Porto · Enxeñeiro de Software e Product Owner",
     description:
-      "Iago Porto, enxeñeiro de software e Product Owner en Galicia. Desenvolvo software á medida de principio a fin, xestiono o backlog e constrúo produtos que escalan. Dispoñible para proxectos freelance.",
+      "Iago Porto, enxeñeiro de software e Product Owner en Galicia. Desenvolvo software á medida para empresas industriais e negocios en crecemento, da idea á produción. Aberto a proxectos freelance.",
     socialDescription:
-      "Desenvolvo software á medida de principio a fin, xestiono o backlog e constrúo produtos que escalan.",
+      "Desenvolvo software á medida para empresas industriais e negocios en crecemento, da idea á produción.",
     ogLocale: "gl_ES",
     imageAlt: "Iago Porto, enxeñeiro de software e Product Owner",
   },
   skipLink: "Saltar ao contido",
   presentation: {
     role: "Enxeñeiro de Software e Product Owner",
-    taglineBefore: "Dou ",
-    taglineStrong: "vida a aplicacións",
-    taglineAfter: " e convirto ideas en proxectos rendibles.",
-    cta: "Dispoñible para proxectos freelance",
+    taglineBefore: "Desenvolvo ",
+    taglineStrong: "software á medida",
+    taglineAfter:
+      " para empresas industriais e negocios en crecemento, da idea á produción.",
+    cta: "Aberto a proxectos freelance",
   },
   menu: {
     label: "Principal",
@@ -39,10 +40,10 @@ const gl = {
   about: {
     title: "Sobre min",
     paragraphs: [
-      "Son Iago Porto, enxeñeiro de software e Product Owner, e gústame que os sistemas complexos parezan sinxelos. Impórtame construír solucións que non só sexan tecnicamente correctas, senón rendibles: que reduzan custos, eliminen fricción e melloren a experiencia de usuario para que o produto poida medrar de verdade.",
-      "Non me limito a escribir código: decido que construír e por que. Como Product Owner xestiono o backlog, priorizo o que máis valor achega e aliño a todas as partes arredor dunha folla de ruta clara, e como enxeñeiro sigo metendo as mans na implementación.",
-      "Tecnoloxías? As que nos axuden a gañar. De Java/Spring e Python/Django a PostgreSQL, React ou Android. Adáptome ao que precisa o proxecto sen perder de vista a mantibilidade e as boas prácticas, porque entregar rápido está moi ben, pero manter o que construímos debería selo aínda máis.",
-      "En empresas como Technica Engineering e Imatia entreguei funcionalidades de principio a fin, automatizei pipelines e conectei servizos backend con interfaces web e de escritorio. Céntrome nunha arquitectura limpa e no valor a longo prazo: cada refactor, optimización de consultas ou paso de CI é un paso máis cara a un produto que escala.",
+      "Son Iago Porto, enxeñeiro de software e Product Owner. Levo os últimos anos construíndo software para a industria: plataformas de automatización en Imatia, ferramentas de probas de vehículos en Technica Engineering e, agora, monitorización en tempo real para conserveiras en BlueAtlantIQ.",
+      "Traballo en todo o produto, non só no código. Séntome con quen o vai usar para decidir que paga a pena construír, e despois constrúoo de principio a fin, da base de datos á interface, con tests e CI/CD para que siga sendo doado de cambiar.",
+      "Impórtame o software que compensa: menos pasos manuais, menos custos e ferramentas que a xente quere usar. O meu stack habitual é Python (FastAPI, Django), Java/Spring, TypeScript/React e PostgreSQL, con Android ou C++ cando o proxecto o pide.",
+      "Ademais do meu posto en BlueAtlantIQ, acepto proxectos freelance pequenos e medianos. Se tes un en mente, ou simplemente queres falar de software, escríbeme.",
       "Cando non estou programando, seguramente me atopes escalando, nalgún monte ou intentando non confundir un cogomelo.",
     ],
   },
@@ -110,32 +111,20 @@ const gl = {
           "Constrúo o axente Blue Edge, o software que se executa no edge, dentro das conserveiras, xunto ás liñas de produción.",
         ],
       },
-      technicaPo: {
+      technica: {
         position: "Enxeñeiro de Software e Product Owner",
-        start: "Agosto 2026",
+        start: "Abril 2025",
         end: "Outubro 2026",
+        note: "Entrei como enxeñeiro de software e asumín o rol de Product Owner en agosto de 2026.",
         details: [
+          "Deseñei e entreguei unha plataforma de probas full-stack que substituíu os fluxos baseados en follas de cálculo: os enxeñeiros lanzan agora as probas de vehículos cun só clic (houbo aplausos, de verdade).",
           "Xestionei o backlog do produto: escribín e refinei historias de usuario, priorizei por valor de negocio e planifiquei sprints que mantiñan o equipo entregando.",
           "Aliñei stakeholders e clientes arredor da visión do produto, convertendo requisitos nunha folla de ruta clara que o equipo podía executar.",
-          "Dinamicei as cerimonias áxiles, a planificación de sprints e as revisións de código, para que o equipo entregase valor e non tickets de Jira.",
+          "Liderei a arquitectura da plataforma e estruturei o backend con Domain-Driven Design, con PostgreSQL para os datos relacionais e SQLite para almacenamento embebido e que funciona sen conexión.",
           "Construín un banco de probas que automatiza a configuración de tests de vehículos, para que os enxeñeiros lancen escenarios sen cableado nin configuración manual.",
           "Creei un servidor MCP (Model Context Protocol) que dá aos asistentes de IA acceso seguro e controlado ás ferramentas internas do equipo.",
-          "Montei pipelines de CI/CD en GitLab que eliminaron pasos manuais de despregamento e fixeron as publicacións predicibles en lugar de heroicas.",
-          "Deseñei a capa de datos con PostgreSQL para as cargas relacionais e SQLite para almacenamento embebido e que funciona sen conexión.",
-          "Liderei o deseño da arquitectura da plataforma e estruturei o backend con Domain-Driven Design, mantendo o modelo de dominio preto do negocio.",
-        ],
-      },
-      technicaSwe: {
-        position: "Enxeñeiro de Software",
-        start: "Abril 2025",
-        end: "Setembro 2026",
-        details: [
-          "Deseñei e entreguei unha plataforma de probas full-stack que substituíu fluxos baseados en follas de cálculo e reduciu o tempo de proba dos enxeñeiros.",
-          "Conectei a automatización do backend cunha interface en React para que o equipo lanzase probas de vehículos cun só clic (houbo aplausos, de verdade).",
-          "Montei pipelines de CI/CD que eliminaron pasos manuais de despregamento e fixeron as publicacións predicibles en lugar de heroicas.",
-          "Traballei man a man con testers de UX e enxeñeiros de hardware para reducir fricción e quitar complexidade innecesaria do día a día.",
-          "Fun mentor de desenvolvedores junior e guiei o noso bolseiro na entrega de funcionalidades, para que gañasen autonomía e confianza ao contribuír ao código.",
-          "Engadín tests automáticos (pytest + Vitest) para durmir tranquilos sen preguntarnos se un commit rompera algo.",
+          "Montei pipelines de CI/CD en GitLab e tests automáticos (pytest + Vitest) que fixeron as publicacións predicibles en lugar de heroicas.",
+          "Fun mentor de desenvolvedores junior e do noso bolseiro, e dinamicei as cerimonias áxiles e as revisións de código do equipo.",
         ],
       },
       imatia: {
