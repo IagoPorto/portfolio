@@ -13,10 +13,11 @@ portfolio/
   src/main.jsx             hydrates prerendered HTML (createRoot fallback in dev)
   src/entry-server.jsx     SSR entry used only by the prerender step
   src/App.jsx              layout: <aside> (intro, menu, globe, contacts) + <main>
+  src/i18n/                copy in en.js / es.js / gl.js, useI18n(), head.js (per-language <head>)
   src/components/          one component per file, CSS next to it
   src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
-  scripts/prerender.js     injects SSR markup into dist/index.html
+  scripts/prerender.js     writes dist/index.html (en), dist/es/ and dist/gl/
   scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
   scripts/obj-to-bin.js    converts any OBJ model into the same binary format
   scripts/mesh-bin.js      shared writer for that format
@@ -43,6 +44,12 @@ to the `gh-pages` branch, which GitHub Pages serves.
 - **Markup must render identically on server and client.** The page is
   prerendered and hydrated: no `window`, `document`, `Date.now()` or random
   values during render. Put browser-only work in `useEffect`.
+- **All visible text lives in `src/i18n/`.** English is at `/portfolio/`,
+  Spanish at `/portfolio/es/`, Galician at `/portfolio/gl/`; each is its own
+  prerendered page. Add or change copy in `en.js`, `es.js` and `gl.js`
+  together (a test fails if their keys differ) and read it with `useI18n()`.
+  Language-specific `<head>` tags come from `src/i18n/head.js`, swapped in
+  between the `<!--i18n-head-->` markers of `index.html`.
 - **Keep the 3D globe off the critical path.** `Globe3D` renders an empty,
   fixed-size container and imports `globeScene.js` (and three.js) only after
   `load` + `requestIdleCallback`. Do not import `three` anywhere else.

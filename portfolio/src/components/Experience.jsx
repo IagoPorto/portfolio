@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import "./Experience.css";
+import { useI18n } from "../i18n/index.js";
 
 export function Experience({
   companyName,
@@ -10,10 +11,11 @@ export function Experience({
   details,
   technologies = [],
 }) {
+  const { t } = useI18n();
   return (
     <article className="job">
       <h3>
-        {position} at{" "}
+        {position} {t.experience.at}{" "}
         <a href={companyUrl} target="_blank" rel="noopener noreferrer">
           {companyName}
         </a>

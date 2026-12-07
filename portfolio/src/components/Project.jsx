@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import "./Project.css";
+import { useI18n } from "../i18n/index.js";
 
 const PHOTO_WIDTH = 400;
 const PHOTO_HEIGHT = 300;
 
 export function Project({ name, description, url, photos = [], technologies }) {
+  const { t } = useI18n();
   const [current, setCurrent] = useState(0);
   const INTERVAL = 3000;
   useEffect(() => {
@@ -19,21 +21,21 @@ export function Project({ name, description, url, photos = [], technologies }) {
     <article className="project">
       <h3>{name}</h3>
       <p>
-        <strong>Description:</strong> {description}
+        <strong>{t.projects.descriptionLabel}</strong> {description}
       </p>
       <p>
-        <strong>Stack:</strong> {technologies.join(", ")}
+        <strong>{t.projects.stackLabel}</strong> {technologies.join(", ")}
       </p>
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${name} source code on GitHub`}
+        aria-label={t.projects.sourceCode(name)}
       >
         {photos.length > 0 && (
           <img
             src={photos[current]}
-            alt={`${name} screenshot ${current + 1} of ${photos.length}`}
+            alt={t.projects.screenshot(name, current + 1, photos.length)}
             className="project-photo"
             width={PHOTO_WIDTH}
             height={PHOTO_HEIGHT}
