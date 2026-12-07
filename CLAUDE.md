@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Personal portfolio of Iago Porto: a single-page React 19 + Vite site served from
-GitHub Pages at https://iagoporto.github.io/portfolio/.
+GitHub Pages at https://iagoporto.com/ (custom domain, DNS on Cloudflare).
 
 ## Layout
 
@@ -28,7 +28,7 @@ portfolio/
 
 - `npm run dev`: dev server (client-only rendering, no prerender)
 - `npm run build`: client build, SSR build, then prerender into `dist/index.html`
-- `npm run preview`: serve `dist/` at http://localhost:4173/portfolio/
+- `npm run preview`: serve `dist/` at http://localhost:4173/
 - `npm test`: Vitest (jsdom)
 - `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
 
@@ -39,13 +39,15 @@ to the `gh-pages` branch, which GitHub Pages serves.
 
 ## Rules that are easy to break
 
-- **Base path is `/portfolio/`.** Use `import.meta.env.BASE_URL` (or a literal
-  `/portfolio/...`) for public assets; a bare `/foo` 404s on GitHub Pages.
+- **The site is served from the root of `iagoporto.com`.** `public/CNAME`
+  must stay: the deploy rewrites the `gh-pages` branch, and without that file
+  GitHub Pages drops the custom domain. Use `import.meta.env.BASE_URL` (now
+  `/`) or root paths like `/resume.pdf` for public assets.
 - **Markup must render identically on server and client.** The page is
   prerendered and hydrated: no `window`, `document`, `Date.now()` or random
   values during render. Put browser-only work in `useEffect`.
-- **All visible text lives in `src/i18n/`.** English is at `/portfolio/`,
-  Spanish at `/portfolio/es/`, Galician at `/portfolio/gl/`; each is its own
+- **All visible text lives in `src/i18n/`.** English is at `/`,
+  Spanish at `/es/`, Galician at `/gl/`; each is its own
   prerendered page. Add or change copy in `en.js`, `es.js` and `gl.js`
   together (a test fails if their keys differ) and read it with `useI18n()`.
   Language-specific `<head>` tags come from `src/i18n/head.js`, swapped in
@@ -79,7 +81,7 @@ Practices, SEO and Agentic Browsing. Check against a production build:
 
 ```bash
 npm run build && npm run preview
-npx lighthouse http://localhost:4173/portfolio/ --view
+npx lighthouse http://localhost:4173/ --view
 ```
 
 Project-specific skills for accessibility, SEO and frontend design are in
