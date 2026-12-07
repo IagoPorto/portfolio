@@ -2,7 +2,8 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { Menu } from "../../components/Menu";
 import { describe, it, vi, expect, beforeEach, afterEach } from "vitest";
 
-const MENU_ITEMS = ["about", "experience", "projects"];
+const MENU_ITEMS = ["about", "services", "experience", "projects"];
+const LABELS = ["About", "Services", "Experience", "Projects"];
 
 describe("Menu", () => {
   let scrollIntoViewMock;
@@ -31,14 +32,14 @@ describe("Menu", () => {
 
   it("renders all menu items", () => {
     render(<Menu />);
-    MENU_ITEMS.forEach((item) => {
-      expect(screen.getByText(item.toUpperCase())).toBeInTheDocument();
+    LABELS.forEach((label) => {
+      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
     });
   });
 
   it("calls scrollIntoView when clicking a menu item", () => {
     render(<Menu />);
-    const link = screen.getByText("ABOUT");
+    const link = screen.getByRole("link", { name: "About" });
     fireEvent.click(link);
     expect(scrollIntoViewMock).toHaveBeenCalledWith({
       behavior: "smooth",

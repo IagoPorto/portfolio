@@ -1,20 +1,39 @@
-// Injects the server-rendered app into dist/index.html so crawlers and AI
-// agents get the full content without running JavaScript.
-import { readFile, rm, writeFile } from "node:fs/promises";
+// Writes one prerendered page per language so crawlers and AI agents get the
+// full content without running JavaScript: dist/index.html (English),
+// dist/es/index.html and dist/gl/index.html.
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const indexPath = `${root}dist/index.html`;
+const distDir = `${root}dist`;
 const ssrDir = `${root}dist-ssr`;
 const PLACEHOLDER = "<!--app-html-->";
+const HEAD_BLOCK = /<!--i18n-head-->[\s\S]*?<!--\/i18n-head-->/;
+const HTML_LANG = '<html lang="en">';
 
-const { render } = await import(`${ssrDir}/entry-server.js`);
-const template = await readFile(indexPath, "utf8");
+const { render, headTags, LANGUAGES, DEFAULT_LANG } = await import(
+  `${ssrDir}/entry-server.js`
+);
+const template = await readFile(`${distDir}/index.html`, "utf8");
 
-if (!template.includes(PLACEHOLDER)) {
-  throw new Error(`Missing ${PLACEHOLDER} in dist/index.html`);
+for (const marker of [PLACEHOLDER, HTML_LANG]) {
+  if (!template.includes(marker)) {
+    throw new Error(`Missing ${marker} in dist/index.html`);
+  }
+}
+if (!HEAD_BLOCK.test(template)) {
+  throw new Error("Missing <!--i18n-head--> block in dist/index.html");
 }
 
-await writeFile(indexPath, template.replace(PLACEHOLDER, render()));
+for (const lang of LANGUAGES) {
+  const html = template
+    .replace(HTML_LANG, `<html lang="${lang}">`)
+    .replace(HEAD_BLOCK, () => headTags(lang))
+    .replace(PLACEHOLDER, () => render(lang));
+  const dir = lang === DEFAULT_LANG ? distDir : `${distDir}/${lang}`;
+  await mkdir(dir, { recursive: true });
+  await writeFile(`${dir}/index.html`, html);
+  process.stdout.write(`Prerendered ${dir.slice(root.length)}/index.html\n`);
+}
+
 await rm(ssrDir, { recursive: true, force: true });
-process.stdout.write("Prerendered dist/index.html\n");

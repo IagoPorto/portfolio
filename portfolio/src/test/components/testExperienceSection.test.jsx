@@ -71,7 +71,7 @@ describe("ExperienceSection", () => {
 
     expect(screen.getByText("BlueAtlantIQ")).toHaveAttribute(
       "href",
-      "https://www.hermasa.com/",
+      "https://blueatlantiq.com/es/",
     );
     expect(screen.getByText(/Develop TunaView/)).toBeInTheDocument();
     expect(screen.getByText(/Blue Edge agent/)).toBeInTheDocument();
