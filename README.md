@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat)](https://opensource.org/licenses/MIT)
 
 A personal portfolio website built using **React**, deployed at
-**[iagoporto.github.io/portfolio](https://iagoporto.github.io/portfolio/)**.
+**[iagoporto.com](https://iagoporto.com/)**.
 
 ## Overview
 
@@ -80,7 +80,7 @@ GitHub Actions run on every pull request and push to `master`:
 
 When all three pass on a push to `master`, the site is built (with
 prerendered HTML) and deployed to the `gh-pages` branch, which GitHub Pages
-serves at https://iagoporto.github.io/portfolio/.
+serves at https://iagoporto.com/.
 
 ## Disclaimer
 This code is provided as-is, without any warranties or guarantees. Use it at your own risk.

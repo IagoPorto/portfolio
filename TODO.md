@@ -31,7 +31,8 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
       "de hoja de cálculo a app".
 - [ ] **Un primer cliente real**, aunque sea con descuento, para tener un
       testimonio y un resultado de verdad.
-- [ ] **Dominio propio** (`iagoporto.dev` o `.com`) y correo con ese dominio.
+- [x] **Dominio propio** (`iagoporto.dev` o `.com`) y correo con ese dominio.
+      Comprado `iagoporto.com` en Cloudflare. Falta: correo con Email Routing.
       Ojo: implica cambiar la ruta base `/portfolio/` en Vite, `index.html`,
       `robots.txt`, `sitemap.xml`, `llms.txt` y los enlaces fijos.
 

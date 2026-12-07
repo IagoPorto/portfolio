@@ -25,7 +25,7 @@ const ContactIcons = () => {
         <FaEnvelope className="icon" />
       </a>
       <a
-        href="/portfolio/resume.pdf"
+        href="/resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.contact.resume}

@@ -4,7 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { langFromPath } from "./i18n/index.js";
 
-// The language comes from the URL (/portfolio/, /portfolio/es/, /portfolio/gl/),
+// The language comes from the URL (/, /es/, /gl/),
 // the same way scripts/prerender.js picked it, so hydration matches.
 const lang = langFromPath(window.location.pathname);
 document.documentElement.lang = lang;
