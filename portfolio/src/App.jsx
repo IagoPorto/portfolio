@@ -57,8 +57,8 @@ function App({ lang = DEFAULT_LANG }) {
         <main className="right-section" id="main" tabIndex={-1}>
           <About />
           <ServicesSection />
-          <ExperienceSection />
           <ProjectsSection />
+          <ExperienceSection />
           <Footer />
         </main>
       </div>

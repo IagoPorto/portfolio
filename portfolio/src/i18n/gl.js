@@ -155,18 +155,67 @@ const gl = {
     },
   },
   projects: {
-    title: "Proxectos persoais",
-    descriptionLabel: "Descrición:",
-    stackLabel: "Tecnoloxías:",
+    title: "Proxectos",
+    caseStudiesTitle: "Casos reais",
+    caseStudiesIntro:
+      "Traballo que fixen para empresas, contado sen detalles confidenciais.",
+    problemLabel: "Problema",
+    solutionLabel: "Que construín",
+    resultLabel: "Resultado",
+    caseStudies: {
+      testingPlatform: {
+        context: "Empresa de enxeñaría de automoción · 2025–2026",
+        title: "De follas de cálculo a probas de vehículos cun clic",
+        problem:
+          "Os enxeñeiros preparaban e lanzaban as probas de vehículos con follas de cálculo e pasos manuais: lento, repetitivo e doado de errar.",
+        solution:
+          "Unha plataforma de probas full-stack: servizos en Python (FastAPI, Django) que dirixen a automatización, unha interface en React, pipelines de CI/CD e tests automáticos.",
+        result:
+          "As probas lánzanse cun clic, as follas de cálculo desapareceron e os enxeñeiros empezan a probar antes. (Houbo aplausos, de verdade.)",
+      },
+      mcpServer: {
+        context: "Empresa de enxeñaría de automoción · 2026",
+        title: "Acceso seguro de asistentes de IA a ferramentas internas",
+        problem:
+          "O equipo quería que os asistentes de IA o axudasen coas súas ferramentas internas, sen darlles acceso sen control.",
+        solution:
+          "Un servidor MCP (Model Context Protocol) que ofrece aos asistentes de IA un conxunto definido de ferramentas do equipo.",
+        result:
+          "Os asistentes poden usar as ferramentas do equipo, pero só coas operacións que o servidor permite.",
+      },
+      sqlTuning: {
+        context: "Empresa de automatización industrial · 2023–2025",
+        title: "Consultas á base de datos o dobre de rápidas",
+        problem:
+          "Consultas SQL lentas en Oracle e PostgreSQL frenaban aplicacións industriais.",
+        solution:
+          "Optimicei as consultas máis pesadas e puxen os cambios de esquema baixo control de versións con Liquibase.",
+        result: "O tempo de execución das consultas baixou máis dun 50 %.",
+      },
+      plateOcr: {
+        context: "Empresa de automatización industrial · 2023–2025",
+        title: "Recoñecemento de matrículas como servizo",
+        problem:
+          "Unha plataforma Java/Spring de automatización industrial precisaba ler matrículas de vehículos automaticamente.",
+        solution:
+          "Un microservizo de OCR en C++ que detecta e le matrículas, integrado co backend en Spring.",
+        result:
+          "A lectura de matrículas funciona como un servizo propio ao que o resto da plataforma chama cando o precisa.",
+      },
+    },
+    sideProjectsTitle: "Proxectos persoais",
     sourceCode: (name) => `Código fonte de ${name} en GitHub`,
-    screenshot: (name, index, total) =>
-      `Captura ${index} de ${total} de ${name}`,
-    comingSoon: "Proximamente...",
-    items: {
-      autoguard:
-        "App Android en tempo real que vixía a atención e a somnolencia do condutor con MediaPipe Face Mesh e amosa métricas en directo con MPAndroidChart.",
-      firefly:
-        "Controlador de voo embebido en Raspberry Pi + Navio, con lazos PID modulares en C++, filtro de Kalman baseado en RTIMULib e telemetría con Zenoh.",
+    sideProjects: {
+      autoguard: {
+        label: "Proxecto universitario",
+        description:
+          "App Android que detecta en tempo real a somnolencia e a distracción do condutor con MediaPipe Face Mesh.",
+      },
+      firefly: {
+        label: "Proxecto universitario",
+        description:
+          "Controlador de voo dun dron en Raspberry Pi + Navio: lazos PID en C++, filtro de Kalman e telemetría con Zenoh.",
+      },
     },
   },
   footer: {
