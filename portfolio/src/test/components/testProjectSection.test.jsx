@@ -2,35 +2,61 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ProjectsSection } from "../../components/ProjectsSection";
 
+const CASE_STUDY_COUNT = 4;
+const SIDE_PROJECT_COUNT = 2;
+
 describe("ProjectsSection", () => {
-  it("renders section title and projects with correct links", () => {
+  it("renders the section with case studies first, then side projects", () => {
     render(<ProjectsSection />);
 
     expect(
-      screen.getByRole("heading", { level: 2, name: /Personal Projects/i }),
+      screen.getByRole("heading", { level: 2, name: "Projects" }),
     ).toBeInTheDocument();
+    const subtitles = screen
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent);
+    expect(subtitles).toEqual(["Case studies", "Side projects"]);
+  });
 
-    expect(
-      screen.getByRole("heading", { level: 3, name: "AutoGuard" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 3, name: "Firefly Drone" }),
-    ).toBeInTheDocument();
+  it("tells each case study as problem, solution and result", () => {
+    const { container } = render(<ProjectsSection />);
 
-    const autoGuardLink = screen.getByRole("link", {
-      name: /AutoGuard source code on GitHub/i,
+    const cases = container.querySelectorAll(".case-study");
+    expect(cases).toHaveLength(CASE_STUDY_COUNT);
+    cases.forEach((article) => {
+      const labels = [...article.querySelectorAll("dt")].map(
+        (dt) => dt.textContent,
+      );
+      expect(labels).toEqual(["Problem", "What I built", "Result"]);
     });
-    expect(autoGuardLink).toHaveAttribute(
-      "href",
-      "https://github.com/IagoPorto/autoguard",
-    );
+    expect(
+      screen.getByRole("heading", {
+        level: 4,
+        name: "Cutting database query times in half",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Query runtimes cut by more than 50%."),
+    ).toBeInTheDocument();
+  });
 
-    const fireflyDroneLink = screen.getByRole("link", {
-      name: /Firefly Drone source code on GitHub/i,
-    });
-    expect(fireflyDroneLink).toHaveAttribute(
-      "href",
-      "https://github.com/IagoPorto/Dron-Firefly",
+  it("labels university projects and links each side project to GitHub", () => {
+    const { container } = render(<ProjectsSection />);
+
+    expect(container.querySelectorAll(".side-project")).toHaveLength(
+      SIDE_PROJECT_COUNT,
     );
+    expect(screen.getAllByText("University project")).toHaveLength(2);
+    expect(
+      screen.getByRole("link", { name: "AutoGuard source code on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/IagoPorto/autoguard");
+    expect(
+      screen.getByRole("link", { name: "Firefly Drone source code on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/IagoPorto/Dron-Firefly");
+  });
+
+  it("does not show a 'Coming soon' placeholder", () => {
+    render(<ProjectsSection />);
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
   });
 });
