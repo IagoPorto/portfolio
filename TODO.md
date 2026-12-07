@@ -15,13 +15,22 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 - [x] **Versión en español**, con palabras clave locales ("desarrollador
       freelance Vigo / Galicia"). Hecho también en gallego (`/es/` y `/gl/`).
       Falta: el CV en PDF sigue solo en inglés.
-- [ ] **Casos reales en lugar de "Coming soon".** Quitar la tarjeta
+- [x] **Casos reales en lugar de "Coming soon".** Quitar la tarjeta
       `ProjectSkeleton` y añadir 2-3 casos (problema → solución → resultado),
       contando trabajo profesional sin nombrar al cliente si hace falta:
-  - [ ] Plataforma de pruebas que sustituyó flujos basados en hojas de cálculo
-  - [ ] Servicio de OCR de matrículas en C++
-  - [ ] Consultas SQL un 50 % más rápidas
+  - [x] Plataforma de pruebas que sustituyó flujos basados en hojas de cálculo
+  - [x] Servicio de OCR de matrículas en C++
+  - [x] Consultas SQL un 50 % más rápidas
+  - [x] Servidor MCP para herramientas internas
   - [ ] TunaView (si se puede contar)
+- [ ] **Revisar los casos reales**: confirmar que el NDA permite contarlos así y
+      añadir cifras concretas donde las haya (p. ej. cuánto bajó el tiempo de
+      prueba en la plataforma).
+- [ ] **Un proyecto propio orientado a clientes**: p. ej. demo de panel
+      industrial con datos simulados, un servidor MCP open source, o
+      "de hoja de cálculo a app".
+- [ ] **Un primer cliente real**, aunque sea con descuento, para tener un
+      testimonio y un resultado de verdad.
 - [ ] **Dominio propio** (`iagoporto.dev` o `.com`) y correo con ese dominio.
       Ojo: implica cambiar la ruta base `/portfolio/` en Vite, `index.html`,
       `robots.txt`, `sitemap.xml`, `llms.txt` y los enlaces fijos.

@@ -156,18 +156,67 @@ const en = {
     },
   },
   projects: {
-    title: "Personal Projects",
-    descriptionLabel: "Description:",
-    stackLabel: "Stack:",
+    title: "Projects",
+    caseStudiesTitle: "Case studies",
+    caseStudiesIntro:
+      "Work I did for companies, told without confidential details.",
+    problemLabel: "Problem",
+    solutionLabel: "What I built",
+    resultLabel: "Result",
+    caseStudies: {
+      testingPlatform: {
+        context: "Automotive engineering company · 2025–2026",
+        title: "From spreadsheets to one-click vehicle tests",
+        problem:
+          "Engineers prepared and launched vehicle tests from spreadsheets and manual steps: slow, repetitive and easy to get wrong.",
+        solution:
+          "A full-stack testing platform: Python services (FastAPI, Django) that drive the test automation, a React interface on top, CI/CD pipelines and automated tests.",
+        result:
+          "Tests start with a single click, the spreadsheets are gone and engineers get to testing sooner. (Actual cheering witnessed.)",
+      },
+      mcpServer: {
+        context: "Automotive engineering company · 2026",
+        title: "Giving AI assistants safe access to internal tools",
+        problem:
+          "The team wanted AI assistants to help with its internal tooling, without handing them uncontrolled access.",
+        solution:
+          "An MCP (Model Context Protocol) server that exposes a defined set of the team's tools to AI assistants.",
+        result:
+          "Assistants can use the team's tools, but only through the operations the server allows.",
+      },
+      sqlTuning: {
+        context: "Industrial automation company · 2023–2025",
+        title: "Cutting database query times in half",
+        problem:
+          "Slow SQL queries on Oracle and PostgreSQL were holding back industrial applications.",
+        solution:
+          "Tuned the heaviest queries and put schema changes under version control with Liquibase.",
+        result: "Query runtimes cut by more than 50%.",
+      },
+      plateOcr: {
+        context: "Industrial automation company · 2023–2025",
+        title: "License-plate recognition as a service",
+        problem:
+          "A Java/Spring platform for industrial automation needed to read vehicle license plates automatically.",
+        solution:
+          "A C++ OCR microservice that detects and reads license plates, integrated with the Spring backend.",
+        result:
+          "Plate reading runs as its own service, which the rest of the platform calls when it needs it.",
+      },
+    },
+    sideProjectsTitle: "Side projects",
     sourceCode: (name) => `${name} source code on GitHub`,
-    screenshot: (name, index, total) =>
-      `${name} screenshot ${index} of ${total}`,
-    comingSoon: "Coming Soon...",
-    items: {
-      autoguard:
-        "Real-time Android app that monitors driver attention and drowsiness with MediaPipe Face Mesh, plotting live metrics on MPAndroidChart.",
-      firefly:
-        "Embedded flight controller on Raspberry Pi + Navio, featuring modular C++ PID loops and RTIMULib-based Kalman filtering, with Zenoh-powered telemetry.",
+    sideProjects: {
+      autoguard: {
+        label: "University project",
+        description:
+          "Android app that detects driver drowsiness and distraction in real time with MediaPipe Face Mesh.",
+      },
+      firefly: {
+        label: "University project",
+        description:
+          "Drone flight controller on Raspberry Pi + Navio: C++ PID loops, Kalman filtering and Zenoh telemetry.",
+      },
     },
   },
   footer: {

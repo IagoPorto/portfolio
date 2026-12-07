@@ -30,10 +30,19 @@ How a project runs: an intro call about the problem, a written proposal (scope, 
 - **Software Engineer, Technica Engineering Spain** (April 2025 – September 2026): full-stack testing platform (React, TypeScript, Python, FastAPI, Django, Docker), CI/CD, automated tests (pytest, Vitest), mentoring.
 - **Software Engineer, Imatia Innovation** (May 2023 – March 2025): Java/Spring microservices and REST APIs for industrial automation, Oracle/PostgreSQL tuning with Liquibase, JavaFX and Android monitoring panels, a C++ OCR microservice.
 
-## Projects
+## Case studies
 
-- [AutoGuard](https://github.com/IagoPorto/autoguard): real-time Android app that monitors driver attention and drowsiness with MediaPipe Face Mesh.
-- [Firefly Drone](https://github.com/IagoPorto/Dron-Firefly): embedded flight controller on Raspberry Pi + Navio with C++ PID loops, Kalman filtering and Zenoh telemetry.
+Work done for employers, described without confidential details.
+
+- **From spreadsheets to one-click vehicle tests** (automotive engineering company, 2025–2026): replaced spreadsheet-driven test preparation with a full-stack platform (FastAPI, Django, React, CI/CD); tests now start with one click.
+- **Safe AI access to internal tools** (automotive engineering company, 2026): an MCP server that exposes a defined set of the team's tools to AI assistants.
+- **Database queries twice as fast** (industrial automation company, 2023–2025): tuned the heaviest Oracle and PostgreSQL queries, cutting runtimes by more than 50%; schema changes versioned with Liquibase.
+- **License-plate recognition as a service** (industrial automation company, 2023–2025): a C++ OCR microservice integrated with a Java/Spring platform.
+
+## Side projects
+
+- [AutoGuard](https://github.com/IagoPorto/autoguard) (university project): real-time Android app that detects driver drowsiness and distraction with MediaPipe Face Mesh.
+- [Firefly Drone](https://github.com/IagoPorto/Dron-Firefly) (university project): drone flight controller on Raspberry Pi + Navio with C++ PID loops, Kalman filtering and Zenoh telemetry.
 
 ## Skills
 
