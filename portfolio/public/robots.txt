@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iagoporto.github.io/portfolio/sitemap.xml
+Sitemap: https://iagoporto.com/sitemap.xml
