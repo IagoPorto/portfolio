@@ -3,7 +3,7 @@ import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import { About } from "../../components/About";
 
-const PARAGRAPHS = 3;
+const PARAGRAPHS = 5;
 
 describe("<About />", () => {
   it("renders the section title", () => {
@@ -14,9 +14,13 @@ describe("<About />", () => {
   });
 
   it("renders all paragraphs", () => {
+    const { container } = render(<About />);
+    expect(container.querySelectorAll("p")).toHaveLength(PARAGRAPHS);
+  });
+
+  it("mentions freelance availability", () => {
     render(<About />);
-    const paragraphs = screen.getAllByText(/i[’']?m/i);
-    expect(paragraphs.length).toBeGreaterThanOrEqual(PARAGRAPHS);
+    expect(screen.getByText(/freelance projects/i)).toBeInTheDocument();
   });
 
   it("includes content about Technica Engineering", () => {

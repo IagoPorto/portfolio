@@ -9,6 +9,7 @@ export function Experience({
   initDate,
   finalDate,
   details,
+  note,
   technologies = [],
 }) {
   const { t } = useI18n();
@@ -23,6 +24,7 @@ export function Experience({
       <p className="job-date">
         {initDate} - {finalDate}
       </p>
+      {note && <p className="job-note">{note}</p>}
       <ul>
         {details.map((item, index) => (
           <li key={index}>{item}</li>
@@ -49,5 +51,6 @@ Experience.propTypes = {
   initDate: PropTypes.string.isRequired,
   finalDate: PropTypes.string.isRequired,
   details: PropTypes.arrayOf(PropTypes.string).isRequired,
+  note: PropTypes.string,
   technologies: PropTypes.arrayOf(PropTypes.string),
 };
