@@ -37,22 +37,23 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Prioridad media
 
-- [ ] **Reescribir el texto pensando en el cliente**: resultados en vez de
-      jerga (DDD, SAFe, "own the backlog").
-- [ ] **Frase principal más concreta**, p. ej. "Desarrollo software a medida
+- [x] **Reescribir el texto pensando en el cliente**: resultados en vez de
+      jerga (DDD, SAFe, "own the backlog"). Hecho en "Sobre mí"; la sección de
+      Experiencia mantiene el detalle técnico para reclutadores.
+- [x] **Frase principal más concreta**, p. ej. "Desarrollo software a medida
       para empresas industriales y pymes: de la idea a producción."
 - [ ] **Generar confianza**: foto, 2-3 testimonios o recomendaciones de
       LinkedIn.
-- [ ] **Indicar disponibilidad** (p. ej. "disponible para proyectos pequeños o
+- [x] **Indicar disponibilidad** (p. ej. "disponible para proyectos pequeños o
       medianos").
 - [ ] **Revisar si el contrato con BlueAtlantIQ tiene cláusula de
       exclusividad** antes de anunciarme como freelance.
 
 ## Arreglos rápidos en Experiencia (`src/components/ExperienceSection.jsx`)
 
-- [ ] Fechas solapadas en Technica (SE abr 2025–sep 2026 / SE & PO ago–oct
+- [x] Fechas solapadas en Technica (SE abr 2025–sep 2026 / SE & PO ago–oct
       2026): juntarlo como una evolución dentro de la misma empresa.
-- [ ] Quitar la frase repetida "Built CI/CD pipelines that removed manual
+- [x] Quitar la frase repetida "Built CI/CD pipelines that removed manual
       deployment steps… hero moments", que aparece en dos puestos.
 - [x] El enlace de BlueAtlantIQ lleva a hermasa.com: enlazar a la web de
       BlueAtlantIQ si existe.
