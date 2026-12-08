@@ -39,9 +39,19 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 - [ ] **Añadir `iagoporto.com` al CV**: ahora solo tiene GitHub y LinkedIn.
 - [ ] **CV en español** (y quizá en gallego), enlazado según el idioma de la
       página.
-- [ ] **Foto** en la web.
+- [ ] **Foto** en la web, cuando tenga una que me guste.
 - [ ] **2-3 recomendaciones en LinkedIn** de antiguos compañeros o jefes, para
       añadirlas como testimonios.
+
+## Web
+
+- [ ] **El pato reacciona al ratón**: arrastrar en horizontal (o mover el
+      ratón sobre él) lo hace girar sobre su eje vertical, para que el
+      visitante pueda "jugar" con él. Solo giro horizontal, sin inclinarlo.
+      Que funcione también con el dedo en móvil, que vuelva a su giro normal
+      al soltarlo y que respete `prefers-reduced-motion`. Ojo: no acercar la
+      cámara (`fitCamera()` ya evita que el pato se corte al girar) y no
+      cargar three.js antes de tiempo.
 
 ## Palabras clave para posicionar
 
