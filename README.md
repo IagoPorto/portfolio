@@ -13,7 +13,7 @@ This repository hosts my portfolio website, showcasing my work as a
 **Software Engineer & Product Owner**: projects, experience, and skills with a
 clean, editorial dark design.
 
-![This is my personal portfolio](img/portfolio.png)
+![The portfolio home page: intro, the wireframe rubber duck and the About section](img/portfolio.webp)
 
 ## Features
 
@@ -23,9 +23,14 @@ clean, editorial dark design.
   (Fraunces, Instrument Sans, Spline Sans Mono), consistent across components.
 - **3D signature piece:** A rubber duck (every programmer needs one) drawn as a
   glowing pink 80s wireframe in Three.js, loaded only once
-  the page is idle so it never delays first paint.
+  the page is idle so it never delays first paint. Drag it sideways (mouse or
+  finger) to spin it.
 - **Prerendered:** The page ships as static HTML and is hydrated by React, so
   search engines and AI agents can read it without running JavaScript.
+- **Three languages:** English, Spanish and Galician, each prerendered at its
+  own URL (`/`, `/es/`, `/gl/`).
+- **CV built from the site:** `/cv/` pages in each language, printed to a
+  one-page PDF on every deploy, so the resume never drifts from the site.
 - **Agent-friendly:** `llms.txt`, schema.org JSON-LD, semantic landmarks.
 - **Motion that respects users:** staggered load-in, scroll reveals, and a
   subtle cursor glow - all disabled under `prefers-reduced-motion`.
