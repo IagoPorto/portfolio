@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="gl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iago Porto · CV</title>
+    <meta name="description" content="CV de Iago Porto, enxeñeiro de software full-stack en BlueAtlantIQ (Vigo), con experiencia como Product Owner." />
+    <link rel="canonical" href="https://iagoporto.com/gl/cv/" />
+    <link rel="alternate" hreflang="en" href="https://iagoporto.com/cv/" />
+    <link rel="alternate" hreflang="es" href="https://iagoporto.com/es/cv/" />
+    <link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/cv/" />
+    <meta name="theme-color" content="#101112" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" />
+    <style>
+/* The CV page. scripts/prerender.js inlines this file into /cv/ pages; it is
+   not part of the site's bundle. On screen it shows an A4 sheet on the site's
+   dark background; printed (scripts/cv-pdf.js) it is the sheet alone. */
+
+:root {
+  --bg: #101112;
+  --accent: #f8cdc6;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --ink-muted: #4f5257;
+  --rose: #9c4f44;
+  --rule: #ecd3ce;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+.cv-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 1.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.cv-toolbar a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cv-toolbar a:hover,
+.cv-toolbar a:focus-visible {
+  text-decoration: underline;
+}
+
+.cv {
+  max-width: 210mm;
+  margin: 0 auto 3rem;
+  padding: 11mm 13mm;
+  background: var(--paper);
+  border-radius: 4px;
+}
+
+.cv-header {
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--accent);
+}
+
+.cv h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cv-headline {
+  margin: 0.5mm 0 2mm;
+  font-family: var(--font-display);
+  font-size: 12pt;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+}
+
+/* On screen, links need a 24px touch target; print keeps the tight line. */
+@media screen {
+  .cv-contact a {
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+  }
+}
+
+.cv section {
+  margin-top: 3.5mm;
+}
+
+.cv h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 0 1.8mm;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 500;
+  /* Small enough that ATS text extraction still reads whole words. */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose);
+  break-after: avoid;
+}
+
+.cv h2::before {
+  content: "";
+  width: 10mm;
+  height: 1px;
+  background: var(--rose);
+}
+
+.cv p {
+  margin: 0;
+}
+
+.cv-entry {
+  margin-bottom: 2.5mm;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 4mm;
+  break-after: avoid;
+}
+
+.cv h3 {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.cv-dates {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cv-note {
+  margin-top: 0.5mm;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.cv-entry ul {
+  margin: 1mm 0 0;
+  padding-left: 4.5mm;
+}
+
+.cv-entry li {
+  margin-bottom: 0.4mm;
+  break-inside: avoid;
+}
+
+.cv-entry li::marker {
+  color: var(--rose);
+}
+
+.cv-skills {
+  display: grid;
+  gap: 0.6mm;
+  margin: 0;
+}
+
+.cv-skills div {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  gap: 4mm;
+}
+
+.cv-skills dt {
+  font-weight: 600;
+}
+
+.cv-skills dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cv {
+    padding: 1.5rem 1.25rem;
+    border-radius: 0;
+  }
+
+  .cv-skills div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  body {
+    background: var(--paper);
+  }
+
+  .cv-toolbar {
+    display: none;
+  }
+
+  .cv {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .cv a {
+    text-decoration: none;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <nav class="cv-toolbar" aria-label="Iago Porto · CV"><a href="/gl/">← iagoporto.com</a><a href="Iago-Porto-CV.pdf" download="">Descargar PDF</a></nav><main class="cv"><header class="cv-header"><h1>Iago Porto</h1><p class="cv-headline">Enxeñeiro de Software Full-Stack en BlueAtlantIQ</p><ul class="cv-contact"><li>Vigo, España</li><li><a href="mailto:hola@iagoporto.com">hola@iagoporto.com</a></li><li><a href="https://iagoporto.com/gl/">iagoporto.com/gl</a></li><li><a href="https://www.linkedin.com/in/iagoportomontes/">linkedin.com/in/iagoportomontes</a></li><li><a href="https://github.com/IagoPorto">github.com/IagoPorto</a></li></ul></header><section><h2>Perfil</h2><p>Enxeñeiro de software full-stack en BlueAtlantIQ (grupo Hermasa), onde desenvolvo software en tempo real para plantas conserveiras. Máis de 3 anos levando software a produción, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL, ademais de xestión de produto en Technica Engineering: backlog, folla de ruta e stakeholders. Evoluciono plataformas existentes, resolvo problemas complexos en produción e uso ferramentas de IA para mellorar a calidade e a velocidade.</p></section><section><h2>Experiencia</h2><article class="cv-entry"><div class="cv-entry-head"><h3>Enxeñeiro de Software · <a href="https://blueatlantiq.com/es/">BlueAtlantIQ</a></h3><p class="cv-dates">Novembro 2026 – Actualidade</p></div><ul><li>Desenvolvo TunaView, a plataforma que monitoriza en tempo real a produtividade e o rendemento das liñas de procesado de atún.</li><li>Constrúo o axente Blue Edge, o software que se executa no edge, dentro das conserveiras, xunto ás liñas de produción.</li></ul></article><article class="cv-entry"><div class="cv-entry-head"><h3>Enxeñeiro de Software e Product Owner · <a href="https://www.technica-engineering.de/">Technica Engineering Spain</a></h3><p class="cv-dates">Abril 2025 – Outubro 2026</p></div><p class="cv-note">Entrei como enxeñeiro de software e ascendéronme a Product Owner en agosto de 2026, sen deixar de programar no equipo.</p><ul><li>Deseñei e entreguei unha plataforma de probas full-stack que substituíu os fluxos baseados en follas de cálculo: os enxeñeiros lanzan agora as probas de vehículos cun só clic (houbo aplausos, de verdade).</li><li>Xestionei o backlog e a folla de ruta do produto: refinei historias de usuario, priorizei por valor de negocio e aliñei stakeholders e clientes arredor da visión do produto.</li><li>Creei un servidor MCP (Model Context Protocol) que dá aos asistentes de IA acceso seguro e controlado a ferramentas internas, aumentando un 15 % a súa adopción entre usuarios técnicos.</li><li>Refactoricei as capas de persistencia SQL, reducindo un 40 % a latencia da base de datos nos servizos en produción.</li><li>Redeseñei os despregamentos con binarios de Python compilados con Nuitka en paquetes Debian, reducindo un 70 % o tempo de despregamento en equipos con poucos recursos.</li></ul></article><article class="cv-entry"><div class="cv-entry-head"><h3>Enxeñeiro de Software · <a href="https://www.imatia.com/">Imatia Innovation</a></h3><p class="cv-dates">Maio 2023 – Marzo 2025</p></div><p class="cv-note">A xornada completa, compaxinado co último curso de Enxeñaría de Telecomunicación.</p><ul><li>Desenvolvín APIs REST en Java Spring Boot que conectan máis de 7.000 dispositivos para optimizar en tempo real as rutas loxísticas.</li><li>Reducín a menos da metade o tempo de execución de consultas SQL optimizando Oracle e PostgreSQL en código herdado, xestionando os cambios de esquema con Liquibase e reducindo débeda técnica de forma continua.</li><li>Desenvolvín un microservizo de OCR en C++ para recoñecer matrículas, integrado con Spring, reducindo a dependencia de provedores externos.</li></ul></article></section><section><h2>Formación</h2><article class="cv-entry"><div class="cv-entry-head"><h3>Enxeñaría de Telecomunicación (Telemática) · Universidade de Vigo</h3><p class="cv-dates">Setembro 2020 – Maio 2024</p></div></article></section><section><h2>Habilidades</h2><dl class="cv-skills"><div><dt>Linguaxes e frameworks</dt><dd>Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL</dd></div><div><dt>Arquitectura e datos</dt><dd>Sistemas distribuídos, microservizos, Domain-Driven Design, arquitectura hexagonal, RabbitMQ, PostgreSQL, SQLite, Oracle</dd></div><div><dt>DevOps e testing</dt><dd>Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx, TDD, Stryker, Prometheus, Grafana, Loki</dd></div><div><dt>Ferramentas de IA</dt><dd>Model Context Protocol (MCP), fluxos de traballo con IA, contornas multiaxente, Stagehand AI</dd></div><div><dt>Produto</dt><dd>Product ownership, priorización do backlog, aliñamento con stakeholders, Agile/Scrum</dd></div><div><dt>Idiomas</dt><dd>Español (nativo), galego (nativo), inglés (nivel profesional)</dd></div></dl></section></main>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0ed50c22f5454ce3980a2aeebc5720bb"}'></script></body>
+</html>
