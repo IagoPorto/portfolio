@@ -35,7 +35,7 @@ const en = {
     label: "Contact",
     github: "GitHub profile",
     linkedin: "LinkedIn profile",
-    email: "Email iagoportomontes@gmail.com",
+    email: "Email hola@iagoporto.com",
     resume: "Resume (PDF)",
   },
   about: {

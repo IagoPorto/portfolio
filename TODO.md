@@ -23,11 +23,9 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Dominio y visibilidad (lo hago yo, ~10 min cada uno)
 
-- [ ] **Correo con mi dominio** (`hola@iagoporto.com`): activar Cloudflare
-      Email Routing hacia Gmail. Luego, cambiar el correo en la web (icono de
-      contacto, botón "Hablemos"), `llms.txt` y el JSON-LD.
 - [ ] Mantener los registros de GitHub Pages en Cloudflare en **DNS only**
-      (nube gris) y no borrar nunca el TXT `_github-pages-challenge-…`.
+      (nube gris) y no borrar nunca el TXT `_github-pages-challenge-…`, el TXT
+      de Google ni los MX y el SPF de Email Routing (`hola@iagoporto.com`).
 
 ## Medir
 
