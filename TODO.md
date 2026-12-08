@@ -6,9 +6,8 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 ## Prioridad alta
 
 - [ ] **Añadir TunaView como caso real**, si BlueAtlantIQ lo permite.
-- [ ] **Revisar los casos reales**: confirmar que el NDA permite contarlos así y
-      añadir cifras concretas donde las haya (p. ej. cuánto bajó el tiempo de
-      prueba en la plataforma).
+- [ ] **Añadir cifras concretas a los casos reales** donde las haya (p. ej.
+      cuánto bajó el tiempo de prueba en la plataforma).
 - [ ] **Un proyecto propio orientado a clientes**: p. ej. demo de panel
       industrial con datos simulados, un servidor MCP open source, o
       "de hoja de cálculo a app".
@@ -24,9 +23,6 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Dominio y visibilidad (lo hago yo, ~10 min cada uno)
 
-- [ ] **Enlazar `iagoporto.com` desde mis perfiles**: LinkedIn (contacto y
-      extracto), GitHub (campo *Website* y descripción del repo), X. Cambiar
-      cualquier enlace antiguo a `iagoporto.github.io/portfolio`.
 - [ ] **Correo con mi dominio** (`hola@iagoporto.com`): activar Cloudflare
       Email Routing hacia Gmail. Luego, cambiar el correo en la web (icono de
       contacto, botón "Hablemos"), `llms.txt` y el JSON-LD.
