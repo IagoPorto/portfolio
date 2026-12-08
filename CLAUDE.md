@@ -18,6 +18,7 @@ portfolio/
   src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
   scripts/prerender.js     writes dist/index.html (en), dist/es/ and dist/gl/
+  scripts/analytics.js     Cloudflare Web Analytics tag, only when CF_BEACON_TOKEN is set
   scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
   scripts/obj-to-bin.js    converts any OBJ model into the same binary format
   scripts/mesh-bin.js      shared writer for that format
@@ -71,6 +72,10 @@ to the `gh-pages` branch, which GitHub Pages serves.
 - **Keep agent/SEO files in sync with content.** When experience, projects or
   contact details change, update `public/llms.txt`, the JSON-LD in
   `index.html`, and `lastmod` in `public/sitemap.xml`.
+- **Never hard-code the analytics token.** Cloudflare Web Analytics is added
+  at prerender time only when `CF_BEACON_TOKEN` is set: in CI it comes from
+  the `CF_BEACON_TOKEN` repository *variable* (it is public by design, so not
+  a secret). Local builds and forks build without it.
 - ESLint enforces `no-magic-numbers` (warn): use named constants.
 - ESLint stays on v9 until `eslint-plugin-react` supports v10.
 

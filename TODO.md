@@ -35,10 +35,6 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Medir
 
-- [ ] **Cloudflare Web Analytics** (gratis, sin cookies, sin banner): en la
-      cuenta de Cloudflare, *Web Analytics → Add a site* → `iagoporto.com` →
-      instalación manual con JavaScript. Pasar el token para añadir el script
-      a la web y comprobar que Lighthouse sigue en 100.
 - [ ] Revisar cada mes en Search Console por qué búsquedas aparezco y en qué
       posición, y ajustar textos con las palabras de abajo.
 
