@@ -1,13 +1,14 @@
 import { useI18n } from "../i18n/index.js";
-import { EMAIL } from "../contact.js";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../contact.js";
+import { cvPdfPath } from "../cv/paths.js";
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
 
 const ContactIcons = () => {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   return (
     <nav className="contact-icons" aria-label={t.contact.label}>
       <a
-        href="https://github.com/IagoPorto"
+        href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.contact.github}
@@ -15,7 +16,7 @@ const ContactIcons = () => {
         <FaGithub className="icon" />
       </a>
       <a
-        href="https://www.linkedin.com/in/iagoportomontes/"
+        href={LINKEDIN_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.contact.linkedin}
@@ -26,7 +27,7 @@ const ContactIcons = () => {
         <FaEnvelope className="icon" />
       </a>
       <a
-        href="/resume.pdf"
+        href={cvPdfPath(lang)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.contact.resume}

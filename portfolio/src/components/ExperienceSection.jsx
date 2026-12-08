@@ -1,42 +1,7 @@
 import "./ExperienceSection.css";
 import { Experience } from "./Experience";
 import { useI18n } from "../i18n/index.js";
-
-// Language-independent data; position, dates and details come from the
-// dictionaries in src/i18n/, keyed by id.
-const JOBS = [
-  {
-    id: "blueatlantiq",
-    companyName: "BlueAtlantIQ",
-    companyUrl: "https://blueatlantiq.com/es/",
-  },
-  {
-    id: "technica",
-    companyName: "Technica Engineering Spain",
-    companyUrl: "https://www.technica-engineering.de/",
-    technologies: [
-      "Product Ownership",
-      "Scrum",
-      "SAFe",
-      "DDD",
-      "React",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "Django",
-      "PostgreSQL",
-      "SQLite",
-      "Docker",
-      "GitLab CI",
-    ],
-  },
-  {
-    id: "imatia",
-    companyName: "Imatia Innovation",
-    companyUrl: "https://www.imatia.com/",
-    technologies: ["Java", "Spring", "PostgreSQL", "Android", "OracleSQL"],
-  },
-];
+import { JOBS } from "../jobs.js";
 
 export function ExperienceSection() {
   const { t } = useI18n();

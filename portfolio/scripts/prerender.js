@@ -1,9 +1,12 @@
 // Writes one prerendered page per language so crawlers and AI agents get the
 // full content without running JavaScript: dist/index.html (English),
-// dist/es/index.html and dist/gl/index.html.
+// dist/es/index.html and dist/gl/index.html. It also writes each language's
+// CV page (dist/cv/, dist/es/cv/, dist/gl/cv/): static HTML with the CSS of
+// src/cv/cv.css inlined, which scripts/cv-pdf.js then prints to PDF.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { analyticsTag } from "./analytics.js";
+import { cvDocument, fontsUrlFrom, readCvCss } from "./cv-page.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = `${root}dist`;
@@ -14,9 +17,15 @@ const HTML_LANG = '<html lang="en">';
 const BODY_END = "</body>";
 const analytics = analyticsTag(process.env.CF_BEACON_TOKEN);
 
-const { render, headTags, LANGUAGES, DEFAULT_LANG } = await import(
-  `${ssrDir}/entry-server.js`
-);
+const {
+  render,
+  renderCv,
+  headTags,
+  cvHeadTags,
+  cvPath,
+  LANGUAGES,
+  DEFAULT_LANG,
+} = await import(`${ssrDir}/entry-server.js`);
 const template = await readFile(`${distDir}/index.html`, "utf8");
 
 for (const marker of [PLACEHOLDER, HTML_LANG, BODY_END]) {
@@ -38,6 +47,25 @@ for (const lang of LANGUAGES) {
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}/index.html`, html);
   process.stdout.write(`Prerendered ${dir.slice(root.length)}/index.html\n`);
+}
+
+// The CV reuses the site's fonts: same Google Fonts stylesheet as index.html.
+const fontsUrl = fontsUrlFrom(template);
+const css = await readCvCss();
+
+for (const lang of LANGUAGES) {
+  const html = cvDocument({
+    lang,
+    head: cvHeadTags(lang),
+    body: renderCv(lang),
+    css,
+    fontsUrl,
+    analytics,
+  });
+  const dir = `${distDir}${cvPath(lang)}`;
+  await mkdir(dir, { recursive: true });
+  await writeFile(`${dir}index.html`, html);
+  process.stdout.write(`Prerendered ${dir.slice(root.length)}index.html\n`);
 }
 
 await rm(ssrDir, { recursive: true, force: true });
