@@ -175,6 +175,15 @@ h3 {
   max-height: 680px;
   min-height: 300px;
   contain: strict;
+  /* Drag sideways to spin the duck (see globeScene.js); vertical swipes
+     still scroll the page on touch screens. */
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.globe.is-dragging {
+  cursor: grabbing;
 }
 
 /* 80s vector-display glow around the wireframe duck */
