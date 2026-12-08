@@ -5,24 +5,7 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Prioridad alta
 
-- [x] **Sección de servicios.** Decir que trabajo como freelance y qué ofrezco:
-      webs y aplicaciones a medida, automatizar procesos que hoy van con Excel,
-      integraciones con IA, backend y APIs. Incluir cómo trabajo (pasos) y,
-      opcionalmente, un precio orientativo ("desde…").
-- [x] **Botón de contacto claro.** Tipo "¿Tienes un proyecto? Hablemos", con
-      correo o enlace para reservar una llamada (p. ej. Cal.com). Visible en la
-      cabecera y al final de la página, no solo en los iconos laterales.
-- [x] **Versión en español**, con palabras clave locales ("desarrollador
-      freelance Vigo / Galicia"). Hecho también en gallego (`/es/` y `/gl/`).
-      Falta: el CV en PDF sigue solo en inglés.
-- [x] **Casos reales en lugar de "Coming soon".** Quitar la tarjeta
-      `ProjectSkeleton` y añadir 2-3 casos (problema → solución → resultado),
-      contando trabajo profesional sin nombrar al cliente si hace falta:
-  - [x] Plataforma de pruebas que sustituyó flujos basados en hojas de cálculo
-  - [x] Servicio de OCR de matrículas en C++
-  - [x] Consultas SQL un 50 % más rápidas
-  - [x] Servidor MCP para herramientas internas
-  - [ ] TunaView (si se puede contar)
+- [ ] **Añadir TunaView como caso real**, si BlueAtlantIQ lo permite.
 - [ ] **Revisar los casos reales**: confirmar que el NDA permite contarlos así y
       añadir cifras concretas donde las haya (p. ej. cuánto bajó el tiempo de
       prueba en la plataforma).
@@ -31,40 +14,16 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
       "de hoja de cálculo a app".
 - [ ] **Un primer cliente real**, aunque sea con descuento, para tener un
       testimonio y un resultado de verdad.
-- [x] **Dominio propio**: `iagoporto.com`, comprado en Cloudflare, con HTTPS
-      en GitHub Pages y la web servida desde la raíz. Iconos cuadrados para
-      que el logo salga en los buscadores.
 
 ## Prioridad media
 
-- [x] **Reescribir el texto pensando en el cliente**: resultados en vez de
-      jerga (DDD, SAFe, "own the backlog"). Hecho en "Sobre mí"; la sección de
-      Experiencia mantiene el detalle técnico para reclutadores.
-- [x] **Frase principal más concreta**, p. ej. "Desarrollo software a medida
-      para empresas industriales y pymes: de la idea a producción."
 - [ ] **Generar confianza**: foto, 2-3 testimonios o recomendaciones de
       LinkedIn.
-- [x] **Indicar disponibilidad** (p. ej. "disponible para proyectos pequeños o
-      medianos").
 - [ ] **Revisar si el contrato con BlueAtlantIQ tiene cláusula de
       exclusividad** antes de anunciarme como freelance.
 
-## Arreglos rápidos en Experiencia (`src/components/ExperienceSection.jsx`)
-
-- [x] Fechas solapadas en Technica (SE abr 2025–sep 2026 / SE & PO ago–oct
-      2026): juntarlo como una evolución dentro de la misma empresa.
-- [x] Quitar la frase repetida "Built CI/CD pipelines that removed manual
-      deployment steps… hero moments", que aparece en dos puestos.
-- [x] El enlace de BlueAtlantIQ lleva a hermasa.com: enlazar a la web de
-      BlueAtlantIQ si existe.
-
 ## Dominio y visibilidad (lo hago yo, ~10 min cada uno)
 
-- [ ] **Google Search Console**: añadir `iagoporto.com` como propiedad de tipo
-      *dominio*, verificarla con un TXT en Cloudflare, enviar
-      `https://iagoporto.com/sitemap.xml` y pedir la indexación de la portada.
-- [ ] **Bing Webmaster Tools**: importar la configuración desde Search Console
-      (Bing también alimenta a DuckDuckGo).
 - [ ] **Enlazar `iagoporto.com` desde mis perfiles**: LinkedIn (contacto y
       extracto), GitHub (campo *Website* y descripción del repo), X. Cambiar
       cualquier enlace antiguo a `iagoporto.github.io/portfolio`.
@@ -85,6 +44,7 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Contenido pendiente
 
+- [ ] **Añadir `iagoporto.com` al CV**: ahora solo tiene GitHub y LinkedIn.
 - [ ] **CV en español** (y quizá en gallego), enlazado según el idioma de la
       página.
 - [ ] **Foto** en la web.
