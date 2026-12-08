@@ -5,3 +5,6 @@ Profile.pdf
 # Source CV documents: they hold private details (phone number)
 *.odt
 *.docx
+
+# Personal to-do list: kept local, never committed
+TODO.md

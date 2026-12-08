@@ -72,6 +72,8 @@ to the `gh-pages` branch, which GitHub Pages serves.
   zoom the camera or move it closer by hand, or the duck gets clipped as it
   turns. Make it bigger by giving `.globe` more room instead (on desktop its
   canvas already bleeds into the sidebar gaps and side padding).
+  Dragging sideways spins it (pointer events in `globeScene.js`, horizontal
+  only); `.globe` keeps `touch-action: pan-y` so vertical swipes still scroll.
 - **The 3D model is pre-baked.** The duck is procedural: edit the shape or line
   density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
   `duck.bin` under ~200 KB gzipped. To use an OBJ instead:

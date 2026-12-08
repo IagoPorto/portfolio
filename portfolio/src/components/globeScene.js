@@ -35,6 +35,37 @@ const HEADER_FIELDS = 2;
 const ALIGN = 4;
 const UINT16_MAX = 65535;
 
+// Dragging spins the duck around its vertical axis only. A full drag across
+// the canvas turns it about once; let go and it keeps the flick's speed,
+// easing back to its normal spin.
+const FULL_TURN = Math.PI * HALF;
+const MAX_SPIN = 0.35; // radians per frame, so a hard flick stays readable
+const SPIN_FRICTION = 0.95; // share of the extra speed kept each frame
+
+/**
+ * Next spin speed after a frame without dragging: the extra speed from a
+ * flick decays exponentially towards `base`.
+ * @param {number} velocity current speed (radians per frame)
+ * @param {number} base normal speed
+ * @returns {number}
+ */
+export function easeSpin(velocity, base) {
+  return base + (velocity - base) * SPIN_FRICTION;
+}
+
+/**
+ * Rotation for a horizontal drag of `dx` pixels on a canvas `width` wide.
+ * @returns {number} radians
+ */
+export function dragAngle(dx, width) {
+  return (dx / Math.max(width, 1)) * FULL_TURN;
+}
+
+/** Spin speed of a flick, capped at MAX_SPIN either way. */
+export function flickSpeed(angle) {
+  return Math.max(-MAX_SPIN, Math.min(MAX_SPIN, angle));
+}
+
 // Pre-baked, pre-scaled mesh produced by scripts/make-duck.js.
 const MODEL_URL = `${import.meta.env.BASE_URL}3D/duck.bin`;
 
@@ -123,12 +154,26 @@ export function mountGlobe(container, speedRef) {
   let frame = 0;
   let onScreen = true;
   let disposed = false;
+  // Drag state: the pointer being followed, its last x, the rotation dragged
+  // since the last frame, and the current spin speed (flick included).
+  let dragPointer = null;
+  let lastX = 0;
+  let dragged = 0;
+  let velocity = speedRef.current;
 
   const render = () => renderer.render(scene, camera);
 
   const loop = () => {
     frame = 0;
-    model.rotation.y += speedRef.current;
+    if (dragPointer !== null) {
+      // Follow the finger; its speed over the last frame becomes the flick.
+      model.rotation.y += dragged;
+      velocity = flickSpeed(dragged);
+      dragged = 0;
+    } else {
+      velocity = easeSpin(velocity, speedRef.current);
+      model.rotation.y += velocity;
+    }
     render();
     schedule();
   };
@@ -206,6 +251,47 @@ export function mountGlobe(container, speedRef) {
         });
   visibilityObserver?.observe(container);
 
+  const onPointerDown = (event) => {
+    if (!model || dragPointer !== null || event.button > 0) return;
+    dragPointer = event.pointerId;
+    lastX = event.clientX;
+    dragged = 0;
+    container.classList.add("is-dragging");
+    // Keep getting moves when the pointer leaves the canvas mid-drag.
+    try {
+      container.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer already gone (or synthetic): dragging still works inside.
+    }
+  };
+
+  const onPointerMove = (event) => {
+    if (event.pointerId !== dragPointer) return;
+    const angle = dragAngle(event.clientX - lastX, container.clientWidth);
+    lastX = event.clientX;
+    if (reducedMotion) {
+      // No animation loop: turn exactly as far as the pointer moves.
+      model.rotation.y += angle;
+      render();
+    } else {
+      dragged += angle;
+    }
+  };
+
+  const onPointerUp = (event) => {
+    if (event.pointerId !== dragPointer) return;
+    dragPointer = null;
+    container.classList.remove("is-dragging");
+    if (container.hasPointerCapture?.(event.pointerId)) {
+      container.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  container.addEventListener("pointerdown", onPointerDown);
+  container.addEventListener("pointermove", onPointerMove);
+  container.addEventListener("pointerup", onPointerUp);
+  container.addEventListener("pointercancel", onPointerUp);
+
   const onVisibilityChange = () => (document.hidden ? stop() : schedule());
 
   // The container's size follows the sidebar layout, not just the window.
@@ -224,6 +310,10 @@ export function mountGlobe(container, speedRef) {
     resizeObserver?.disconnect();
     window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibilityChange);
+    container.removeEventListener("pointerdown", onPointerDown);
+    container.removeEventListener("pointermove", onPointerMove);
+    container.removeEventListener("pointerup", onPointerUp);
+    container.removeEventListener("pointercancel", onPointerUp);
     material.dispose();
     geometry?.dispose();
     renderer.dispose();
