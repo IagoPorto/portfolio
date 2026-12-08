@@ -28,7 +28,7 @@ describe("ServicesSection", () => {
     render(<ServicesSection />);
     expect(screen.getByRole("link", { name: "Let's talk" })).toHaveAttribute(
       "href",
-      "mailto:iagoportomontes@gmail.com?subject=Freelance%20project",
+      "mailto:hola@iagoporto.com?subject=Freelance%20project",
     );
   });
 });

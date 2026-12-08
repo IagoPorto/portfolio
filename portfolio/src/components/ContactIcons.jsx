@@ -1,4 +1,5 @@
 import { useI18n } from "../i18n/index.js";
+import { EMAIL } from "../contact.js";
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa";
 
 const ContactIcons = () => {
@@ -21,7 +22,7 @@ const ContactIcons = () => {
       >
         <FaLinkedin className="icon" />
       </a>
-      <a href="mailto:iagoportomontes@gmail.com" aria-label={t.contact.email}>
+      <a href={`mailto:${EMAIL}`} aria-label={t.contact.email}>
         <FaEnvelope className="icon" />
       </a>
       <a

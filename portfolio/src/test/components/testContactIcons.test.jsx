@@ -41,10 +41,7 @@ describe("ContactIcons", () => {
       a.getAttribute("href")?.startsWith("mailto:"),
     );
     expect(emailLink).toBeDefined();
-    expect(emailLink).toHaveAttribute(
-      "href",
-      "mailto:iagoportomontes@gmail.com",
-    );
+    expect(emailLink).toHaveAttribute("href", "mailto:hola@iagoporto.com");
     expect(emailLink).not.toHaveAttribute("target");
     expect(emailLink).not.toHaveAttribute("rel");
   });

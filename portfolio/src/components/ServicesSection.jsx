@@ -1,7 +1,7 @@
 import { useI18n } from "../i18n/index.js";
 import "./ServicesSection.css";
+import { EMAIL } from "../contact.js";
 
-const EMAIL = "iagoportomontes@gmail.com";
 const SERVICE_IDS = ["webApps", "automation", "ai", "product"];
 
 export function ServicesSection() {
