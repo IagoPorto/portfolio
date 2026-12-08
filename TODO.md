@@ -47,20 +47,6 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 - [ ] **2-3 recomendaciones en LinkedIn** de antiguos compañeros o jefes, para
       añadirlas como testimonios.
 
-## Otros sitios
-
-- [ ] **Portfolio de mi novia**: su propio dominio (`sunombre.com`), registrado
-      a su nombre, en GitHub Pages o Cloudflare Pages.
-- [ ] **Web de la marca de mi padre**: dominio a su nombre (`.es` si vende
-      sobre todo en España; quizá también el `.com` para proteger la marca),
-      alojada en **Cloudflare Pages** (GitHub Pages no permite e-commerce).
-- [ ] **Tienda de mi padre**: empezar con la web estática + **Stripe** (Payment
-      Links o Checkout): sin cuota mensual, solo comisión por venta. Pasar a
-      Shopify si el catálogo crece. Cuenta de Stripe y cobros a su nombre.
-      Antes de vender: aviso legal, privacidad, cookies, condiciones de venta,
-      derecho de desistimiento de 14 días, y alta para facturar (consultar con
-      su gestor).
-
 ## Palabras clave para posicionar
 
 Para usar de forma natural en títulos, encabezados, descripción de la página,
