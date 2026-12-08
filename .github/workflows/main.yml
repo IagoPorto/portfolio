@@ -110,6 +110,12 @@ jobs:
           # build without analytics.
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
+      - name: Install Chromium for the CV PDFs
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Print the CV PDFs
+        run: npm run cv:pdf
+
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

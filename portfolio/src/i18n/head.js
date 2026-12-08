@@ -7,6 +7,7 @@ import {
   SITE_URL,
   pathForLang,
 } from "./index.js";
+import { cvPath } from "../cv/paths.js";
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ESCAPES[c]);
@@ -38,5 +39,20 @@ export function headTags(lang) {
     `<meta name="twitter:title" content="${escape(meta.title)}" />`,
     `<meta name="twitter:description" content="${escape(meta.socialDescription)}" />`,
     `<meta name="twitter:image:alt" content="${escape(meta.imageAlt)}" />`,
+  ].join("\n    ");
+}
+
+/** <head> tags of a language's CV page (/cv/, /es/cv/, /gl/cv/). */
+export function cvHeadTags(lang) {
+  const { cv } = DICTIONARIES[lang];
+  const alternates = LANGUAGES.map(
+    (code) =>
+      `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${cvPath(code)}" />`,
+  );
+  return [
+    `<title>${escape(cv.title)}</title>`,
+    `<meta name="description" content="${escape(cv.description)}" />`,
+    `<link rel="canonical" href="${SITE_URL}${cvPath(lang)}" />`,
+    ...alternates,
   ].join("\n    ");
 }

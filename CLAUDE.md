@@ -16,19 +16,23 @@ portfolio/
   src/i18n/                copy in en.js / es.js / gl.js, useI18n(), head.js (per-language <head>)
   src/components/          one component per file, CSS next to it
   src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
+  src/cv/                  the CV page (Cv.jsx, cv.css), built from the same dictionaries
+  src/jobs.js              job list shared by the Experience section and the CV
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
-  scripts/prerender.js     writes dist/index.html (en), dist/es/ and dist/gl/
+  scripts/prerender.js     writes dist/index.html (en), dist/es/, dist/gl/ and each one's cv/
+  scripts/cv-pdf.js        prints each cv/ page to cv/Iago-Porto-CV.pdf (+ dist/resume.pdf)
   scripts/analytics.js     Cloudflare Web Analytics tag, only when CF_BEACON_TOKEN is set
   scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
   scripts/obj-to-bin.js    converts any OBJ model into the same binary format
   scripts/mesh-bin.js      shared writer for that format
-  public/                  copied as-is: llms.txt, robots.txt, sitemap.xml, resume.pdf, 3D/
+  public/                  copied as-is: llms.txt, robots.txt, sitemap.xml, 3D/
 ```
 
 ## Commands (in `portfolio/`)
 
 - `npm run dev`: dev server (client-only rendering, no prerender)
 - `npm run build`: client build, SSR build, then prerender into `dist/index.html`
+- `npm run cv:pdf`: after a build, print the CV PDFs (needs `npx playwright install chromium` once)
 - `npm run preview`: serve `dist/` at http://localhost:4173/
 - `npm test`: Vitest (jsdom)
 - `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
@@ -43,7 +47,7 @@ to the `gh-pages` branch, which GitHub Pages serves.
 - **The site is served from the root of `iagoporto.com`.** `public/CNAME`
   must stay: the deploy rewrites the `gh-pages` branch, and without that file
   GitHub Pages drops the custom domain. Use `import.meta.env.BASE_URL` (now
-  `/`) or root paths like `/resume.pdf` for public assets.
+  `/`) or root paths like `/favicon.svg` for public assets.
 - **Markup must render identically on server and client.** The page is
   prerendered and hydrated: no `window`, `document`, `Date.now()` or random
   values during render. Put browser-only work in `useEffect`.
@@ -69,6 +73,12 @@ to the `gh-pages` branch, which GitHub Pages serves.
   density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
   `duck.bin` under ~200 KB gzipped. To use an OBJ instead:
   `node scripts/obj-to-bin.js <model.obj> public/3D/duck.bin [scale]`.
+- **The CV is generated, never edited by hand.** `/cv/`, `/es/cv/` and
+  `/gl/cv/` are static pages rendered from the dictionaries (experience
+  comes from `experience.jobs`, the rest from `cv`), and the deploy prints
+  them to PDF with Playwright. Change the copy, not a PDF. Never commit a
+  source CV document (`*.odt`, `*.docx`): it holds the phone number, which
+  stays off the public CV.
 - **Keep agent/SEO files in sync with content.** When experience, projects or
   contact details change, update `public/llms.txt`, the JSON-LD in
   `index.html`, and `lastmod` in `public/sitemap.xml`.
