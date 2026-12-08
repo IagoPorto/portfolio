@@ -116,15 +116,17 @@ const en = {
         position: "Software Engineer & Product Owner",
         start: "April 2025",
         end: "October 2026",
-        note: "Joined as a Software Engineer and took on the Product Owner role in August 2026.",
+        note: "Joined as a Software Engineer and was promoted to Product Owner in August 2026, while staying an active engineer on the team.",
         details: [
           "Designed and delivered a full-stack testing platform that replaced spreadsheet-driven workflows: engineers now launch vehicle tests with a single click (actual cheering witnessed).",
-          "Owned the product backlog: wrote and refined user stories, prioritized by business value, and planned sprints that kept the team shipping.",
-          "Aligned stakeholders and clients around the product vision, turning requirements into a clear roadmap the team can execute.",
-          "Led the platform's architecture and structured the backend around Domain-Driven Design, with PostgreSQL for relational data and SQLite for embedded, offline-friendly storage.",
-          "Built a test harness that automates vehicle test setups, so engineers run scenarios without manual wiring or configuration.",
-          "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to the team's internal tooling.",
-          "Built GitLab CI/CD pipelines and automated tests (pytest + Vitest) that made releases predictable instead of hero moments.",
+          "Built its management UI in TypeScript and React, integrated directly with the backend services, cutting UI-to-API latency by 30%.",
+          "Designed a distributed Python orchestration platform, structured with Domain-Driven Design, that replaced a Jenkins monolith with decoupled edge services running tests concurrently.",
+          "Owned the product backlog and roadmap: refined user stories, prioritized by business value and aligned stakeholders and clients around the product vision.",
+          "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to internal tooling, raising adoption among technical users by 15%.",
+          "Designed a multi-agent development harness on OpenCode, with specialized agents for frontend, backend, orchestration, QA and CI/CD.",
+          "Refactored the SQL persistence layers, cutting database latency by 40% across production services.",
+          "Re-engineered deployments with Nuitka-compiled Python binaries in Debian packages, cutting deployment time by 70% on low-resource machines.",
+          "Kept test coverage above 85% across the stack with TDD, Stryker mutation testing and Stagehand AI end-to-end tests, running in GitLab CI/CD.",
           "Mentored junior developers and our intern, and facilitated the team's Agile ceremonies and code reviews.",
         ],
       },
@@ -132,14 +134,14 @@ const en = {
         position: "Software Engineer",
         start: "May 2023",
         end: "March 2025",
+        note: "Full-time role alongside the final year of my Telecommunications Engineering degree.",
         details: [
-          "Designed and deployed Java/Spring microservices and REST APIs for industrial automation.",
-          "Refactored legacy modules, boosting performance and easing future maintenance.",
-          "Fine-tuned Oracle & PostgreSQL queries and managed schema changes via Liquibase.",
-          "Automated truck logistics and hooked up telecom-admin tools for public-sector clients.",
+          "Built Java Spring Boot REST APIs connecting 7,000+ devices to optimize real-time logistics routing.",
+          "Cut SQL runtimes by more than 50% by tuning Oracle and PostgreSQL queries in legacy codebases, managing schema changes with Liquibase and steadily reducing technical debt.",
+          "Developed a C++ OCR microservice for license-plate recognition, integrated via Spring, reducing reliance on third-party vendors.",
           "Built real-time monitoring panels in JavaFX and Android to visualize system health.",
-          "Developed a C++ OCR microservice for license-plate detection, integrated via Spring.",
-          "Cut SQL runtimes by over 50% and polished Android app workflows for better UX.",
+          "Integrated telecom administration tools for public-sector clients.",
+          "Fixed critical production bugs in an Agile Scrum team, keeping daily operations running.",
         ],
       },
     },
@@ -171,7 +173,7 @@ const en = {
         solution:
           "An MCP (Model Context Protocol) server that exposes a defined set of the team's tools to AI assistants.",
         result:
-          "Assistants can use the team's tools, but only through the operations the server allows.",
+          "Assistants can use the team's tools only through the operations the server allows, and adoption among technical users rose by 15%.",
       },
       sqlTuning: {
         context: "Industrial automation company · 2023–2025",
@@ -207,6 +209,70 @@ const en = {
           "Drone flight controller on Raspberry Pi + Navio: C++ PID loops, Kalman filtering and Zenoh telemetry.",
       },
     },
+  },
+  cv: {
+    title: "Iago Porto · CV",
+    description:
+      "CV of Iago Porto, full-stack software engineer and Product Owner in Vigo, Spain.",
+    headline: "Full-Stack Software Engineer & Product Owner",
+    location: "Vigo, Spain",
+    back: "iagoporto.com",
+    download: "Download PDF",
+    sections: {
+      profile: "Profile",
+      experience: "Experience",
+      education: "Education",
+      skills: "Technical skills",
+      languages: "Languages",
+    },
+    profile:
+      "Full-stack software engineer with 3+ years building production software across the stack, from React and TypeScript interfaces to Python and Java backends on PostgreSQL. I combine hands-on engineering with product ownership: as Product Owner at Technica Engineering I turned business needs into technical decisions and a roadmap, and I now build real-time software for industrial plants at BlueAtlantIQ. Strong track record evolving existing platforms, solving hard production issues and using AI-assisted tooling to raise quality and speed.",
+    education: [
+      {
+        school: "University of Vigo",
+        degree: "Telecommunications Engineering, specialization in Telematics",
+        start: "September 2020",
+        end: "May 2024",
+      },
+    ],
+    skills: [
+      {
+        label: "Languages & frameworks",
+        items:
+          "Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL",
+      },
+      {
+        label: "DevOps",
+        items: "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx",
+      },
+      {
+        label: "AI & developer tooling",
+        items:
+          "Model Context Protocol (MCP), AI-driven workflows, multi-agent harnesses, Stagehand AI",
+      },
+      {
+        label: "Architecture",
+        items:
+          "Distributed systems, microservices, Domain-Driven Design, hexagonal architecture, RabbitMQ",
+      },
+      {
+        label: "Testing & observability",
+        items:
+          "TDD, Stryker (mutation testing), Stagehand AI (E2E), Prometheus, Grafana, Loki",
+      },
+      {
+        label: "Databases",
+        items:
+          "PostgreSQL, SQLite, Oracle, relational design, query optimization",
+      },
+      {
+        label: "Product",
+        items:
+          "Product ownership, backlog prioritization, stakeholder alignment, Agile/Scrum",
+      },
+    ],
+    languages:
+      "Spanish (native), Galician (native), English (professional working proficiency)",
   },
   footer: {
     compiledWith: "Compiled with",

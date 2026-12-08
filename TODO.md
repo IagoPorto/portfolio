@@ -34,9 +34,6 @@ Ordenado de más a menos impacto. Al cambiar contenido, recuerda actualizar
 
 ## Contenido pendiente
 
-- [ ] **Añadir `iagoporto.com` al CV**: ahora solo tiene GitHub y LinkedIn.
-- [ ] **CV en español** (y quizá en gallego), enlazado según el idioma de la
-      página.
 - [ ] **Foto** en la web, cuando tenga una que me guste.
 - [ ] **2-3 recomendaciones en LinkedIn** de antiguos compañeros o jefes, para
       añadirlas como testimonios.

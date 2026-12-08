@@ -1,0 +1,64 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Cv } from "../../cv/Cv.jsx";
+import { cvPath, cvPdfPath } from "../../cv/paths.js";
+import { DICTIONARIES, LANGUAGES } from "../../i18n/index.js";
+import { EMAIL } from "../../contact.js";
+import { JOBS } from "../../jobs.js";
+
+const PHONE = /\+?\d[\d\s]{8,}\d/;
+
+describe("Cv", () => {
+  it.each(LANGUAGES)("renders every section and job in %s", (lang) => {
+    const t = DICTIONARIES[lang];
+    render(<Cv lang={lang} />);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Iago Porto" }),
+    ).toBeInTheDocument();
+    Object.values(t.cv.sections).forEach((title) => {
+      expect(
+        screen.getByRole("heading", { level: 2, name: title }),
+      ).toBeInTheDocument();
+    });
+    JOBS.forEach(({ id, companyName }) => {
+      const job = t.experience.jobs[id];
+      const heading = screen.getByRole("heading", {
+        level: 3,
+        name: `${job.position} · ${companyName}`,
+      });
+      const entry = heading.closest("article");
+      expect(within(entry).getAllByRole("listitem")).toHaveLength(
+        job.details.length,
+      );
+    });
+  });
+
+  it("links the email and the PDF next to the page", () => {
+    render(<Cv lang="es" />);
+    expect(screen.getByRole("link", { name: EMAIL })).toHaveAttribute(
+      "href",
+      `mailto:${EMAIL}`,
+    );
+    expect(
+      screen.getByRole("link", { name: DICTIONARIES.es.cv.download }),
+    ).toHaveAttribute("href", "Iago-Porto-CV.pdf");
+  });
+
+  it.each(LANGUAGES)("never shows a phone number in %s", (lang) => {
+    const text = renderToStaticMarkup(<Cv lang={lang} />).replace(
+      /<[^>]+>/g,
+      " ",
+    );
+    expect(text).not.toMatch(PHONE);
+  });
+});
+
+describe("CV paths", () => {
+  it("puts each CV next to its language's page", () => {
+    expect(cvPath("en")).toBe("/cv/");
+    expect(cvPath("gl")).toBe("/gl/cv/");
+    expect(cvPdfPath("es")).toBe("/es/cv/Iago-Porto-CV.pdf");
+  });
+});

@@ -35,7 +35,7 @@ const gl = {
     github: "Perfil de GitHub",
     linkedin: "Perfil de LinkedIn",
     email: "Escribir a hola@iagoporto.com",
-    resume: "Currículo (PDF, en inglés)",
+    resume: "Currículo (PDF)",
   },
   about: {
     title: "Sobre min",
@@ -115,15 +115,17 @@ const gl = {
         position: "Enxeñeiro de Software e Product Owner",
         start: "Abril 2025",
         end: "Outubro 2026",
-        note: "Entrei como enxeñeiro de software e asumín o rol de Product Owner en agosto de 2026.",
+        note: "Entrei como enxeñeiro de software e ascendéronme a Product Owner en agosto de 2026, sen deixar de programar no equipo.",
         details: [
           "Deseñei e entreguei unha plataforma de probas full-stack que substituíu os fluxos baseados en follas de cálculo: os enxeñeiros lanzan agora as probas de vehículos cun só clic (houbo aplausos, de verdade).",
-          "Xestionei o backlog do produto: escribín e refinei historias de usuario, priorizei por valor de negocio e planifiquei sprints que mantiñan o equipo entregando.",
-          "Aliñei stakeholders e clientes arredor da visión do produto, convertendo requisitos nunha folla de ruta clara que o equipo podía executar.",
-          "Liderei a arquitectura da plataforma e estruturei o backend con Domain-Driven Design, con PostgreSQL para os datos relacionais e SQLite para almacenamento embebido e que funciona sen conexión.",
-          "Construín un banco de probas que automatiza a configuración de tests de vehículos, para que os enxeñeiros lancen escenarios sen cableado nin configuración manual.",
-          "Creei un servidor MCP (Model Context Protocol) que dá aos asistentes de IA acceso seguro e controlado ás ferramentas internas do equipo.",
-          "Montei pipelines de CI/CD en GitLab e tests automáticos (pytest + Vitest) que fixeron as publicacións predicibles en lugar de heroicas.",
+          "Construín a súa interface de xestión en TypeScript e React, integrada directamente cos servizos backend, reducindo un 30 % a latencia entre a interface e a API.",
+          "Deseñei unha plataforma distribuída de orquestración en Python, estruturada con Domain-Driven Design, que substituíu un monolito de Jenkins por servizos edge desacoplados que executan probas en paralelo.",
+          "Xestionei o backlog e a folla de ruta do produto: refinei historias de usuario, priorizei por valor de negocio e aliñei stakeholders e clientes arredor da visión do produto.",
+          "Creei un servidor MCP (Model Context Protocol) que dá aos asistentes de IA acceso seguro e controlado a ferramentas internas, aumentando un 15 % a súa adopción entre usuarios técnicos.",
+          "Deseñei unha contorna de desenvolvemento multiaxente sobre OpenCode, con axentes especializados en frontend, backend, orquestración, QA e CI/CD.",
+          "Refactoricei as capas de persistencia SQL, reducindo un 40 % a latencia da base de datos nos servizos en produción.",
+          "Redeseñei os despregamentos con binarios de Python compilados con Nuitka en paquetes Debian, reducindo un 70 % o tempo de despregamento en equipos con poucos recursos.",
+          "Mantiven unha cobertura de tests superior ao 85 % en todo o stack con TDD, tests de mutación con Stryker e tests end-to-end con Stagehand AI, executados en GitLab CI/CD.",
           "Fun mentor de desenvolvedores junior e do noso bolseiro, e dinamicei as cerimonias áxiles e as revisións de código do equipo.",
         ],
       },
@@ -131,14 +133,14 @@ const gl = {
         position: "Enxeñeiro de Software",
         start: "Maio 2023",
         end: "Marzo 2025",
+        note: "A xornada completa, compaxinado co último curso de Enxeñaría de Telecomunicación.",
         details: [
-          "Deseñei e despreguei microservizos e APIs REST en Java/Spring para automatización industrial.",
-          "Refactoricei módulos herdados, mellorando o rendemento e facilitando o mantemento.",
-          "Optimicei consultas en Oracle e PostgreSQL e xestionei os cambios de esquema con Liquibase.",
-          "Automaticei a loxística de camións e integrei ferramentas de administración de telecomunicacións para clientes do sector público.",
+          "Desenvolvín APIs REST en Java Spring Boot que conectan máis de 7.000 dispositivos para optimizar en tempo real as rutas loxísticas.",
+          "Reducín a menos da metade o tempo de execución de consultas SQL optimizando Oracle e PostgreSQL en código herdado, xestionando os cambios de esquema con Liquibase e reducindo débeda técnica de forma continua.",
+          "Desenvolvín un microservizo de OCR en C++ para recoñecer matrículas, integrado con Spring, reducindo a dependencia de provedores externos.",
           "Desenvolvín paneis de monitorización en tempo real con JavaFX e Android para visualizar o estado dos sistemas.",
-          "Desenvolvín un microservizo de OCR en C++ para detectar matrículas, integrado con Spring.",
-          "Reducín a menos da metade o tempo de execución de consultas SQL e pulín os fluxos dunha app Android para mellorar a experiencia de usuario.",
+          "Integrei ferramentas de administración de telecomunicacións para clientes do sector público.",
+          "Resolvín erros críticos en produción dentro dun equipo Agile Scrum, mantendo a operativa diaria.",
         ],
       },
     },
@@ -170,7 +172,7 @@ const gl = {
         solution:
           "Un servidor MCP (Model Context Protocol) que ofrece aos asistentes de IA un conxunto definido de ferramentas do equipo.",
         result:
-          "Os asistentes poden usar as ferramentas do equipo, pero só coas operacións que o servidor permite.",
+          "Os asistentes só poden usar as ferramentas do equipo coas operacións que o servidor permite, e a súa adopción entre usuarios técnicos subiu un 15 %.",
       },
       sqlTuning: {
         context: "Empresa de automatización industrial · 2023–2025",
@@ -206,6 +208,69 @@ const gl = {
           "Controlador de voo dun dron en Raspberry Pi + Navio: lazos PID en C++, filtro de Kalman e telemetría con Zenoh.",
       },
     },
+  },
+  cv: {
+    title: "Iago Porto · CV",
+    description:
+      "CV de Iago Porto, enxeñeiro de software full-stack e Product Owner en Vigo.",
+    headline: "Enxeñeiro de Software Full-Stack e Product Owner",
+    location: "Vigo, España",
+    back: "iagoporto.com",
+    download: "Descargar PDF",
+    sections: {
+      profile: "Perfil",
+      experience: "Experiencia",
+      education: "Formación",
+      skills: "Habilidades técnicas",
+      languages: "Idiomas",
+    },
+    profile:
+      "Enxeñeiro de software full-stack con máis de 3 anos construíndo software en produción en todo o stack, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL. Combino a enxeñaría coa xestión de produto: como Product Owner en Technica Engineering convertín necesidades de negocio en decisións técnicas e nunha folla de ruta, e agora desenvolvo software en tempo real para plantas industriais en BlueAtlantIQ. Experiencia demostrada evolucionando plataformas existentes, resolvendo problemas complexos en produción e usando ferramentas de IA para mellorar a calidade e a velocidade.",
+    education: [
+      {
+        school: "Universidade de Vigo",
+        degree: "Enxeñaría de Telecomunicación, especialidade en Telemática",
+        start: "Setembro 2020",
+        end: "Maio 2024",
+      },
+    ],
+    skills: [
+      {
+        label: "Linguaxes e frameworks",
+        items:
+          "Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL",
+      },
+      {
+        label: "DevOps",
+        items: "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx",
+      },
+      {
+        label: "IA e ferramentas de desenvolvemento",
+        items:
+          "Model Context Protocol (MCP), fluxos de traballo con IA, contornas multiaxente, Stagehand AI",
+      },
+      {
+        label: "Arquitectura",
+        items:
+          "Sistemas distribuídos, microservizos, Domain-Driven Design, arquitectura hexagonal, RabbitMQ",
+      },
+      {
+        label: "Testing e observabilidade",
+        items:
+          "TDD, Stryker (tests de mutación), Stagehand AI (E2E), Prometheus, Grafana, Loki",
+      },
+      {
+        label: "Bases de datos",
+        items:
+          "PostgreSQL, SQLite, Oracle, deseño relacional, optimización de consultas",
+      },
+      {
+        label: "Produto",
+        items:
+          "Product ownership, priorización do backlog, aliñamento con stakeholders, Agile/Scrum",
+      },
+    ],
+    languages: "Español (nativo), galego (nativo), inglés (nivel profesional)",
   },
   footer: {
     compiledWith: "Compilado con",

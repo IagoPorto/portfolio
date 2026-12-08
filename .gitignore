@@ -1,3 +1,7 @@
 .vscode 
 .vscode/settings.json
 Profile.pdf
+
+# Source CV documents: they hold private details (phone number)
+*.odt
+*.docx

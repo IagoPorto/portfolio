@@ -10,7 +10,8 @@ This file is a plain-text summary of https://iagoporto.com/ for LLMs and AI agen
 - GitHub: https://github.com/IagoPorto
 - LinkedIn: https://www.linkedin.com/in/iagoportomontes/
 - X / Twitter: https://twitter.com/IagoPortoSWE
-- Resume (PDF): https://iagoporto.com/resume.pdf
+- CV (web page, generated from the same content as the site): https://iagoporto.com/cv/ (also /es/cv/ and /gl/cv/)
+- CV (PDF): https://iagoporto.com/cv/Iago-Porto-CV.pdf (Spanish: https://iagoporto.com/es/cv/Iago-Porto-CV.pdf, Galician: https://iagoporto.com/gl/cv/Iago-Porto-CV.pdf)
 
 ## Freelance services
 
@@ -26,15 +27,15 @@ How a project runs: an intro call about the problem, a written proposal (scope, 
 ## Experience
 
 - **Software Engineer, BlueAtlantIQ** (November 2026 – present): the new data and AI company of the Hermasa group in Vigo, building digital solutions for canning plants. Works on TunaView (real-time productivity and yield monitoring for tuna processing lines) and the Blue Edge agent (software running at the edge, inside the plants).
-- **Software Engineer & Product Owner, Technica Engineering Spain** (April 2025 – October 2026; joined as a Software Engineer, Product Owner from August 2026): full-stack testing platform that replaced spreadsheet workflows (React, TypeScript, Python, FastAPI, Django, Docker), product backlog and roadmap, DDD architecture on PostgreSQL/SQLite, a vehicle test harness, an MCP server for internal tooling, GitLab CI/CD and automated tests (pytest, Vitest), mentoring.
-- **Software Engineer, Imatia Innovation** (May 2023 – March 2025): Java/Spring microservices and REST APIs for industrial automation, Oracle/PostgreSQL tuning with Liquibase, JavaFX and Android monitoring panels, a C++ OCR microservice.
+- **Software Engineer & Product Owner, Technica Engineering Spain** (April 2025 – October 2026; joined as a Software Engineer, promoted to Product Owner in August 2026): full-stack testing platform that replaced spreadsheet workflows and lets engineers launch vehicle tests with one click (React, TypeScript, Python, FastAPI, Django, Docker); UI-to-API latency cut by 30%; a distributed Python orchestration platform (DDD) that replaced a Jenkins monolith; product backlog and roadmap; an MCP server for internal tooling (+15% adoption among technical users); a multi-agent development harness on OpenCode; database latency cut by 40%; deployments 70% faster with Nuitka-compiled binaries in Debian packages; test coverage above 85% (TDD, Stryker mutation testing, Stagehand AI end-to-end tests, GitLab CI/CD); mentoring.
+- **Software Engineer, Imatia Innovation** (May 2023 – March 2025, full-time alongside the last year of university): Java Spring Boot REST APIs connecting 7,000+ devices for real-time logistics routing, Oracle/PostgreSQL tuning with Liquibase (SQL runtimes cut by more than 50%), JavaFX and Android monitoring panels, a C++ OCR microservice for license-plate recognition.
 
 ## Case studies
 
 Work done for employers, described without confidential details.
 
 - **From spreadsheets to one-click vehicle tests** (automotive engineering company, 2025–2026): replaced spreadsheet-driven test preparation with a full-stack platform (FastAPI, Django, React, CI/CD); tests now start with one click.
-- **Safe AI access to internal tools** (automotive engineering company, 2026): an MCP server that exposes a defined set of the team's tools to AI assistants.
+- **Safe AI access to internal tools** (automotive engineering company, 2026): an MCP server that exposes a defined set of the team's tools to AI assistants; adoption among technical users rose by 15%.
 - **Database queries twice as fast** (industrial automation company, 2023–2025): tuned the heaviest Oracle and PostgreSQL queries, cutting runtimes by more than 50%; schema changes versioned with Liquibase.
 - **License-plate recognition as a service** (industrial automation company, 2023–2025): a C++ OCR microservice integrated with a Java/Spring platform.
 
@@ -43,9 +44,23 @@ Work done for employers, described without confidential details.
 - [AutoGuard](https://github.com/IagoPorto/autoguard) (university project): real-time Android app that detects driver drowsiness and distraction with MediaPipe Face Mesh.
 - [Firefly Drone](https://github.com/IagoPorto/Dron-Firefly) (university project): drone flight controller on Raspberry Pi + Navio with C++ PID loops, Kalman filtering and Zenoh telemetry.
 
+## Education
+
+- **Telecommunications Engineering, specialization in Telematics**, University of Vigo (September 2020 – May 2024).
+
 ## Skills
 
-Product ownership, Scrum, SAFe, Domain-Driven Design, Java, Spring, Python, Django, FastAPI, TypeScript, React, PostgreSQL, SQLite, Oracle, Android, C++, Docker, GitLab CI.
+- Languages & frameworks: Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL, C++, Android.
+- DevOps: Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx.
+- AI & developer tooling: Model Context Protocol (MCP), AI-driven workflows, multi-agent harnesses, Stagehand AI.
+- Architecture: distributed systems, microservices, Domain-Driven Design, hexagonal architecture, RabbitMQ.
+- Testing & observability: TDD, Stryker, Prometheus, Grafana, Loki.
+- Databases: PostgreSQL, SQLite, Oracle.
+- Product: product ownership, backlog prioritization, stakeholder alignment, Scrum, SAFe.
+
+## Languages
+
+Spanish (native), Galician (native), English (professional working proficiency).
 
 ## Optional
 
