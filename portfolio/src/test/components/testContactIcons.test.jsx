@@ -50,7 +50,7 @@ describe("ContactIcons", () => {
     render(<ContactIcons />);
     const resumeLink = screen
       .getAllByRole("link")
-      .find((a) => a.getAttribute("href") === "/resume.pdf");
+      .find((a) => a.getAttribute("href") === "/cv/Iago-Porto-CV.pdf");
     expect(resumeLink).toBeDefined();
     expect(resumeLink).toHaveAttribute("target", "_blank");
     expect(resumeLink).toHaveAttribute("rel", "noopener noreferrer");

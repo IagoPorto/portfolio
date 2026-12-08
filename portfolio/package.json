@@ -13,7 +13,8 @@
     "format:fix": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "cv:pdf": "node scripts/cv-pdf.js"
   },
   "dependencies": {
     "prop-types": "^15.8.1",
@@ -38,6 +39,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
+    "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

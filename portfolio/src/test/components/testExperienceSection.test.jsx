@@ -39,7 +39,7 @@ describe("ExperienceSection", () => {
     expect(screen.getByText("April 2025 - October 2026")).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Joined as a Software Engineer and took on the Product Owner role in August 2026.",
+        "Joined as a Software Engineer and was promoted to Product Owner in August 2026, while staying an active engineer on the team.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByText(/full-stack testing platform/)).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe("ExperienceSection", () => {
     );
     expect(new Set(bullets).size).toBe(bullets.length);
     expect(
-      bullets.filter((text) => text.includes("hero moments")),
+      bullets.filter((text) => text.includes("Stryker mutation testing")),
     ).toHaveLength(1);
   });
 
@@ -63,10 +63,10 @@ describe("ExperienceSection", () => {
     render(<ExperienceSection />);
 
     const imatiaDetails = [
-      "Designed and deployed Java/Spring microservices and REST APIs for industrial automation.",
-      "Fine-tuned Oracle & PostgreSQL queries and managed schema changes via Liquibase.",
-      "Developed a C++ OCR microservice for license-plate detection, integrated via Spring.",
-      "Cut SQL runtimes by over 50% and polished Android app workflows for better UX.",
+      "Built Java Spring Boot REST APIs connecting 7,000+ devices to optimize real-time logistics routing.",
+      "Cut SQL runtimes by more than 50% by tuning Oracle and PostgreSQL queries in legacy codebases, managing schema changes with Liquibase and steadily reducing technical debt.",
+      "Developed a C++ OCR microservice for license-plate recognition, integrated via Spring, reducing reliance on third-party vendors.",
+      "Built real-time monitoring panels in JavaFX and Android to visualize system health.",
     ];
     imatiaDetails.forEach((detail) => {
       expect(screen.getByText(detail)).toBeInTheDocument();

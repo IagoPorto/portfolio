@@ -1,0 +1,241 @@
+/* The CV page. scripts/prerender.js inlines this file into /cv/ pages; it is
+   not part of the site's bundle. On screen it shows an A4 sheet on the site's
+   dark background; printed (scripts/cv-pdf.js) it is the sheet alone. */
+
+:root {
+  --bg: #101112;
+  --accent: #f8cdc6;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --ink-muted: #4f5257;
+  --rose: #9c4f44;
+  --rule: #ecd3ce;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+.cv-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 1.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.cv-toolbar a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cv-toolbar a:hover,
+.cv-toolbar a:focus-visible {
+  text-decoration: underline;
+}
+
+.cv {
+  max-width: 210mm;
+  margin: 0 auto 3rem;
+  padding: 11mm 13mm;
+  background: var(--paper);
+  border-radius: 4px;
+}
+
+.cv-header {
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--accent);
+}
+
+.cv h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cv-headline {
+  margin: 0.5mm 0 2mm;
+  font-family: var(--font-display);
+  font-size: 12pt;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+}
+
+/* On screen, links need a 24px touch target; print keeps the tight line. */
+@media screen {
+  .cv-contact a {
+    display: inline-block;
+    min-height: 24px;
+    line-height: 24px;
+  }
+}
+
+.cv section {
+  margin-top: 3.5mm;
+}
+
+.cv h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin: 0 0 1.8mm;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 500;
+  /* Small enough that ATS text extraction still reads whole words. */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose);
+  break-after: avoid;
+}
+
+.cv h2::before {
+  content: "";
+  width: 10mm;
+  height: 1px;
+  background: var(--rose);
+}
+
+.cv p {
+  margin: 0;
+}
+
+.cv-entry {
+  margin-bottom: 2.5mm;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 4mm;
+  break-after: avoid;
+}
+
+.cv h3 {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.cv-dates {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cv-note {
+  margin-top: 0.5mm;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.cv-entry ul {
+  margin: 1mm 0 0;
+  padding-left: 4.5mm;
+}
+
+.cv-entry li {
+  margin-bottom: 0.4mm;
+  break-inside: avoid;
+}
+
+.cv-entry li::marker {
+  color: var(--rose);
+}
+
+.cv-skills {
+  display: grid;
+  gap: 0.6mm;
+  margin: 0;
+}
+
+.cv-skills div {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  gap: 4mm;
+}
+
+.cv-skills dt {
+  font-weight: 600;
+}
+
+.cv-skills dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cv {
+    padding: 1.5rem 1.25rem;
+    border-radius: 0;
+  }
+
+  .cv-skills div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media print {
+  body {
+    background: var(--paper);
+  }
+
+  .cv-toolbar {
+    display: none;
+  }
+
+  .cv {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .cv a {
+    text-decoration: none;
+  }
+}
