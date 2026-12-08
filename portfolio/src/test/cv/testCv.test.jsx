@@ -8,6 +8,7 @@ import { EMAIL } from "../../contact.js";
 import { JOBS } from "../../jobs.js";
 
 const PHONE = /\+?\d[\d\s]{8,}\d/;
+const MAX_TITLE_LENGTH = 30;
 
 describe("Cv", () => {
   it.each(LANGUAGES)("renders every section and job in %s", (lang) => {
@@ -52,6 +53,18 @@ describe("Cv", () => {
       " ",
     );
     expect(text).not.toMatch(PHONE);
+  });
+});
+
+describe("CV copy", () => {
+  it.each(LANGUAGES)("keeps section titles short in %s", (lang) => {
+    Object.values(DICTIONARIES[lang].cv.sections).forEach((title) => {
+      expect(title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
+    });
+  });
+
+  it.each(LANGUAGES)("opens the profile with the current job in %s", (lang) => {
+    expect(DICTIONARIES[lang].cv.profile).toMatch(/^[^.]*BlueAtlantIQ/);
   });
 });
 

@@ -212,8 +212,8 @@ const es = {
   cv: {
     title: "Iago Porto · CV",
     description:
-      "CV de Iago Porto, ingeniero de software full-stack y Product Owner en Vigo.",
-    headline: "Ingeniero de Software Full-Stack y Product Owner",
+      "CV de Iago Porto, ingeniero de software full-stack en BlueAtlantIQ (Vigo), con experiencia como Product Owner.",
+    headline: "Ingeniero de Software Full-Stack en BlueAtlantIQ",
     location: "Vigo, España",
     back: "iagoporto.com",
     download: "Descargar PDF",
@@ -225,7 +225,7 @@ const es = {
       languages: "Idiomas",
     },
     profile:
-      "Ingeniero de software full-stack con más de 3 años construyendo software en producción en todo el stack, de interfaces en React y TypeScript a backends en Python y Java sobre PostgreSQL. Combino la ingeniería con la gestión de producto: como Product Owner en Technica Engineering convertí necesidades de negocio en decisiones técnicas y en una hoja de ruta, y ahora desarrollo software en tiempo real para plantas industriales en BlueAtlantIQ. Experiencia demostrada evolucionando plataformas existentes, resolviendo problemas complejos en producción y usando herramientas de IA para mejorar la calidad y la velocidad.",
+      "Ingeniero de software full-stack en BlueAtlantIQ, la empresa de datos e IA del grupo Hermasa, donde desarrollo software en tiempo real para plantas conserveras: TunaView, que monitoriza la productividad y el rendimiento de las líneas de procesado de atún, y el agente Blue Edge, que se ejecuta dentro de las plantas. Más de 3 años construyendo software en producción en todo el stack, de interfaces en React y TypeScript a backends en Python y Java sobre PostgreSQL. Antes, ingeniero de software y Product Owner en Technica Engineering, donde convertí necesidades de negocio en decisiones técnicas y en una hoja de ruta. Experiencia demostrada evolucionando plataformas existentes, resolviendo problemas complejos en producción y usando herramientas de IA para mejorar la calidad y la velocidad.",
     education: [
       {
         school: "Universidad de Vigo",

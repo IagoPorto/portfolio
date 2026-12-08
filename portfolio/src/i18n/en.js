@@ -213,8 +213,8 @@ const en = {
   cv: {
     title: "Iago Porto · CV",
     description:
-      "CV of Iago Porto, full-stack software engineer and Product Owner in Vigo, Spain.",
-    headline: "Full-Stack Software Engineer & Product Owner",
+      "CV of Iago Porto, full-stack software engineer at BlueAtlantIQ in Vigo, Spain, with Product Owner experience.",
+    headline: "Full-Stack Software Engineer at BlueAtlantIQ",
     location: "Vigo, Spain",
     back: "iagoporto.com",
     download: "Download PDF",
@@ -226,7 +226,7 @@ const en = {
       languages: "Languages",
     },
     profile:
-      "Full-stack software engineer with 3+ years building production software across the stack, from React and TypeScript interfaces to Python and Java backends on PostgreSQL. I combine hands-on engineering with product ownership: as Product Owner at Technica Engineering I turned business needs into technical decisions and a roadmap, and I now build real-time software for industrial plants at BlueAtlantIQ. Strong track record evolving existing platforms, solving hard production issues and using AI-assisted tooling to raise quality and speed.",
+      "Full-stack software engineer at BlueAtlantIQ, the data and AI company of the Hermasa group, where I build real-time software for canning plants: TunaView, which monitors productivity and yield on tuna processing lines, and the Blue Edge agent that runs inside the plants. 3+ years building production software across the stack, from React and TypeScript interfaces to Python and Java backends on PostgreSQL. Before that, Software Engineer and Product Owner at Technica Engineering, where I turned business needs into technical decisions and a roadmap. Strong track record evolving existing platforms, solving hard production issues and using AI-assisted tooling to raise quality and speed.",
     education: [
       {
         school: "University of Vigo",

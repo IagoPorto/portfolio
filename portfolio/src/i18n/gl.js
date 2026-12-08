@@ -212,8 +212,8 @@ const gl = {
   cv: {
     title: "Iago Porto · CV",
     description:
-      "CV de Iago Porto, enxeñeiro de software full-stack e Product Owner en Vigo.",
-    headline: "Enxeñeiro de Software Full-Stack e Product Owner",
+      "CV de Iago Porto, enxeñeiro de software full-stack en BlueAtlantIQ (Vigo), con experiencia como Product Owner.",
+    headline: "Enxeñeiro de Software Full-Stack en BlueAtlantIQ",
     location: "Vigo, España",
     back: "iagoporto.com",
     download: "Descargar PDF",
@@ -225,7 +225,7 @@ const gl = {
       languages: "Idiomas",
     },
     profile:
-      "Enxeñeiro de software full-stack con máis de 3 anos construíndo software en produción en todo o stack, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL. Combino a enxeñaría coa xestión de produto: como Product Owner en Technica Engineering convertín necesidades de negocio en decisións técnicas e nunha folla de ruta, e agora desenvolvo software en tempo real para plantas industriais en BlueAtlantIQ. Experiencia demostrada evolucionando plataformas existentes, resolvendo problemas complexos en produción e usando ferramentas de IA para mellorar a calidade e a velocidade.",
+      "Enxeñeiro de software full-stack en BlueAtlantIQ, a empresa de datos e IA do grupo Hermasa, onde desenvolvo software en tempo real para plantas conserveiras: TunaView, que monitoriza a produtividade e o rendemento das liñas de procesado de atún, e o axente Blue Edge, que se executa dentro das plantas. Máis de 3 anos construíndo software en produción en todo o stack, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL. Antes, enxeñeiro de software e Product Owner en Technica Engineering, onde convertín necesidades de negocio en decisións técnicas e nunha folla de ruta. Experiencia demostrada evolucionando plataformas existentes, resolvendo problemas complexos en produción e usando ferramentas de IA para mellorar a calidade e a velocidade.",
     education: [
       {
         school: "Universidade de Vigo",
