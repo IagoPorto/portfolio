@@ -221,15 +221,15 @@ const es = {
       profile: "Perfil",
       experience: "Experiencia",
       education: "Formación",
-      skills: "Habilidades técnicas",
+      skills: "Habilidades",
       languages: "Idiomas",
     },
     profile:
-      "Ingeniero de software full-stack en BlueAtlantIQ, la empresa de datos e IA del grupo Hermasa, donde desarrollo software en tiempo real para plantas conserveras: TunaView, que monitoriza la productividad y el rendimiento de las líneas de procesado de atún, y el agente Blue Edge, que se ejecuta dentro de las plantas. Más de 3 años construyendo software en producción en todo el stack, de interfaces en React y TypeScript a backends en Python y Java sobre PostgreSQL. Antes, ingeniero de software y Product Owner en Technica Engineering, donde convertí necesidades de negocio en decisiones técnicas y en una hoja de ruta. Experiencia demostrada evolucionando plataformas existentes, resolviendo problemas complejos en producción y usando herramientas de IA para mejorar la calidad y la velocidad.",
+      "Ingeniero de software full-stack en BlueAtlantIQ (grupo Hermasa), donde desarrollo software en tiempo real para plantas conserveras. Más de 3 años llevando software a producción, de interfaces en React y TypeScript a backends en Python y Java sobre PostgreSQL, además de gestión de producto en Technica Engineering: backlog, hoja de ruta y stakeholders. Evoluciono plataformas existentes, resuelvo problemas complejos en producción y uso herramientas de IA para mejorar la calidad y la velocidad.",
     education: [
       {
         school: "Universidad de Vigo",
-        degree: "Ingeniería de Telecomunicación, especialidad en Telemática",
+        degree: "Ingeniería de Telecomunicación (Telemática)",
         start: "Septiembre 2020",
         end: "Mayo 2024",
       },
@@ -241,28 +241,19 @@ const es = {
           "Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL",
       },
       {
-        label: "DevOps",
-        items: "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx",
+        label: "Arquitectura y datos",
+        items:
+          "Sistemas distribuidos, microservicios, Domain-Driven Design, arquitectura hexagonal, RabbitMQ, PostgreSQL, SQLite, Oracle",
       },
       {
-        label: "IA y herramientas de desarrollo",
+        label: "DevOps y testing",
+        items:
+          "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx, TDD, Stryker, Prometheus, Grafana, Loki",
+      },
+      {
+        label: "Herramientas de IA",
         items:
           "Model Context Protocol (MCP), flujos de trabajo con IA, entornos multiagente, Stagehand AI",
-      },
-      {
-        label: "Arquitectura",
-        items:
-          "Sistemas distribuidos, microservicios, Domain-Driven Design, arquitectura hexagonal, RabbitMQ",
-      },
-      {
-        label: "Testing y observabilidad",
-        items:
-          "TDD, Stryker (tests de mutación), Stagehand AI (E2E), Prometheus, Grafana, Loki",
-      },
-      {
-        label: "Bases de datos",
-        items:
-          "PostgreSQL, SQLite, Oracle, diseño relacional, optimización de consultas",
       },
       {
         label: "Producto",

@@ -17,7 +17,7 @@
 
 @page {
   size: A4;
-  margin: 14mm 15mm;
+  margin: 11mm 13mm;
 }
 
 *,
@@ -31,8 +31,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 10pt;
-  line-height: 1.45;
+  font-size: 9.5pt;
+  line-height: 1.35;
 }
 
 a {
@@ -65,28 +65,28 @@ a {
 .cv {
   max-width: 210mm;
   margin: 0 auto 3rem;
-  padding: 14mm 15mm;
+  padding: 11mm 13mm;
   background: var(--paper);
   border-radius: 4px;
 }
 
 .cv-header {
-  padding-bottom: 4mm;
+  padding-bottom: 3mm;
   border-bottom: 2px solid var(--accent);
 }
 
 .cv h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 26pt;
+  font-size: 24pt;
   font-weight: 500;
   line-height: 1.1;
 }
 
 .cv-headline {
-  margin: 1mm 0 3mm;
+  margin: 0.5mm 0 2mm;
   font-family: var(--font-display);
-  font-size: 13pt;
+  font-size: 12pt;
   font-style: italic;
   color: var(--ink-muted);
 }
@@ -112,14 +112,14 @@ a {
 }
 
 .cv section {
-  margin-top: 5mm;
+  margin-top: 3.5mm;
 }
 
 .cv h2 {
   display: flex;
   align-items: center;
   gap: 3mm;
-  margin: 0 0 2.5mm;
+  margin: 0 0 1.8mm;
   font-family: var(--font-mono);
   font-size: 8.5pt;
   font-weight: 500;
@@ -142,7 +142,7 @@ a {
 }
 
 .cv-entry {
-  margin-bottom: 3.5mm;
+  margin-bottom: 2.5mm;
 }
 
 .cv-entry-head {
@@ -156,7 +156,7 @@ a {
 
 .cv h3 {
   margin: 0;
-  font-size: 10.5pt;
+  font-size: 10pt;
   font-weight: 600;
 }
 
@@ -174,12 +174,12 @@ a {
 }
 
 .cv-entry ul {
-  margin: 1.5mm 0 0;
+  margin: 1mm 0 0;
   padding-left: 4.5mm;
 }
 
 .cv-entry li {
-  margin-bottom: 0.8mm;
+  margin-bottom: 0.4mm;
   break-inside: avoid;
 }
 
@@ -189,13 +189,13 @@ a {
 
 .cv-skills {
   display: grid;
-  gap: 1.2mm;
+  gap: 0.6mm;
   margin: 0;
 }
 
 .cv-skills div {
   display: grid;
-  grid-template-columns: 48mm 1fr;
+  grid-template-columns: 44mm 1fr;
   gap: 4mm;
 }
 
