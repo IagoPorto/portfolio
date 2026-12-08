@@ -5,6 +5,7 @@
 import { copyFile, readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { printCv } from "./cv-page.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = `${root}dist/`;
@@ -27,14 +28,7 @@ try {
     await page.goto(pathToFileURL(`${dir}index.html`).href, {
       waitUntil: "networkidle",
     });
-    await page.evaluate(() => document.fonts.ready);
-    await page.pdf({
-      path: `${dir}${CV_PDF}`,
-      preferCSSPageSize: true,
-      printBackground: true,
-      tagged: true,
-      outline: true,
-    });
+    await printCv(page, `${dir}${CV_PDF}`);
     process.stdout.write(`Printed ${dir.slice(root.length)}${CV_PDF}\n`);
   }
 } finally {

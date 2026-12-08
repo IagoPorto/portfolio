@@ -6,6 +6,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { analyticsTag } from "./analytics.js";
+import { cvDocument, fontsUrlFrom, readCvCss } from "./cv-page.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = `${root}dist`;
@@ -49,34 +50,18 @@ for (const lang of LANGUAGES) {
 }
 
 // The CV reuses the site's fonts: same Google Fonts stylesheet as index.html.
-const fontsUrl = template.match(
-  /href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)"/,
-)?.[1];
-if (!fontsUrl) throw new Error("Missing the Google Fonts link in index.html");
-const cvCss = await readFile(`${root}src/cv/cv.css`, "utf8");
+const fontsUrl = fontsUrlFrom(template);
+const css = await readCvCss();
 
 for (const lang of LANGUAGES) {
-  const html = `<!doctype html>
-<html lang="${lang}">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    ${cvHeadTags(lang)}
-    <meta name="theme-color" content="#101112" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="${fontsUrl}" />
-    <style>
-${cvCss}    </style>
-  </head>
-  <body>
-    ${renderCv(lang)}
-  ${analytics}</body>
-</html>
-`;
+  const html = cvDocument({
+    lang,
+    head: cvHeadTags(lang),
+    body: renderCv(lang),
+    css,
+    fontsUrl,
+    analytics,
+  });
   const dir = `${distDir}${cvPath(lang)}`;
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}index.html`, html);
