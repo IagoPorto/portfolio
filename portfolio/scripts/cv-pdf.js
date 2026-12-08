@@ -12,6 +12,12 @@ const distDir = `${root}dist/`;
 const CV_DIR = "cv/";
 const CV_PDF = "Iago-Porto-CV.pdf";
 const LEGACY_PDF = "resume.pdf";
+// Resume best practice: one page until there are ~10 years to tell.
+const MAX_PAGES = 1;
+
+/** Page objects in a PDF written by Chromium (not the /Pages tree nodes). */
+const countPages = (pdf) =>
+  pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0;
 
 // Every folder of dist/ that holds a CV page: "" (English), "es/", "gl/".
 const entries = await readdir(distDir, { recursive: true });
@@ -28,7 +34,14 @@ try {
     await page.goto(pathToFileURL(`${dir}index.html`).href, {
       waitUntil: "networkidle",
     });
-    await printCv(page, `${dir}${CV_PDF}`);
+    const pdf = await printCv(page, `${dir}${CV_PDF}`);
+    const pages = countPages(pdf);
+    if (pages > MAX_PAGES) {
+      throw new Error(
+        `${dir.slice(root.length)}${CV_PDF} has ${pages} pages: the CV must fit on ${MAX_PAGES}. ` +
+          "Pick fewer bullets (cvDetails in src/jobs.js) or shorten the cv copy.",
+      );
+    }
     process.stdout.write(`Printed ${dir.slice(root.length)}${CV_PDF}\n`);
   }
 } finally {

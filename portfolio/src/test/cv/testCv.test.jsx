@@ -18,21 +18,24 @@ describe("Cv", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Iago Porto" }),
     ).toBeInTheDocument();
-    Object.values(t.cv.sections).forEach((title) => {
+    const { languages, ...sections } = t.cv.sections;
+    Object.values(sections).forEach((title) => {
       expect(
         screen.getByRole("heading", { level: 2, name: title }),
       ).toBeInTheDocument();
     });
-    JOBS.forEach(({ id, companyName }) => {
+    expect(screen.getByText(languages).tagName).toBe("DT");
+    JOBS.forEach(({ id, companyName, cvDetails }) => {
       const job = t.experience.jobs[id];
       const heading = screen.getByRole("heading", {
         level: 3,
         name: `${job.position} · ${companyName}`,
       });
       const entry = heading.closest("article");
-      expect(within(entry).getAllByRole("listitem")).toHaveLength(
-        job.details.length,
-      );
+      const items = within(entry)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent);
+      expect(items).toEqual(cvDetails.map((index) => job.details[index]));
     });
   });
 

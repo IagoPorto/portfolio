@@ -222,15 +222,15 @@ const en = {
       profile: "Profile",
       experience: "Experience",
       education: "Education",
-      skills: "Technical skills",
+      skills: "Skills",
       languages: "Languages",
     },
     profile:
-      "Full-stack software engineer at BlueAtlantIQ, the data and AI company of the Hermasa group, where I build real-time software for canning plants: TunaView, which monitors productivity and yield on tuna processing lines, and the Blue Edge agent that runs inside the plants. 3+ years building production software across the stack, from React and TypeScript interfaces to Python and Java backends on PostgreSQL. Before that, Software Engineer and Product Owner at Technica Engineering, where I turned business needs into technical decisions and a roadmap. Strong track record evolving existing platforms, solving hard production issues and using AI-assisted tooling to raise quality and speed.",
+      "Full-stack software engineer at BlueAtlantIQ (Hermasa group), building real-time software for canning plants. 3+ years shipping production software, from React and TypeScript interfaces to Python and Java backends on PostgreSQL, plus product ownership at Technica Engineering: backlog, roadmap and stakeholders. I evolve existing platforms, solve hard production issues and use AI-assisted tooling to raise quality and speed.",
     education: [
       {
         school: "University of Vigo",
-        degree: "Telecommunications Engineering, specialization in Telematics",
+        degree: "Telecommunications Engineering (Telematics)",
         start: "September 2020",
         end: "May 2024",
       },
@@ -242,28 +242,19 @@ const en = {
           "Python (FastAPI, Django), TypeScript, JavaScript, Node.js/Express, Java (Spring Boot), React, Astro, SQL",
       },
       {
-        label: "DevOps",
-        items: "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx",
+        label: "Architecture & data",
+        items:
+          "Distributed systems, microservices, Domain-Driven Design, hexagonal architecture, RabbitMQ, PostgreSQL, SQLite, Oracle",
       },
       {
-        label: "AI & developer tooling",
+        label: "DevOps & testing",
+        items:
+          "Docker, GitLab CI/CD, GitHub Actions, Jenkins, Nginx, TDD, Stryker, Prometheus, Grafana, Loki",
+      },
+      {
+        label: "AI tooling",
         items:
           "Model Context Protocol (MCP), AI-driven workflows, multi-agent harnesses, Stagehand AI",
-      },
-      {
-        label: "Architecture",
-        items:
-          "Distributed systems, microservices, Domain-Driven Design, hexagonal architecture, RabbitMQ",
-      },
-      {
-        label: "Testing & observability",
-        items:
-          "TDD, Stryker (mutation testing), Stagehand AI (E2E), Prometheus, Grafana, Loki",
-      },
-      {
-        label: "Databases",
-        items:
-          "PostgreSQL, SQLite, Oracle, relational design, query optimization",
       },
       {
         label: "Product",

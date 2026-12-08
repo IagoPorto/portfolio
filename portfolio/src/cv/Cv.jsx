@@ -54,8 +54,9 @@ export function Cv({ lang }) {
 
         <section>
           <h2>{cv.sections.experience}</h2>
-          {JOBS.map(({ id, companyName, companyUrl }) => {
+          {JOBS.map(({ id, companyName, companyUrl, cvDetails }) => {
             const job = t.experience.jobs[id];
+            const details = cvDetails.map((index) => job.details[index]);
             return (
               <article key={id} className="cv-entry">
                 <div className="cv-entry-head">
@@ -68,7 +69,7 @@ export function Cv({ lang }) {
                 </div>
                 {job.note && <p className="cv-note">{job.note}</p>}
                 <ul>
-                  {job.details.map((detail) => (
+                  {details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
@@ -102,12 +103,11 @@ export function Cv({ lang }) {
                 <dd>{group.items}</dd>
               </div>
             ))}
+            <div>
+              <dt>{cv.sections.languages}</dt>
+              <dd>{cv.languages}</dd>
+            </div>
           </dl>
-        </section>
-
-        <section>
-          <h2>{cv.sections.languages}</h2>
-          <p>{cv.languages}</p>
         </section>
       </main>
     </>
