@@ -79,7 +79,9 @@ to the `gh-pages` branch, which GitHub Pages serves.
 - **The CV is generated, never edited by hand.** `/cv/`, `/es/cv/` and
   `/gl/cv/` are static pages rendered from the dictionaries (experience
   comes from `experience.jobs`, the rest from `cv`), and the deploy prints
-  them to PDF with Playwright. Change the copy, not a PDF. Never commit a
+  them to PDF with Playwright. Change the copy, not a PDF. The CV must fit
+  on one A4 page (`cv:pdf` fails otherwise): each job's `cvDetails` in
+  `src/jobs.js` picks which bullets it keeps. Never commit a
   source CV document (`*.odt`, `*.docx`): it holds the phone number, which
   stays off the public CV.
 - **Keep agent/SEO files in sync with content.** When experience, projects or
