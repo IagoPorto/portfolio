@@ -34,7 +34,7 @@ const gl = {
     label: "Contacto",
     github: "Perfil de GitHub",
     linkedin: "Perfil de LinkedIn",
-    email: "Escribir a iagoportomontes@gmail.com",
+    email: "Escribir a hola@iagoporto.com",
     resume: "Currículo (PDF, en inglés)",
   },
   about: {

@@ -6,7 +6,7 @@ This file is a plain-text summary of https://iagoporto.com/ for LLMs and AI agen
 
 ## Contact
 
-- Email: iagoportomontes@gmail.com
+- Email: hola@iagoporto.com
 - GitHub: https://github.com/IagoPorto
 - LinkedIn: https://www.linkedin.com/in/iagoportomontes/
 - X / Twitter: https://twitter.com/IagoPortoSWE
@@ -14,7 +14,7 @@ This file is a plain-text summary of https://iagoporto.com/ for LLMs and AI agen
 
 ## Freelance services
 
-Available for freelance projects with companies and startups. To start one, email iagoportomontes@gmail.com.
+Available for freelance projects with companies and startups. To start one, email hola@iagoporto.com.
 
 - **Web apps & APIs**: internal tools, dashboards and client portals, from the database to the interface.
 - **Automation & integrations**: replacing manual steps and spreadsheet workflows with software, connecting existing systems, CI/CD.
