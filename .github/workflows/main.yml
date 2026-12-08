@@ -104,6 +104,11 @@ jobs:
 
       - name: Build (with prerender)
         run: npm run build
+        env:
+          # Cloudflare Web Analytics token: a repository *variable*, not a
+          # secret (it ships in the public HTML). Unset on forks, so they
+          # build without analytics.
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
