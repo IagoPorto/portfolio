@@ -1,8 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { cvDevServer } from './scripts/vite-cv-dev.js';
 
 export default defineConfig({
-  plugins: [react()],
+  // cvDevServer: /cv/ pages and their PDFs under `npm run dev`.
+  plugins: [react(), cvDevServer()],
   // Served from the root of https://iagoporto.com (see public/CNAME).
   base: '/',
   build: {

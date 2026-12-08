@@ -21,6 +21,8 @@ portfolio/
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
   scripts/prerender.js     writes dist/index.html (en), dist/es/, dist/gl/ and each one's cv/
   scripts/cv-pdf.js        prints each cv/ page to cv/Iago-Porto-CV.pdf (+ dist/resume.pdf)
+  scripts/cv-page.js       CV document + PDF printing, shared by the build and the dev server
+  scripts/vite-cv-dev.js   dev-server plugin: serves /cv/ pages and prints their PDFs on request
   scripts/analytics.js     Cloudflare Web Analytics tag, only when CF_BEACON_TOKEN is set
   scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
   scripts/obj-to-bin.js    converts any OBJ model into the same binary format
@@ -30,7 +32,8 @@ portfolio/
 
 ## Commands (in `portfolio/`)
 
-- `npm run dev`: dev server (client-only rendering, no prerender)
+- `npm run dev`: dev server (client-only rendering, no prerender; the CV pages
+  and PDFs are rendered on request)
 - `npm run build`: client build, SSR build, then prerender into `dist/index.html`
 - `npm run cv:pdf`: after a build, print the CV PDFs (needs `npx playwright install chromium` once)
 - `npm run preview`: serve `dist/` at http://localhost:4173/
