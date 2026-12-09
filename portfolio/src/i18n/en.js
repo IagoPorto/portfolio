@@ -51,7 +51,7 @@ const en = {
   services: {
     title: "Services",
     intro:
-      "I take on freelance projects for companies and startups that need to turn an idea, or a process that still lives in spreadsheets, into software that works in production.",
+      "I take on freelance projects for companies and startups that need to turn an idea, or a process that is still done by hand, into software that works in production.",
     items: {
       webApps: {
         title: "Web apps & APIs",
@@ -61,7 +61,7 @@ const en = {
       automation: {
         title: "Automation & integrations",
         description:
-          "Replace manual steps and spreadsheet workflows with software, connect the systems you already use, and set up CI/CD so releases stop being risky.",
+          "Replace manual, repetitive steps with software, connect the systems you already use, and set up CI/CD so releases stop being risky.",
       },
       ai: {
         title: "AI integration",
@@ -118,7 +118,7 @@ const en = {
         end: "October 2026",
         note: "Joined as a Software Engineer and was promoted to Product Owner in August 2026, while staying an active engineer on the team.",
         details: [
-          "Designed and delivered a full-stack testing platform that replaced spreadsheet-driven workflows: engineers now launch vehicle tests with a single click (actual cheering witnessed).",
+          "Designed and delivered a full-stack testing platform that replaced running vehicle tests by hand over SSH: a shared calendar with bookings stopped engineers from overwriting each other's runs, and tests now launch with a single click (actual cheering witnessed).",
           "Built its management UI in TypeScript and React, integrated directly with the backend services, cutting UI-to-API latency by 30%.",
           "Designed a distributed Python orchestration platform, structured with Domain-Driven Design, that replaced a Jenkins monolith with decoupled edge services running tests concurrently.",
           "Owned the product backlog and roadmap: refined user stories, prioritized by business value and aligned stakeholders and clients around the product vision.",
@@ -157,13 +157,13 @@ const en = {
     caseStudies: {
       testingPlatform: {
         context: "Automotive engineering company · 2025–2026",
-        title: "From spreadsheets to one-click vehicle tests",
+        title: "From SSH by hand to booked, one-click vehicle tests",
         problem:
-          "Engineers prepared and launched vehicle tests from spreadsheets and manual steps: slow, repetitive and easy to get wrong.",
+          "Engineers ran vehicle tests by hand, connecting to the test machines over SSH. When several connected to the same machine at once, they invalidated each other's runs.",
         solution:
-          "A full-stack testing platform: Python services (FastAPI, Django) that drive the test automation, a React interface on top, CI/CD pipelines and automated tests.",
+          "A full-stack testing platform: Python services (FastAPI, Django) that drive the test automation, a React interface with a calendar to book the test machines, CI/CD pipelines and automated tests.",
         result:
-          "Tests start with a single click, the spreadsheets are gone and engineers get to testing sooner. (Actual cheering witnessed.)",
+          "Each machine has one booking at a time, so runs no longer clash, and tests start with a single click. (Actual cheering witnessed.)",
       },
       mcpServer: {
         context: "Automotive engineering company · 2026",

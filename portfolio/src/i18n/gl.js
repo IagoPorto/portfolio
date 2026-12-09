@@ -50,7 +50,7 @@ const gl = {
   services: {
     title: "Servizos",
     intro:
-      "Fago proxectos freelance para empresas e startups que precisan converter unha idea, ou un proceso que aínda vive en follas de cálculo, en software que funcione en produción.",
+      "Fago proxectos freelance para empresas e startups que precisan converter unha idea, ou un proceso que aínda se fai a man, en software que funcione en produción.",
     items: {
       webApps: {
         title: "Aplicacións web e APIs",
@@ -60,7 +60,7 @@ const gl = {
       automation: {
         title: "Automatización e integracións",
         description:
-          "Substitúo pasos manuais e fluxos en follas de cálculo por software, conecto os sistemas que xa usas e monto CI/CD para que publicar deixe de ser un risco.",
+          "Substitúo pasos manuais e repetitivos por software, conecto os sistemas que xa usas e monto CI/CD para que publicar deixe de ser un risco.",
       },
       ai: {
         title: "Integración de IA",
@@ -117,7 +117,7 @@ const gl = {
         end: "Outubro 2026",
         note: "Entrei como enxeñeiro de software e ascendéronme a Product Owner en agosto de 2026, sen deixar de programar no equipo.",
         details: [
-          "Deseñei e entreguei unha plataforma de probas full-stack que substituíu os fluxos baseados en follas de cálculo: os enxeñeiros lanzan agora as probas de vehículos cun só clic (houbo aplausos, de verdade).",
+          "Deseñei e entreguei unha plataforma de probas full-stack que substituíu as probas de vehículos lanzadas a man por SSH: un calendario con reservas evitou que os enxeñeiros se pisasen as execucións uns a outros, e as probas lánzanse agora cun só clic (houbo aplausos, de verdade).",
           "Construín a súa interface de xestión en TypeScript e React, integrada directamente cos servizos backend, reducindo un 30 % a latencia entre a interface e a API.",
           "Deseñei unha plataforma distribuída de orquestración en Python, estruturada con Domain-Driven Design, que substituíu un monolito de Jenkins por servizos edge desacoplados que executan probas en paralelo.",
           "Xestionei o backlog e a folla de ruta do produto: refinei historias de usuario, priorizei por valor de negocio e aliñei stakeholders e clientes arredor da visión do produto.",
@@ -156,13 +156,13 @@ const gl = {
     caseStudies: {
       testingPlatform: {
         context: "Empresa de enxeñaría de automoción · 2025–2026",
-        title: "De follas de cálculo a probas de vehículos cun clic",
+        title: "De SSH a man a probas de vehículos reservadas e cun clic",
         problem:
-          "Os enxeñeiros preparaban e lanzaban as probas de vehículos con follas de cálculo e pasos manuais: lento, repetitivo e doado de errar.",
+          "Os enxeñeiros lanzaban as probas de vehículos a man, conectándose por SSH ás máquinas de probas. Cando varios se conectaban á vez á mesma máquina, invalidábanse as execucións uns a outros.",
         solution:
-          "Unha plataforma de probas full-stack: servizos en Python (FastAPI, Django) que dirixen a automatización, unha interface en React, pipelines de CI/CD e tests automáticos.",
+          "Unha plataforma de probas full-stack: servizos en Python (FastAPI, Django) que dirixen a automatización, unha interface en React cun calendario para reservar as máquinas de probas, pipelines de CI/CD e tests automáticos.",
         result:
-          "As probas lánzanse cun clic, as follas de cálculo desapareceron e os enxeñeiros empezan a probar antes. (Houbo aplausos, de verdade.)",
+          "Cada máquina ten unha soa reserva á vez, así que as execucións xa non chocan, e as probas lánzanse cun clic. (Houbo aplausos, de verdade.)",
       },
       mcpServer: {
         context: "Empresa de enxeñaría de automoción · 2026",
