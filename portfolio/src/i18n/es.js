@@ -50,7 +50,7 @@ const es = {
   services: {
     title: "Servicios",
     intro:
-      "Hago proyectos freelance para empresas y startups que necesitan convertir una idea, o un proceso que todavía vive en hojas de cálculo, en software que funcione en producción.",
+      "Hago proyectos freelance para empresas y startups que necesitan convertir una idea, o un proceso que todavía se hace a mano, en software que funcione en producción.",
     items: {
       webApps: {
         title: "Aplicaciones web y APIs",
@@ -60,7 +60,7 @@ const es = {
       automation: {
         title: "Automatización e integraciones",
         description:
-          "Sustituyo pasos manuales y flujos en hojas de cálculo por software, conecto los sistemas que ya usas y monto CI/CD para que publicar deje de ser un riesgo.",
+          "Sustituyo pasos manuales y repetitivos por software, conecto los sistemas que ya usas y monto CI/CD para que publicar deje de ser un riesgo.",
       },
       ai: {
         title: "Integración de IA",
@@ -117,7 +117,7 @@ const es = {
         end: "Octubre 2026",
         note: "Entré como ingeniero de software y me ascendieron a Product Owner en agosto de 2026, sin dejar de programar en el equipo.",
         details: [
-          "Diseñé y entregué una plataforma de pruebas full-stack que sustituyó los flujos basados en hojas de cálculo: los ingenieros lanzan ahora las pruebas de vehículos con un solo clic (hubo aplausos, de verdad).",
+          "Diseñé y entregué una plataforma de pruebas full-stack que sustituyó las pruebas de vehículos lanzadas a mano por SSH: un calendario con reservas evitó que los ingenieros se pisaran las ejecuciones unos a otros, y las pruebas se lanzan ahora con un solo clic (hubo aplausos, de verdad).",
           "Construí su interfaz de gestión en TypeScript y React, integrada directamente con los servicios backend, reduciendo un 30 % la latencia entre la interfaz y la API.",
           "Diseñé una plataforma distribuida de orquestación en Python, estructurada con Domain-Driven Design, que sustituyó un monolito de Jenkins por servicios edge desacoplados que ejecutan pruebas en paralelo.",
           "Gestioné el backlog y la hoja de ruta del producto: refiné historias de usuario, prioricé por valor de negocio y alineé a stakeholders y clientes en torno a la visión del producto.",
@@ -156,13 +156,13 @@ const es = {
     caseStudies: {
       testingPlatform: {
         context: "Empresa de ingeniería de automoción · 2025–2026",
-        title: "De hojas de cálculo a pruebas de vehículos con un clic",
+        title: "De SSH a mano a pruebas de vehículos reservadas y con un clic",
         problem:
-          "Los ingenieros preparaban y lanzaban las pruebas de vehículos con hojas de cálculo y pasos manuales: lento, repetitivo y fácil de equivocarse.",
+          "Los ingenieros lanzaban las pruebas de vehículos a mano, conectándose por SSH a las máquinas de pruebas. Cuando varios se conectaban a la vez a la misma máquina, se invalidaban las ejecuciones unos a otros.",
         solution:
-          "Una plataforma de pruebas full-stack: servicios en Python (FastAPI, Django) que dirigen la automatización, una interfaz en React, pipelines de CI/CD y tests automáticos.",
+          "Una plataforma de pruebas full-stack: servicios en Python (FastAPI, Django) que dirigen la automatización, una interfaz en React con un calendario para reservar las máquinas de pruebas, pipelines de CI/CD y tests automáticos.",
         result:
-          "Las pruebas se lanzan con un clic, las hojas de cálculo desaparecieron y los ingenieros empiezan a probar antes. (Hubo aplausos, de verdad.)",
+          "Cada máquina tiene una sola reserva a la vez, así que las ejecuciones ya no chocan, y las pruebas se lanzan con un clic. (Hubo aplausos, de verdad.)",
       },
       mcpServer: {
         context: "Empresa de ingeniería de automoción · 2026",
