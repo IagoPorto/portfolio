@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="__FONTS_URL__" />
+    <script type="importmap">
+      { "imports": { "three": "/three.module.js" } }
+    </script>
+    <style>
+      :root {
+        --bg: #101112;
+        --text: #f5efee;
+        --muted: rgba(245, 239, 238, 0.62);
+        --accent: #f8cdc6;
+        --font-display: "Fraunces", Georgia, serif;
+        --font-body: "Instrument Sans", system-ui, sans-serif;
+        --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+      }
+      body {
+        position: relative;
+        background:
+          radial-gradient(
+            ellipse 60% 70% at 78% 60%,
+            color-mix(in srgb, var(--accent) 9%, transparent),
+            transparent 70%
+          ),
+          var(--bg);
+      }
+      .text {
+        position: absolute;
+        inset: 64px auto 64px 72px;
+        width: 600px;
+        display: flex;
+        flex-direction: column;
+      }
+      .prompt {
+        margin: 0 0 auto;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+      .cursor {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.05em;
+        margin-left: 0.3em;
+        vertical-align: text-bottom;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 104px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        margin: 18px 0 0;
+        font-family: var(--font-mono);
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      p {
+        margin: 28px 0 0;
+        font-size: 27px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      p strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .badge {
+        align-self: flex-start;
+        margin-top: 34px;
+        padding: 10px 20px;
+        border: 1px solid rgba(245, 239, 238, 0.2);
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 18px;
+      }
+      .badge::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 12px;
+        border-radius: 50%;
+        background: #6fcf8a;
+        box-shadow: 0 0 8px #6fcf8a;
+      }
+      /* The same scene and glow as the site's sidebar. */
+      .globe {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 640px;
+        height: 630px;
+        /* Fade the floor out behind the text instead of a hard edge. */
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+        mask-image: linear-gradient(to right, transparent, #000 35%);
+      }
+      .globe canvas {
+        display: block;
+        filter: drop-shadow(0 0 3px var(--accent))
+          drop-shadow(
+            0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)
+          );
+      }
+      body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 2px,
+          rgb(0 0 0 / 0.2) 2px 3px
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <p class="prompt">&gt; iagoporto.com<span class="cursor"></span></p>
+      <h1>Iago Porto</h1>
+      <h2>__ROLE__</h2>
+      <p>__TAGLINE__</p>
+      <span class="badge">__CTA__</span>
+    </div>
+    <div class="globe" id="globe"></div>
+    <script type="module">
+      import { mountGlobe } from "/globeScene.js";
+      mountGlobe(
+        document.getElementById("globe"),
+        { current: 0 },
+        { onRotate: () => (window.cardReady = true) },
+      );
+    </script>
+  </body>
+</html>

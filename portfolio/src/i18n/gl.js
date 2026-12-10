@@ -29,6 +29,11 @@ const gl = {
       projects: "Proxectos",
     },
   },
+  globe: {
+    title: "pato_de_goma.exe",
+    rotation: "rot",
+    hint: "arrastra para xirar",
+  },
   languageSwitcher: { label: "Idioma" },
   contact: {
     label: "Contacto",

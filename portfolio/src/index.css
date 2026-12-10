@@ -186,10 +186,133 @@ h3 {
   cursor: grabbing;
 }
 
-/* 80s vector-display glow around the wireframe duck */
+/* 80s vector-display glow around the wireframe duck, with a faint CRT
+   flicker and, every few seconds, a short RGB-split glitch. */
+.globe {
+  position: relative;
+}
+
 .globe canvas {
+  display: block;
   filter: drop-shadow(0 0 3px var(--accent))
     drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent));
+  animation:
+    crt-flicker 4s steps(1) infinite,
+    crt-glitch 9s steps(1) infinite;
+}
+
+/* Scanlines over the whole display. */
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.2) 2px 3px
+  );
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 0.93;
+  }
+  33% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.96;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+
+@keyframes crt-glitch {
+  0%,
+  95% {
+    transform: none;
+  }
+  95.5% {
+    transform: translateX(4px) skewX(-6deg);
+    filter: drop-shadow(-3px 0 0 rgb(0 255 240 / 0.7))
+      drop-shadow(3px 0 0 rgb(255 40 90 / 0.7));
+  }
+  96.2% {
+    transform: translateX(-3px);
+    filter: drop-shadow(3px 0 0 rgb(0 255 240 / 0.6))
+      drop-shadow(-3px 0 0 rgb(255 40 90 / 0.6));
+  }
+  96.8% {
+    transform: none;
+  }
+}
+
+/* Terminal HUD in the display's corners (decorative, aria-hidden with the
+   rest of .globe). On desktop the canvas bleeds into the sidebar's gaps, so
+   the HUD is pulled back in by the same amount. */
+.globe-hud {
+  --hud-inset-y: 0.25rem;
+  --hud-inset-x: 0.25rem;
+  position: absolute;
+  inset: var(--hud-inset-y) var(--hud-inset-x);
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.globe-hud > span {
+  position: absolute;
+}
+
+.globe-hud-title {
+  top: 0;
+  left: 0;
+  color: var(--accent);
+}
+
+.globe-hud-rotation {
+  bottom: 0;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.globe-hud-hint {
+  right: 0;
+  bottom: 0;
+}
+
+.globe-hud-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 0.35em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: hud-blink 1.1s steps(1) infinite;
+}
+
+@keyframes hud-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe canvas,
+  .globe-hud-cursor {
+    animation: none;
+  }
 }
 
 /* Desktop sidebar: the duck takes whatever height is left, so the menu keeps
@@ -204,5 +327,10 @@ h3 {
     height: auto;
     min-height: 180px;
     margin: calc(-1 * var(--sidebar-gap)) calc(-1 * var(--sidebar-pad-x));
+  }
+
+  .left-section .globe-hud {
+    --hud-inset-y: var(--sidebar-gap);
+    --hud-inset-x: var(--sidebar-pad-x);
   }
 }

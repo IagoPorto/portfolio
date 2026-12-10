@@ -25,6 +25,7 @@ portfolio/
   scripts/vite-cv-dev.js   dev-server plugin: serves /cv/ pages and prints their PDFs on request
   scripts/analytics.js     Cloudflare Web Analytics tag, only when CF_BEACON_TOKEN is set
   scripts/make-duck.js     generates the rubber duck mesh, public/3D/duck.bin
+  scripts/make-card.js     renders public/twitter-card.png (scripts/card/card.html + the real duck)
   scripts/obj-to-bin.js    converts any OBJ model into the same binary format
   scripts/mesh-bin.js      shared writer for that format
   public/                  copied as-is: llms.txt, robots.txt, sitemap.xml, 3D/
@@ -36,6 +37,7 @@ portfolio/
   and PDFs are rendered on request)
 - `npm run build`: client build, SSR build, then prerender into `dist/index.html`
 - `npm run cv:pdf`: after a build, print the CV PDFs (needs `npx playwright install chromium` once)
+- `npm run card`: re-render the social card after changing the hero copy or the duck
 - `npm run preview`: serve `dist/` at http://localhost:4173/
 - `npm test`: Vitest (jsdom)
 - `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
@@ -74,6 +76,10 @@ to the `gh-pages` branch, which GitHub Pages serves.
   canvas already bleeds into the sidebar gaps and side padding).
   Dragging sideways spins it (pointer events in `globeScene.js`, horizontal
   only); `.globe` keeps `touch-action: pan-y` so vertical swipes still scroll.
+  The 80s look (outrun floor, scanlines, flicker, glitch, terminal HUD) all
+  stops under `prefers-reduced-motion`. Keep the floor grid ending in front
+  of the camera (`GRID_NEAR` under one radius): software renderers drop lines
+  that cross the camera plane.
 - **The 3D model is pre-baked.** The duck is procedural: edit the shape or line
   density in `scripts/make-duck.js`, then run `node scripts/make-duck.js`. Keep
   `duck.bin` under ~200 KB gzipped. To use an OBJ instead:
