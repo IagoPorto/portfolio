@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "cv:pdf": "node scripts/cv-pdf.js"
+    "cv:pdf": "node scripts/cv-pdf.js",
+    "card": "node scripts/make-card.js"
   },
   "dependencies": {
     "prop-types": "^15.8.1",

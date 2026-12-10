@@ -5,6 +5,7 @@ import {
   dragAngle,
   easeSpin,
   flickSpeed,
+  gridLines,
   spinEnvelope,
 } from "../../components/globeScene.js";
 
@@ -39,5 +40,14 @@ describe("spin by dragging", () => {
     for (let i = 0; i < 200; i += 1) velocity = easeSpin(velocity, 0.005);
     expect(velocity).toBeCloseTo(0.005, 4);
     expect(easeSpin(0.005, 0.005)).toBe(0.005);
+  });
+});
+
+describe("gridLines", () => {
+  it("draws both sets of floor lines, ending on the edges", () => {
+    // 2 cells across (x = -1, 0, 1) and 3 deep (z = -2 … 1): 3 + 4 lines.
+    const points = gridLines(1, 2, 1, 1);
+    expect(points.length).toBe((3 + 4) * 6);
+    expect(points.slice(0, 6)).toEqual(new Float32Array([-1, 0, -2, -1, 0, 1]));
   });
 });

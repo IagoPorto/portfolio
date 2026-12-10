@@ -30,6 +30,11 @@ const en = {
       projects: "Projects",
     },
   },
+  globe: {
+    title: "rubber_duck.exe",
+    rotation: "rot",
+    hint: "drag to spin",
+  },
   languageSwitcher: { label: "Language" },
   contact: {
     label: "Contact",

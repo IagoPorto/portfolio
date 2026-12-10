@@ -29,6 +29,11 @@ const es = {
       projects: "Proyectos",
     },
   },
+  globe: {
+    title: "patito_de_goma.exe",
+    rotation: "rot",
+    hint: "arrastra para girar",
+  },
   languageSwitcher: { label: "Idioma" },
   contact: {
     label: "Contacto",

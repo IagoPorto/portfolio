@@ -3,6 +3,8 @@ import {
   BufferGeometry,
   Color,
   Fog,
+  LineBasicMaterial,
+  LineSegments,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -67,7 +69,40 @@ export function flickSpeed(angle) {
 }
 
 // Pre-baked, pre-scaled mesh produced by scripts/make-duck.js.
-const MODEL_URL = `${import.meta.env.BASE_URL}3D/duck.bin`;
+// (`?.` and the fallback let scripts/make-card.js load this module unbundled.)
+const MODEL_URL = `${import.meta.env?.BASE_URL ?? "/"}3D/duck.bin`;
+
+// 80s "outrun" floor: a perspective grid under the duck that scrolls towards
+// the viewer and fades into the fog. Sizes are in units of the spin radius.
+const GRID_GAP = 0.06; // between the duck's bottom and the floor
+const GRID_HALF_WIDTH = 3;
+const GRID_DEPTH = 4; // how far behind the duck the floor reaches
+// How far in front of it. Under one spin radius, so the floor always ends in
+// front of the camera (fitCamera keeps it further away than that): lines
+// crossing the camera plane get dropped by some software renderers.
+const GRID_NEAR = 0.95;
+const GRID_CELLS = 16; // across the floor's width
+const GRID_OPACITY = 0.45;
+const GRID_SPEED = 0.012; // cells per frame
+
+/** Three-quarter view, beak towards the viewer's right. */
+const INITIAL_ROTATION = -0.6;
+
+/**
+ * Line segments of a flat grid on y = 0, `halfWidth` either side of x = 0
+ * and from z = -depth to z = near, with square cells of size `cell`.
+ * @returns {Float32Array} xyz pairs, ready for a LineSegments geometry
+ */
+export function gridLines(halfWidth, depth, near, cell) {
+  const points = [];
+  for (let x = -halfWidth; x <= halfWidth + cell / HALF; x += cell) {
+    points.push(x, 0, -depth, x, 0, near);
+  }
+  for (let z = -depth; z <= near + cell / HALF; z += cell) {
+    points.push(-halfWidth, 0, z, halfWidth, 0, z);
+  }
+  return new Float32Array(points);
+}
 
 /**
  * Decodes the binary mesh format written by scripts/mesh-bin.js.
@@ -95,23 +130,26 @@ export function decodeMesh(buffer) {
  * Measures how much room the mesh needs while it spins around the y axis.
  * @param {ArrayLike<number>} positions xyz triples
  * @param {number} tanHalfFov tan of half the camera's vertical field of view
- * @returns {{ radius: number, verticalDistance: number }} `radius`: furthest
- *   any vertex gets from the axis; `verticalDistance`: closest the camera can
- *   be without any vertex leaving the top or bottom edge at any angle.
+ * @returns {{ radius: number, verticalDistance: number, bottom: number }}
+ *   `radius`: furthest any vertex gets from the axis; `verticalDistance`:
+ *   closest the camera can be without any vertex leaving the top or bottom
+ *   edge at any angle; `bottom`: lowest y.
  */
 export function spinEnvelope(positions, tanHalfFov) {
   let radius = 0;
   let verticalDistance = 0;
+  let bottom = Infinity;
   for (let i = 0; i < positions.length; i += XYZ) {
     const r = Math.hypot(positions[i], positions[i + Z]);
     radius = Math.max(radius, r);
+    bottom = Math.min(bottom, positions[i + 1]);
     // Worst case: the vertex swings round to face the camera (depth = r).
     verticalDistance = Math.max(
       verticalDistance,
       r + Math.abs(positions[i + 1]) / tanHalfFov,
     );
   }
-  return { radius, verticalDistance };
+  return { radius, verticalDistance, bottom };
 }
 
 /**
@@ -119,9 +157,17 @@ export function spinEnvelope(positions, tanHalfFov) {
  * Rendering pauses while the container is off-screen or the tab is hidden.
  * @param {HTMLElement} container
  * @param {{ current: number }} speedRef rotation speed (radians per frame)
+ * @param {object} [options]
+ * @param {(radians: number) => void} [options.onRotate] called after each
+ *   frame with the duck's rotation, for the HUD readout
+ * @param {number} [options.rotation] starting rotation (radians)
  * @returns {() => void} cleanup
  */
-export function mountGlobe(container, speedRef) {
+export function mountGlobe(
+  container,
+  speedRef,
+  { onRotate, rotation = INITIAL_ROTATION } = {},
+) {
   const reducedMotion = window.matchMedia?.(
     "(prefers-reduced-motion: reduce)",
   )?.matches;
@@ -161,7 +207,18 @@ export function mountGlobe(container, speedRef) {
   let dragged = 0;
   let velocity = speedRef.current;
 
-  const render = () => renderer.render(scene, camera);
+  const gridMaterial = new LineBasicMaterial({
+    color: new Color(cssVar("--accent", FALLBACK_ACCENT)),
+    transparent: true,
+    opacity: GRID_OPACITY,
+  });
+  let grid = null;
+  let gridCell = 1;
+
+  const render = () => {
+    renderer.render(scene, camera);
+    if (model) onRotate?.(model.rotation.y);
+  };
 
   const loop = () => {
     frame = 0;
@@ -174,6 +231,8 @@ export function mountGlobe(container, speedRef) {
       velocity = easeSpin(velocity, speedRef.current);
       model.rotation.y += velocity;
     }
+    if (grid)
+      grid.position.z = (grid.position.z + gridCell * GRID_SPEED) % gridCell;
     render();
     schedule();
   };
@@ -204,7 +263,10 @@ export function mountGlobe(container, speedRef) {
       );
       resize();
       model = new Mesh(geometry, material);
+      model.rotation.y = rotation;
       scene.add(model);
+      grid = createGrid(envelope);
+      scene.add(grid);
       // Compile shaders off the main thread where supported.
       await renderer.compileAsync?.(scene, camera);
       if (disposed) return;
@@ -214,6 +276,26 @@ export function mountGlobe(container, speedRef) {
     .catch((error) => {
       if (error.name !== "AbortError") console.warn("Globe3D:", error);
     });
+
+  function createGrid({ radius, bottom }) {
+    gridCell = (radius * GRID_HALF_WIDTH * HALF) / GRID_CELLS;
+    const lines = new BufferGeometry();
+    lines.setAttribute(
+      "position",
+      new BufferAttribute(
+        gridLines(
+          radius * GRID_HALF_WIDTH,
+          radius * GRID_DEPTH,
+          radius * GRID_NEAR,
+          gridCell,
+        ),
+        XYZ,
+      ),
+    );
+    const floor = new LineSegments(lines, gridMaterial);
+    floor.position.y = bottom - radius * GRID_GAP;
+    return floor;
+  }
 
   // Place the camera as close as possible while the whole duck stays inside
   // the canvas at every rotation angle, so it never gets clipped.
@@ -315,7 +397,9 @@ export function mountGlobe(container, speedRef) {
     container.removeEventListener("pointerup", onPointerUp);
     container.removeEventListener("pointercancel", onPointerUp);
     material.dispose();
+    gridMaterial.dispose();
     geometry?.dispose();
+    grid?.geometry.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };
