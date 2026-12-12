@@ -5,19 +5,19 @@ const en = {
   meta: {
     title: "Iago Porto · Software Engineer & Product Owner",
     description:
-      "Iago Porto, Software Engineer & Product Owner. I build custom software for industrial companies and growing businesses, from the idea to production. Open to freelance projects.",
+      "Iago Porto, Software Engineer & Product Owner. I work side by side with clients and build custom software for industrial companies and growing businesses, from the idea to production. Open to freelance projects.",
     socialDescription:
-      "I build custom software for industrial companies and growing businesses, from the idea to production.",
+      "I work side by side with clients to turn their problems into software that runs in production.",
     ogLocale: "en_US",
     imageAlt: "Iago Porto, Software Engineer & Product Owner",
   },
   skipLink: "Skip to content",
   presentation: {
     role: "Software Engineer & Product Owner",
-    taglineBefore: "I build ",
-    taglineStrong: "custom software",
+    taglineBefore: "I work ",
+    taglineStrong: "side by side with clients",
     taglineAfter:
-      " for industrial companies and growing businesses, from the idea to production.",
+      " to turn their problems into software that runs in production.",
     cta: "Open to freelance projects",
   },
   menu: {
@@ -47,7 +47,7 @@ const en = {
     title: "About Me",
     paragraphs: [
       "I'm Iago Porto, a software engineer and product owner. I've spent the last few years building software for industry: automation platforms at Imatia, vehicle testing tools at Technica Engineering, and now real-time monitoring for canning plants at BlueAtlantIQ.",
-      "I work on the whole product, not just the code. I sit down with the people who will use it to work out what is worth building, then build it end to end, from the database to the interface, with tests and CI/CD so it stays easy to change.",
+      "I work directly with clients and users, as well as writing the code. I sit down with them to understand the problem and work out what is worth building. Then I build it end to end, from the database to the interface, with tests and CI/CD so it stays easy to change.",
       "I care about software that pays off: fewer manual steps, lower costs and tools people actually want to use. My usual stack is Python (FastAPI, Django), Java/Spring, TypeScript/React and PostgreSQL, with Android or C++ when the project needs them.",
       "Alongside my role at BlueAtlantIQ, I take on small and medium freelance projects. If you have one in mind, or just want to talk about software, write to me.",
       "When I'm not writing code, you can probably find me climbing, somewhere in a mountain, or trying not to misidentify a mushroom.",
@@ -71,7 +71,7 @@ const en = {
       ai: {
         title: "AI integration",
         description:
-          "Put AI to work on your own data and tools: assistants, MCP servers and LLM features with safe, controlled access to your systems.",
+          "We work out together where AI saves you time, and I connect it to your data and tools: assistants, MCP servers and LLM features, with safe, controlled access to your systems.",
       },
       product: {
         title: "Product & MVP",
@@ -115,6 +115,7 @@ const en = {
           "Joined BlueAtlantIQ, the new data and AI company of the Hermasa group (Vigo), which builds digital solutions for canning plants on top of Hermasa's canning machinery.",
           "Develop TunaView, the platform that monitors productivity and yield across tuna processing lines in real time.",
           "Build the Blue Edge agent, the software that runs at the edge, inside the canning plants, right next to the production lines.",
+          "Coming up: working directly with the canning plants too, so that what we build fits day-to-day work on the factory floor.",
         ],
       },
       technica: {
@@ -123,10 +124,10 @@ const en = {
         end: "October 2026",
         note: "Joined as a Software Engineer and was promoted to Product Owner in August 2026, while staying an active engineer on the team.",
         details: [
+          "Worked with clients and stakeholders to align the product vision, and turned it into a backlog, a roadmap and user stories prioritized by business value.",
           "Designed and delivered a full-stack testing platform that replaced running vehicle tests by hand over SSH: a shared calendar with bookings stopped engineers from overwriting each other's runs, and tests now launch with a single click (actual cheering witnessed).",
           "Built its management UI in TypeScript and React, integrated directly with the backend services, cutting UI-to-API latency by 30%.",
           "Designed a distributed Python orchestration platform, structured with Domain-Driven Design, that replaced a Jenkins monolith with decoupled edge services running tests concurrently.",
-          "Owned the product backlog and roadmap: refined user stories, prioritized by business value and aligned stakeholders and clients around the product vision.",
           "Created an MCP (Model Context Protocol) server that gives AI assistants safe, controlled access to internal tooling, raising adoption among technical users by 15%.",
           "Designed a multi-agent development harness on OpenCode, with specialized agents for frontend, backend, orchestration, QA and CI/CD.",
           "Refactored the SQL persistence layers, cutting database latency by 40% across production services.",
@@ -231,7 +232,7 @@ const en = {
       languages: "Languages",
     },
     profile:
-      "Full-stack software engineer at BlueAtlantIQ (Hermasa group), building real-time software for canning plants. 3+ years shipping production software, from React and TypeScript interfaces to Python and Java backends on PostgreSQL, plus product ownership at Technica Engineering: backlog, roadmap and stakeholders. I evolve existing platforms, solve hard production issues and use AI-assisted tooling to raise quality and speed.",
+      "Full-stack software engineer at BlueAtlantIQ (Hermasa group), building real-time software for canning plants. 3+ years shipping production software, from React and TypeScript interfaces to Python and Java backends on PostgreSQL, plus product ownership and direct client work at Technica Engineering. I evolve existing platforms, solve hard production issues and use AI-assisted tooling to raise quality and speed.",
     education: [
       {
         school: "University of Vigo",
@@ -264,7 +265,7 @@ const en = {
       {
         label: "Product",
         items:
-          "Product ownership, backlog prioritization, stakeholder alignment, Agile/Scrum",
+          "Product ownership, client-facing work, backlog prioritization, stakeholder alignment, Agile/Scrum",
       },
     ],
     languages:
