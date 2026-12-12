@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://iagoporto.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://iagoporto.com/es/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://iagoporto.com/gl/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/" />
@@ -27,27 +27,27 @@
   </url>
   <url>
     <loc>https://iagoporto.com/cv/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/cv/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/cv/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/cv/" />
   </url>
   <url>
     <loc>https://iagoporto.com/es/cv/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/cv/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/cv/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/cv/" />
   </url>
   <url>
     <loc>https://iagoporto.com/gl/cv/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://iagoporto.com/cv/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://iagoporto.com/es/cv/" />
     <xhtml:link rel="alternate" hreflang="gl" href="https://iagoporto.com/gl/cv/" />
   </url>
   <url>
     <loc>https://iagoporto.com/llms.txt</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

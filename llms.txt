@@ -1,6 +1,6 @@
 # Iago Porto
 
-> Software Engineer & Product Owner based in Spain. I build custom software for industrial companies and growing businesses, from the idea to production. Currently at BlueAtlantIQ, the data and AI company of the Hermasa canning-technology group, and open to small and medium freelance projects.
+> Software Engineer & Product Owner based in Spain. I work side by side with clients and build custom software for industrial companies and growing businesses, from the idea to production. Currently at BlueAtlantIQ, the data and AI company of the Hermasa canning-technology group, and open to small and medium freelance projects.
 
 This file is a plain-text summary of https://iagoporto.com/ for LLMs and AI agents. The page itself is fully server-rendered HTML, so it can also be read without running JavaScript. It is available in English (https://iagoporto.com/), Spanish (https://iagoporto.com/es/) and Galician (https://iagoporto.com/gl/).
 
@@ -19,15 +19,15 @@ Available for freelance projects with companies and startups. To start one, emai
 
 - **Web apps & APIs**: internal tools, dashboards and client portals, from the database to the interface.
 - **Automation & integrations**: replacing manual, repetitive steps with software, connecting existing systems, CI/CD.
-- **AI integration**: assistants, MCP servers and LLM features with safe, controlled access to a company's own data and tools.
+- **AI integration**: working out with the client where AI saves time, then building assistants, MCP servers and LLM features with safe, controlled access to a company's own data and tools.
 - **Product & MVP**: shaping an idea into a scoped MVP and a realistic roadmap.
 
 How a project runs: an intro call about the problem, a written proposal (scope, timeline, budget), short iterations with working demos, then delivery (deployed, documented, handed over).
 
 ## Experience
 
-- **Software Engineer, BlueAtlantIQ** (November 2026 – present): the new data and AI company of the Hermasa group in Vigo, building digital solutions for canning plants. Works on TunaView (real-time productivity and yield monitoring for tuna processing lines) and the Blue Edge agent (software running at the edge, inside the plants).
-- **Software Engineer & Product Owner, Technica Engineering Spain** (April 2025 – October 2026; joined as a Software Engineer, promoted to Product Owner in August 2026): full-stack testing platform that replaced running vehicle tests by hand over SSH, with a calendar to book the test machines (no more clashing runs) and one-click launches (React, TypeScript, Python, FastAPI, Django, Docker); UI-to-API latency cut by 30%; a distributed Python orchestration platform (DDD) that replaced a Jenkins monolith; product backlog and roadmap; an MCP server for internal tooling (+15% adoption among technical users); a multi-agent development harness on OpenCode; database latency cut by 40%; deployments 70% faster with Nuitka-compiled binaries in Debian packages; test coverage above 85% (TDD, Stryker mutation testing, Stagehand AI end-to-end tests, GitLab CI/CD); mentoring.
+- **Software Engineer, BlueAtlantIQ** (November 2026 – present): the new data and AI company of the Hermasa group in Vigo, building digital solutions for canning plants. Works on TunaView (real-time productivity and yield monitoring for tuna processing lines) and the Blue Edge agent (software running at the edge, inside the plants). Will also be working directly with the canning plants.
+- **Software Engineer & Product Owner, Technica Engineering Spain** (April 2025 – October 2026; joined as a Software Engineer, promoted to Product Owner in August 2026): worked with clients and stakeholders to align the product vision and turned it into the backlog and roadmap; full-stack testing platform that replaced running vehicle tests by hand over SSH, with a calendar to book the test machines (no more clashing runs) and one-click launches (React, TypeScript, Python, FastAPI, Django, Docker); UI-to-API latency cut by 30%; a distributed Python orchestration platform (DDD) that replaced a Jenkins monolith; an MCP server for internal tooling (+15% adoption among technical users); a multi-agent development harness on OpenCode; database latency cut by 40%; deployments 70% faster with Nuitka-compiled binaries in Debian packages; test coverage above 85% (TDD, Stryker mutation testing, Stagehand AI end-to-end tests, GitLab CI/CD); mentoring.
 - **Software Engineer, Imatia Innovation** (May 2023 – March 2025, full-time alongside the last year of university): Java Spring Boot REST APIs connecting 7,000+ devices for real-time logistics routing, Oracle/PostgreSQL tuning with Liquibase (SQL runtimes cut by more than 50%), JavaFX and Android monitoring panels, a C++ OCR microservice for license-plate recognition.
 
 ## Case studies
@@ -56,7 +56,7 @@ Work done for employers, described without confidential details.
 - Architecture: distributed systems, microservices, Domain-Driven Design, hexagonal architecture, RabbitMQ.
 - Testing & observability: TDD, Stryker, Prometheus, Grafana, Loki.
 - Databases: PostgreSQL, SQLite, Oracle.
-- Product: product ownership, backlog prioritization, stakeholder alignment, Scrum, SAFe.
+- Product: product ownership, client-facing work, backlog prioritization, stakeholder alignment, Scrum, SAFe.
 
 ## Languages
 
