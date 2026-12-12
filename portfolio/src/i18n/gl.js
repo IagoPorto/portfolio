@@ -4,19 +4,19 @@ const gl = {
   meta: {
     title: "Iago Porto · Enxeñeiro de Software e Product Owner",
     description:
-      "Iago Porto, enxeñeiro de software e Product Owner en Galicia. Desenvolvo software á medida para empresas industriais e negocios en crecemento, da idea á produción. Aberto a proxectos freelance.",
+      "Iago Porto, enxeñeiro de software e Product Owner en Galicia. Traballo man a man co cliente e desenvolvo software á medida para empresas industriais e negocios en crecemento, da idea á produción. Aberto a proxectos freelance.",
     socialDescription:
-      "Desenvolvo software á medida para empresas industriais e negocios en crecemento, da idea á produción.",
+      "Traballo man a man co cliente para converter os seus problemas en software que funciona en produción.",
     ogLocale: "gl_ES",
     imageAlt: "Iago Porto, enxeñeiro de software e Product Owner",
   },
   skipLink: "Saltar ao contido",
   presentation: {
     role: "Enxeñeiro de Software e Product Owner",
-    taglineBefore: "Desenvolvo ",
-    taglineStrong: "software á medida",
+    taglineBefore: "Traballo ",
+    taglineStrong: "man a man co cliente",
     taglineAfter:
-      " para empresas industriais e negocios en crecemento, da idea á produción.",
+      " para converter os seus problemas en software que funciona en produción.",
     cta: "Aberto a proxectos freelance",
   },
   menu: {
@@ -46,7 +46,7 @@ const gl = {
     title: "Sobre min",
     paragraphs: [
       "Son Iago Porto, enxeñeiro de software e Product Owner. Levo os últimos anos construíndo software para a industria: plataformas de automatización en Imatia, ferramentas de probas de vehículos en Technica Engineering e, agora, monitorización en tempo real para conserveiras en BlueAtlantIQ.",
-      "Traballo en todo o produto, non só no código. Séntome con quen o vai usar para decidir que paga a pena construír, e despois constrúoo de principio a fin, da base de datos á interface, con tests e CI/CD para que siga sendo doado de cambiar.",
+      "Trato directamente con clientes e usuarios, ademais de programar. Séntome con eles para entender o problema e decidir que paga a pena construír. Despois constrúoo de principio a fin, da base de datos á interface, con tests e CI/CD para que siga sendo doado de cambiar.",
       "Impórtame o software que compensa: menos pasos manuais, menos custos e ferramentas que a xente quere usar. O meu stack habitual é Python (FastAPI, Django), Java/Spring, TypeScript/React e PostgreSQL, con Android ou C++ cando o proxecto o pide.",
       "Ademais do meu posto en BlueAtlantIQ, acepto proxectos freelance pequenos e medianos. Se tes un en mente, ou simplemente queres falar de software, escríbeme.",
       "Cando non estou programando, seguramente me atopes escalando, nalgún monte ou intentando non confundir un cogomelo.",
@@ -70,7 +70,7 @@ const gl = {
       ai: {
         title: "Integración de IA",
         description:
-          "Pon a IA a traballar cos teus datos e ferramentas: asistentes, servidores MCP e funcións con LLM con acceso seguro e controlado aos teus sistemas.",
+          "Vemos xuntos onde che aforra traballo a IA e conéctoa aos teus datos e ferramentas: asistentes, servidores MCP e funcións con LLM, con acceso seguro e controlado aos teus sistemas.",
       },
       product: {
         title: "Produto e MVP",
@@ -114,6 +114,7 @@ const gl = {
           "Incorporeime a BlueAtlantIQ, a nova empresa de datos e IA do grupo Hermasa (Vigo), que desenvolve solucións dixitais para conserveiras sobre a maquinaria de Hermasa.",
           "Desenvolvo TunaView, a plataforma que monitoriza en tempo real a produtividade e o rendemento das liñas de procesado de atún.",
           "Constrúo o axente Blue Edge, o software que se executa no edge, dentro das conserveiras, xunto ás liñas de produción.",
+          "Proximamente traballarei tamén directamente coas conserveiras, para que o que construímos encaixe co día a día da planta.",
         ],
       },
       technica: {
@@ -122,10 +123,10 @@ const gl = {
         end: "Outubro 2026",
         note: "Entrei como enxeñeiro de software e ascendéronme a Product Owner en agosto de 2026, sen deixar de programar no equipo.",
         details: [
+          "Traballei con clientes e stakeholders para aliñar a visión do produto, e convertina en backlog, folla de ruta e historias de usuario priorizadas por valor de negocio.",
           "Deseñei e entreguei unha plataforma de probas full-stack que substituíu as probas de vehículos lanzadas a man por SSH: un calendario con reservas evitou que os enxeñeiros se pisasen as execucións uns a outros, e as probas lánzanse agora cun só clic (houbo aplausos, de verdade).",
           "Construín a súa interface de xestión en TypeScript e React, integrada directamente cos servizos backend, reducindo un 30 % a latencia entre a interface e a API.",
           "Deseñei unha plataforma distribuída de orquestración en Python, estruturada con Domain-Driven Design, que substituíu un monolito de Jenkins por servizos edge desacoplados que executan probas en paralelo.",
-          "Xestionei o backlog e a folla de ruta do produto: refinei historias de usuario, priorizei por valor de negocio e aliñei stakeholders e clientes arredor da visión do produto.",
           "Creei un servidor MCP (Model Context Protocol) que dá aos asistentes de IA acceso seguro e controlado a ferramentas internas, aumentando un 15 % a súa adopción entre usuarios técnicos.",
           "Deseñei unha contorna de desenvolvemento multiaxente sobre OpenCode, con axentes especializados en frontend, backend, orquestración, QA e CI/CD.",
           "Refactoricei as capas de persistencia SQL, reducindo un 40 % a latencia da base de datos nos servizos en produción.",
@@ -230,7 +231,7 @@ const gl = {
       languages: "Idiomas",
     },
     profile:
-      "Enxeñeiro de software full-stack en BlueAtlantIQ (grupo Hermasa), onde desenvolvo software en tempo real para plantas conserveiras. Máis de 3 anos levando software a produción, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL, ademais de xestión de produto en Technica Engineering: backlog, folla de ruta e stakeholders. Evoluciono plataformas existentes, resolvo problemas complexos en produción e uso ferramentas de IA para mellorar a calidade e a velocidade.",
+      "Enxeñeiro de software full-stack en BlueAtlantIQ (grupo Hermasa), onde desenvolvo software en tempo real para plantas conserveiras. Máis de 3 anos levando software a produción, de interfaces en React e TypeScript a backends en Python e Java sobre PostgreSQL, ademais de xestión de produto e trato directo con clientes en Technica Engineering. Evoluciono plataformas existentes, resolvo problemas complexos en produción e uso ferramentas de IA para mellorar a calidade e a velocidade.",
     education: [
       {
         school: "Universidade de Vigo",
@@ -263,7 +264,7 @@ const gl = {
       {
         label: "Produto",
         items:
-          "Product ownership, priorización do backlog, aliñamento con stakeholders, Agile/Scrum",
+          "Product ownership, trato con clientes, priorización do backlog, aliñamento con stakeholders, Agile/Scrum",
       },
     ],
     languages: "Español (nativo), galego (nativo), inglés (nivel profesional)",

@@ -15,8 +15,8 @@ export const JOBS = [
     id: "technica",
     companyName: "Technica Engineering Spain",
     companyUrl: "https://www.technica-engineering.de/",
-    // testing platform, backlog, MCP, database latency, deployments
-    cvDetails: [0, 3, 4, 6, 7],
+    // clients and backlog, testing platform, MCP, database latency, deployments
+    cvDetails: [0, 1, 4, 6, 7],
     technologies: [
       "Product Ownership",
       "Scrum",
