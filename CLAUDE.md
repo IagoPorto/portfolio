@@ -40,7 +40,8 @@ portfolio/
 - `npm run card`: re-render the social card after changing the hero copy or the duck
 - `npm run preview`: serve `dist/` at http://localhost:4173/
 - `npm test`: Vitest (jsdom)
-- `npm run lint:check` / `npm run format:check`: ESLint 9 and Prettier
+- `npm run lint:check` / `npm run format:check`: oxlint and oxfmt
+  (`.oxlintrc.json`, `.oxfmtrc.json`)
 
 Before committing, run `npm test`, `npm run lint:check` and `npm run format:check`.
 CI (`.github/workflows/main.yml`) runs the same checks on every PR and push to
@@ -99,8 +100,10 @@ to the `gh-pages` branch, which GitHub Pages serves.
   at prerender time only when `CF_BEACON_TOKEN` is set: in CI it comes from
   the `CF_BEACON_TOKEN` repository *variable* (it is public by design, so not
   a secret). Local builds and forks build without it.
-- ESLint enforces `no-magic-numbers` (warn): use named constants.
-- ESLint stays on v9 until `eslint-plugin-react` supports v10.
+- oxlint enforces `no-magic-numbers` (warn): use named constants. Silence a
+  rule with `oxlint-disable`, and say why.
+- oxlint has no `prop-types` rule: declare `propTypes` by hand when a
+  component takes props.
 
 ## Quality bar
 

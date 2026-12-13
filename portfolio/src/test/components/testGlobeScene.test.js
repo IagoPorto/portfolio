@@ -1,5 +1,5 @@
 // src/test/components/testGlobeScene.test.js
-/* eslint-disable no-magic-numbers -- literal geometry fixtures */
+/* oxlint-disable no-magic-numbers -- literal geometry fixtures */
 import { describe, it, expect } from "vitest";
 import {
   dragAngle,

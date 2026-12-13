@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- SSR entry, never hot-reloaded */
+/* oxlint-disable react/only-export-components -- SSR entry, never hot-reloaded */
 import { StrictMode } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import App from "./App.jsx";

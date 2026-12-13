@@ -6,7 +6,7 @@
 // axis (meridians); every contour becomes a thin closed tube.
 //
 // Usage: node scripts/make-duck.js [output.bin]
-/* eslint-disable no-magic-numbers -- shape parameters are the content here */
+/* oxlint-disable no-magic-numbers -- shape parameters are the content here */
 import { CatmullRomCurve3, SphereGeometry, TubeGeometry, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { writeMeshBin } from "./mesh-bin.js";

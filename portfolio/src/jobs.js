@@ -1,4 +1,4 @@
-/* eslint-disable no-magic-numbers -- cvDetails are indexes into each job's details */
+/* oxlint-disable no-magic-numbers -- cvDetails are indexes into each job's details */
 // Shared by the Experience section and the CV page (src/cv/Cv.jsx).
 // Language-independent data; position, dates and details come from the
 // dictionaries in src/i18n/, keyed by id. `cvDetails` picks, by index into
