@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { ProjectsSection } from "../../components/ProjectsSection";
 
 const CASE_STUDY_COUNT = 4;
-const SIDE_PROJECT_COUNT = 2;
+const SIDE_PROJECT_COUNT = 3;
 
 describe("ProjectsSection", () => {
   it("renders the section with case studies first, then side projects", () => {
@@ -53,6 +53,24 @@ describe("ProjectsSection", () => {
     expect(
       screen.getByRole("link", { name: "Firefly Drone source code on GitHub" }),
     ).toHaveAttribute("href", "https://github.com/IagoPorto/Dron-Firefly");
+  });
+
+  it("links Git Wrapped to the live site and its code, with a screenshot", () => {
+    render(<ProjectsSection />);
+
+    expect(screen.getByRole("link", { name: "Git Wrapped" })).toHaveAttribute(
+      "href",
+      "https://wrapped.iagoporto.com/",
+    );
+    expect(
+      screen.getByRole("link", { name: "Try it: Git Wrapped" }),
+    ).toHaveAttribute("href", "https://wrapped.iagoporto.com/");
+    expect(
+      screen.getByRole("link", { name: "Git Wrapped source code on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/IagoPorto/git-wrapped-3d");
+    expect(
+      screen.getByRole("img", { name: /^Git Wrapped home page/ }),
+    ).toHaveAttribute("src", "/projects/git-wrapped.webp");
   });
 
   it("does not show a 'Coming soon' placeholder", () => {

@@ -202,7 +202,17 @@ const es = {
     },
     sideProjectsTitle: "Proyectos personales",
     sourceCode: (name) => `Código fuente de ${name} en GitHub`,
+    sourceLink: "Código fuente",
+    tryLink: "Pruébalo",
+    tryProject: (name) => `Pruébalo: ${name}`,
     sideProjects: {
+      gitWrapped: {
+        label: "Proyecto personal",
+        description:
+          "Escribe un usuario de GitHub y ve su año de contribuciones públicas como una carta estelar y un globo 3D que puedes girar. Cada día es una estrella.",
+        imageAlt:
+          "Portada de Git Wrapped: el título «Your year in code, charted like the night sky» junto a una carta estelar redonda",
+      },
       autoguard: {
         label: "Proyecto universitario",
         description:
