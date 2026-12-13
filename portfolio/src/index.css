@@ -139,17 +139,24 @@ h3 {
 }
 
 /* Content stays visible without JS (crawlers, agents, no-JS users); the
-   `js` class is set on <html> by an inline script in index.html. */
+   `js` class is set on <html> by an inline script in index.html.
+   The children slide, not the section: the menu scrolls to the section, and
+   a shifted one would end up with its title under the top bar. */
 .js .reveal {
   opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.js .reveal > * {
   transform: translateY(24px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+  transition: transform 0.7s ease;
 }
 
 .js .reveal.visible {
   opacity: 1;
+}
+
+.js .reveal.visible > * {
   transform: none;
 }
 
@@ -162,7 +169,8 @@ h3 {
     animation: none;
   }
 
-  .js .reveal {
+  .js .reveal,
+  .js .reveal > * {
     opacity: 1;
     transform: none;
     transition: none;
