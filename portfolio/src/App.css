@@ -127,7 +127,7 @@
 
 section {
   margin-bottom: clamp(3rem, 10vh, 8rem);
-  scroll-margin-top: var(--topbar-height);
+  scroll-margin-top: calc(var(--topbar-height) + clamp(0.75rem, 3vh, 2rem));
 }
 
 .right-section > section:last-of-type {
@@ -145,6 +145,7 @@ section {
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
+  text-wrap: balance;
   color: var(--accent);
 }
 
