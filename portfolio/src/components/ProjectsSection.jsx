@@ -23,7 +23,17 @@ const CASE_STUDIES = [
   { id: "plateOcr", technologies: ["C++", "OCR", "Java", "Spring"] },
 ];
 
+// `url` is where the name links to: the live site if there is one (then
+// `sourceUrl` links to the code), the repository otherwise.
 const SIDE_PROJECTS = [
+  {
+    id: "gitWrapped",
+    name: "Git Wrapped",
+    url: "https://wrapped.iagoporto.com/",
+    sourceUrl: "https://github.com/IagoPorto/git-wrapped-3d",
+    image: { src: "/projects/git-wrapped.webp", width: 1400, height: 875 },
+    technologies: ["Astro", "TypeScript", "Three.js", "Cloudflare Workers"],
+  },
   {
     id: "autoguard",
     name: "AutoGuard",
@@ -58,26 +68,60 @@ export function ProjectsSection() {
 
       <h3 className="projects-subtitle">{p.sideProjectsTitle}</h3>
       <ul className="side-projects">
-        {SIDE_PROJECTS.map(({ id, name, url, technologies }) => {
-          const project = p.sideProjects[id];
-          return (
-            <li key={id} className="side-project">
-              <h4>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={p.sourceCode(name)}
-                >
-                  {name}
-                </a>
-              </h4>
-              <span className="side-project-label">{project.label}</span>
-              <p>{project.description}</p>
-              <p className="side-project-stack">{technologies.join(" · ")}</p>
-            </li>
-          );
-        })}
+        {SIDE_PROJECTS.map(
+          ({ id, name, url, sourceUrl, image, technologies }) => {
+            const project = p.sideProjects[id];
+            return (
+              <li key={id} className="side-project">
+                <h4>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={sourceUrl ? undefined : p.sourceCode(name)}
+                  >
+                    {name}
+                  </a>
+                </h4>
+                <span className="side-project-label">{project.label}</span>
+                <p>{project.description}</p>
+                <p className="side-project-stack">{technologies.join(" · ")}</p>
+                {sourceUrl && (
+                  <p className="side-project-links">
+                    <a
+                      className="side-project-try"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={p.tryProject(name)}
+                    >
+                      {p.tryLink} <span aria-hidden="true">→</span>
+                    </a>
+                    <a
+                      href={sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={p.sourceCode(name)}
+                    >
+                      {p.sourceLink}
+                    </a>
+                  </p>
+                )}
+                {image && (
+                  <img
+                    className="side-project-image"
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </li>
+            );
+          },
+        )}
       </ul>
     </section>
   );
