@@ -1,4 +1,4 @@
-/* eslint-disable no-magic-numbers -- literal angles */
+/* oxlint-disable no-magic-numbers -- literal angles */
 // src/test/components/testGlobe3D.test.jsx
 import { render, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, vi, expect, beforeEach } from "vitest";

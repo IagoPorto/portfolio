@@ -69,9 +69,9 @@ The following commands are available:
 | npm run build	| Production build with prerendered HTML in `dist/`|
 | npm run preview	| Serve the production build locally|
 | npm test	| Run the test suite|
-| npm run format:check	| Check code formatting with Prettier|
+| npm run format:check	| Check code formatting with oxfmt|
 | npm run format:fix	| Automatically fix code formatting|
-| npm run lint:check	| Check code for linting errors|
+| npm run lint:check	| Check code for linting errors with oxlint|
 | npm run lint:fix	| Automatically fix linting issues|
 | npm run test:coverage	| Run tests and display code coverage report|
 

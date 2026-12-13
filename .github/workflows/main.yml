@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Prettier (check only)
+      - name: Run oxfmt (check only)
         run: npm run format:check
 
   lint:
@@ -54,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run ESLint (check only)
+      - name: Run oxlint (check only)
         run: npm run lint:check
 
   test:
