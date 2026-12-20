@@ -41,6 +41,7 @@ Work done for employers, described without confidential details.
 
 ## Side projects
 
+- [Anaquel](https://anaquel.iagoporto.com/) (personal project, [source](https://github.com/IagoPorto/anaquel)): self-hosted ebook library that shows epubs on a bookcase with invented spines and covers; downloads, converts with calibre and sends to Kindle. Astro, TypeScript, Docker.
 - [Git Wrapped](https://wrapped.iagoporto.com/) (personal project, [source](https://github.com/IagoPorto/git-wrapped-3d)): turns any GitHub user's year of public contributions into a star chart and an interactive 3D globe. Astro, TypeScript, Three.js, Cloudflare Workers.
 - [AutoGuard](https://github.com/IagoPorto/autoguard) (university project): real-time Android app that detects driver drowsiness and distraction with MediaPipe Face Mesh.
 - [Firefly Drone](https://github.com/IagoPorto/Dron-Firefly) (university project): drone flight controller on Raspberry Pi + Navio with C++ PID loops, Kalman filtering and Zenoh telemetry.
