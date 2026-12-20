@@ -206,6 +206,13 @@ const es = {
     tryLink: "Pruébalo",
     tryProject: (name) => `Pruébalo: ${name}`,
     sideProjects: {
+      anaquel: {
+        label: "Proyecto personal",
+        description:
+          "Tus epubs en una estantería de verdad: una biblioteca de ebooks autoalojada en la que cada libro recibe un lomo y una portada inventados. Ábrelo para descargarlo, convertirlo con calibre o enviarlo a tu Kindle.",
+        imageAlt:
+          "Anaquel con Moby-Dick abierto delante de una estantería verde: los datos en la página izquierda; descargar, enviar al Kindle y otros formatos en la derecha",
+      },
       gitWrapped: {
         label: "Proyecto personal",
         description:

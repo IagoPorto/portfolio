@@ -207,6 +207,13 @@ const en = {
     tryLink: "Try it",
     tryProject: (name) => `Try it: ${name}`,
     sideProjects: {
+      anaquel: {
+        label: "Side project",
+        description:
+          "Your epubs on a real bookcase: a self-hosted ebook library where every book gets an invented spine and cover. Open one to download it, convert it with calibre or send it to your Kindle.",
+        imageAlt:
+          "Anaquel with Moby-Dick open in front of a green bookcase: the details on the left page; download, send to Kindle and other formats on the right",
+      },
       gitWrapped: {
         label: "Side project",
         description:
