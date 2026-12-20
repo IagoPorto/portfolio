@@ -56,3 +56,13 @@ export function cvHeadTags(lang) {
     ...alternates,
   ].join("\n    ");
 }
+
+/** <head> of the 404 page: English until NOT_FOUND_SCRIPT picks the language. */
+export function notFoundHeadTags(script) {
+  const { notFound } = DICTIONARIES[DEFAULT_LANG];
+  return [
+    `<title>${escape(notFound.title)}</title>`,
+    `<meta name="robots" content="noindex" />`,
+    `<script>${script}</script>`,
+  ].join("\n    ");
+}

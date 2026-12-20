@@ -232,6 +232,15 @@ const es = {
       },
     },
   },
+  notFound: {
+    title: "Página no encontrada · Iago Porto",
+    code: "error 404: no encontrada",
+    heading: "Esta página no existe",
+    text: "Ni el patito de goma ha sido capaz de encontrarla. Puede que el enlace esté roto o que la página se haya movido; el resto de la web sigue donde la dejaste.",
+    home: "Volver a la página principal",
+    projects: "Ver mis proyectos",
+    contact: "Escríbeme",
+  },
   cv: {
     title: "Iago Porto · CV",
     description:

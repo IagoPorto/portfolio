@@ -1,8 +1,15 @@
 // Dev-server plugin: `npm run dev` has no prerender step, so without this
 // /cv/ and its PDF would fall through to the single-page app. It renders the
-// CV pages on each request and prints the PDF on demand with Playwright.
+// CV pages on each request and prints the PDF on demand with Playwright. It
+// also serves /404.html, which only the build writes otherwise.
 import { readFile } from "node:fs/promises";
-import { cvDocument, fontsUrlFrom, printCv, readCvCss } from "./cv-page.js";
+import {
+  cvDocument,
+  fontsUrlFrom,
+  printCv,
+  readCvCss,
+  readNotFoundCss,
+} from "./cv-page.js";
 
 const ENTRY = "/src/entry-server.jsx";
 const SERVER_ERROR = 500;
@@ -52,7 +59,20 @@ export function cvDevServer() {
                   (code) => pathname === `${cvPath(code)}${CV_PDF}`,
                 );
 
-          if (lang) {
+          if (pathname === "/404.html") {
+            const { renderNotFound, notFoundHeadTags, NOT_FOUND_SCRIPT } =
+              await server.ssrLoadModule(ENTRY);
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(
+              cvDocument({
+                lang: DEFAULT_LANG,
+                head: notFoundHeadTags(NOT_FOUND_SCRIPT),
+                body: renderNotFound(),
+                css: await readNotFoundCss(),
+                fontsUrl: fontsUrlFrom(await readFile(indexPath, "utf8")),
+              }),
+            );
+          } else if (lang) {
             res.setHeader("Content-Type", "text/html; charset=utf-8");
             res.end(await renderPage(lang));
           } else if (pdfLang) {

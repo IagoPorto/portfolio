@@ -2,11 +2,17 @@
 // full content without running JavaScript: dist/index.html (English),
 // dist/es/index.html and dist/gl/index.html. It also writes each language's
 // CV page (dist/cv/, dist/es/cv/, dist/gl/cv/): static HTML with the CSS of
-// src/cv/cv.css inlined, which scripts/cv-pdf.js then prints to PDF.
+// src/cv/cv.css inlined, which scripts/cv-pdf.js then prints to PDF, and
+// dist/404.html, which GitHub Pages serves for every missing path.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { analyticsTag } from "./analytics.js";
-import { cvDocument, fontsUrlFrom, readCvCss } from "./cv-page.js";
+import {
+  cvDocument,
+  fontsUrlFrom,
+  readCvCss,
+  readNotFoundCss,
+} from "./cv-page.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const distDir = `${root}dist`;
@@ -25,6 +31,9 @@ const {
   cvPath,
   LANGUAGES,
   DEFAULT_LANG,
+  renderNotFound,
+  notFoundHeadTags,
+  NOT_FOUND_SCRIPT,
 } = await import(`${ssrDir}/entry-server.js`);
 const template = await readFile(`${distDir}/index.html`, "utf8");
 
@@ -67,6 +76,19 @@ for (const lang of LANGUAGES) {
   await writeFile(`${dir}index.html`, html);
   process.stdout.write(`Prerendered ${dir.slice(root.length)}index.html\n`);
 }
+
+await writeFile(
+  `${distDir}/404.html`,
+  cvDocument({
+    lang: DEFAULT_LANG,
+    head: notFoundHeadTags(NOT_FOUND_SCRIPT),
+    body: renderNotFound(),
+    css: await readNotFoundCss(),
+    fontsUrl,
+    analytics,
+  }),
+);
+process.stdout.write("Prerendered dist/404.html\n");
 
 await rm(ssrDir, { recursive: true, force: true });
 process.stdout.write(
