@@ -27,6 +27,14 @@ const CASE_STUDIES = [
 // `sourceUrl` links to the code), the repository otherwise.
 const SIDE_PROJECTS = [
   {
+    id: "anaquel",
+    name: "Anaquel",
+    url: "https://anaquel.iagoporto.com/",
+    sourceUrl: "https://github.com/IagoPorto/anaquel",
+    image: { src: "/projects/anaquel.webp", width: 1400, height: 875 },
+    technologies: ["Astro", "TypeScript", "Docker", "calibre"],
+  },
+  {
     id: "gitWrapped",
     name: "Git Wrapped",
     url: "https://wrapped.iagoporto.com/",

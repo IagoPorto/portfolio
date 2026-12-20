@@ -206,6 +206,13 @@ const gl = {
     tryLink: "Próbao",
     tryProject: (name) => `Próbao: ${name}`,
     sideProjects: {
+      anaquel: {
+        label: "Proxecto persoal",
+        description:
+          "Os teus epubs nun andel de verdade: unha biblioteca de ebooks autoaloxada na que cada libro recibe un lombo e unha portada inventados. Ábreo para descargalo, convertelo con calibre ou envialo ao teu Kindle.",
+        imageAlt:
+          "Anaquel con Moby-Dick aberto diante dun andel verde: os datos na páxina esquerda; descargar, enviar ao Kindle e outros formatos na dereita",
+      },
       gitWrapped: {
         label: "Proxecto persoal",
         description:
