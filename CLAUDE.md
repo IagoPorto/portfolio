@@ -17,9 +17,10 @@ portfolio/
   src/components/          one component per file, CSS next to it
   src/components/globeScene.js  three.js scene, dynamically imported by Globe3D
   src/cv/                  the CV page (Cv.jsx, cv.css), built from the same dictionaries
+  src/notFound/            the 404 page: every language in one file, picked from the path
   src/jobs.js              job list shared by the Experience section and the CV
   src/test/components/     Vitest + Testing Library tests (test<Name>.test.jsx)
-  scripts/prerender.js     writes dist/index.html (en), dist/es/, dist/gl/ and each one's cv/
+  scripts/prerender.js     writes dist/index.html (en), dist/es/, dist/gl/, each one's cv/ and 404.html
   scripts/cv-pdf.js        prints each cv/ page to cv/Iago-Porto-CV.pdf (+ dist/resume.pdf)
   scripts/cv-page.js       CV document + PDF printing, shared by the build and the dev server
   scripts/vite-cv-dev.js   dev-server plugin: serves /cv/ pages and prints their PDFs on request

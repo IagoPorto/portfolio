@@ -233,6 +233,15 @@ const en = {
       },
     },
   },
+  notFound: {
+    title: "Page not found · Iago Porto",
+    code: "error 404: not found",
+    heading: "This page doesn't exist",
+    text: "Not even the rubber duck could find it. The link may be broken, or the page may have moved; the rest of the site is where you left it.",
+    home: "Back to the home page",
+    projects: "See my projects",
+    contact: "Write to me",
+  },
   cv: {
     title: "Iago Porto · CV",
     description:

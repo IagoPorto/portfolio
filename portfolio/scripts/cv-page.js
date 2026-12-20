@@ -15,8 +15,13 @@ export function fontsUrlFrom(indexHtml) {
 }
 
 export const readCvCss = () => readFile(`${root}src/cv/cv.css`, "utf8");
+export const readNotFoundCss = () =>
+  readFile(`${root}src/notFound/notFound.css`, "utf8");
 
-/** A complete CV page: `head` and `body` come from the SSR entry. */
+/**
+ * A complete static page (the CV, the 404): `head` and `body` come from the
+ * SSR entry.
+ */
 export function cvDocument({
   lang,
   head,
