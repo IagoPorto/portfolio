@@ -2,12 +2,197 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>404 - Iago Porto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found · Iago Porto</title>
     <meta name="robots" content="noindex" />
-    <script>
-      window.location.replace('/');
-    </script>
+    <script>(function () {
+  var langs = ["en","es","gl"];
+  var first = location.pathname.split("/")[1];
+  var lang = langs.indexOf(first) >= 0 ? first : "en";
+  document.documentElement.lang = lang;
+  document.addEventListener("DOMContentLoaded", function () {
+    var section = document.querySelector('.not-found[lang="' + lang + '"]');
+    if (section) document.title = section.getAttribute("data-title");
+    document.querySelectorAll(".nf-path").forEach(function (el) {
+      var path = location.pathname;
+      try {
+        path = decodeURI(path);
+      } catch (error) {}
+      el.textContent = path;
+    });
+  });
+})();</script>
+    <meta name="theme-color" content="#101112" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" />
+    <style>
+/* The 404 page: static, inlined into dist/404.html by scripts/prerender.js. */
+:root {
+  --bg: #101112;
+  --surface: #17191c;
+  --text: #f5efee;
+  --muted: rgba(245, 239, 238, 0.68);
+  --accent: #f8cdc6;
+  --border: rgba(245, 239, 238, 0.14);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* CRT scanlines over the whole page, like the duck's screen. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.18) 2px 3px
+  );
+  pointer-events: none;
+}
+
+.not-found-page {
+  display: grid;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  place-items: center;
+}
+
+/* Only the visitor's language shows; <html lang> is English without JS. */
+.not-found {
+  display: none;
+  width: 100%;
+  max-width: 36rem;
+}
+
+html[lang="en"] .not-found[lang="en"],
+html[lang="es"] .not-found[lang="es"],
+html[lang="gl"] .not-found[lang="gl"] {
+  display: block;
+}
+
+.nf-terminal {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.nf-prompt,
+.nf-error {
+  color: var(--accent);
+}
+
+.nf-error {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nf-cursor {
+  margin-left: 0.2em;
+  color: var(--accent);
+  animation: nf-blink 1s steps(1) infinite;
+}
+
+@keyframes nf-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.nf-text {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nf-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.25em;
+}
+
+.nf-links a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.nf-links .nf-primary {
+  padding: 0.55rem 1.3rem;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nf-links .nf-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-cursor {
+    animation: none;
+  }
+}
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main class="not-found-page"><section lang="en" class="not-found" data-title="Page not found · Iago Porto"><p class="nf-terminal" aria-hidden="true"><span class="nf-prompt">&gt; GET </span><span class="nf-path"></span><br/><span class="nf-error">error 404: not found</span><span class="nf-cursor">_</span></p><h1>This page doesn&#x27;t exist</h1><p class="nf-text">Not even the rubber duck could find it. The link may be broken, or the page may have moved; the rest of the site is where you left it.</p><ul class="nf-links"><li><a class="nf-primary" href="/">Back to the home page</a></li><li><a href="/#projects">See my projects</a></li><li><a href="mailto:hola@iagoporto.com">Write to me</a></li></ul></section><section lang="es" class="not-found" data-title="Página no encontrada · Iago Porto"><p class="nf-terminal" aria-hidden="true"><span class="nf-prompt">&gt; GET </span><span class="nf-path"></span><br/><span class="nf-error">error 404: no encontrada</span><span class="nf-cursor">_</span></p><h1>Esta página no existe</h1><p class="nf-text">Ni el patito de goma ha sido capaz de encontrarla. Puede que el enlace esté roto o que la página se haya movido; el resto de la web sigue donde la dejaste.</p><ul class="nf-links"><li><a class="nf-primary" href="/es/">Volver a la página principal</a></li><li><a href="/es/#projects">Ver mis proyectos</a></li><li><a href="mailto:hola@iagoporto.com">Escríbeme</a></li></ul></section><section lang="gl" class="not-found" data-title="Páxina non atopada · Iago Porto"><p class="nf-terminal" aria-hidden="true"><span class="nf-prompt">&gt; GET </span><span class="nf-path"></span><br/><span class="nf-error">erro 404: non atopada</span><span class="nf-cursor">_</span></p><h1>Esta páxina non existe</h1><p class="nf-text">Nin o pato de goma foi quen de atopala. Pode que a ligazón estea rota ou que a páxina se movese; o resto da web segue onde a deixaches.</p><ul class="nf-links"><li><a class="nf-primary" href="/gl/">Volver á páxina principal</a></li><li><a href="/gl/#projects">Ver os meus proxectos</a></li><li><a href="mailto:hola@iagoporto.com">Escríbeme</a></li></ul></section></main>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0ed50c22f5454ce3980a2aeebc5720bb"}'></script></body>
 </html>
