@@ -23,13 +23,20 @@ const CASE_STUDIES = [
   { id: "plateOcr", technologies: ["C++", "OCR", "Java", "Spring"] },
 ];
 
-// `url` is where the name links to: the live site if there is one (then
-// `sourceUrl` links to the code), the repository otherwise.
+// `liveUrl` is the live site and `sourceUrl` the public repository; a project
+// has at least one. The name links to the live site when there is one.
 const SIDE_PROJECTS = [
+  {
+    id: "oneTwoEight",
+    name: "128",
+    liveUrl: "https://128.iagoporto.com/",
+    image: { src: "/projects/128.webp", width: 1200, height: 630 },
+    technologies: ["React", "TypeScript", "Vite", "Cloudflare"],
+  },
   {
     id: "anaquel",
     name: "Anaquel",
-    url: "https://anaquel.iagoporto.com/",
+    liveUrl: "https://anaquel.iagoporto.com/",
     sourceUrl: "https://github.com/IagoPorto/anaquel",
     image: { src: "/projects/anaquel.webp", width: 1400, height: 875 },
     technologies: ["Astro", "TypeScript", "Docker", "calibre"],
@@ -37,7 +44,7 @@ const SIDE_PROJECTS = [
   {
     id: "gitWrapped",
     name: "Git Wrapped",
-    url: "https://wrapped.iagoporto.com/",
+    liveUrl: "https://wrapped.iagoporto.com/",
     sourceUrl: "https://github.com/IagoPorto/git-wrapped-3d",
     image: { src: "/projects/git-wrapped.webp", width: 1400, height: 875 },
     technologies: ["Astro", "TypeScript", "Three.js", "Cloudflare Workers"],
@@ -45,13 +52,13 @@ const SIDE_PROJECTS = [
   {
     id: "autoguard",
     name: "AutoGuard",
-    url: "https://github.com/IagoPorto/autoguard",
+    sourceUrl: "https://github.com/IagoPorto/autoguard",
     technologies: ["Android", "Java", "MediaPipe"],
   },
   {
     id: "firefly",
     name: "Firefly Drone",
-    url: "https://github.com/IagoPorto/Dron-Firefly",
+    sourceUrl: "https://github.com/IagoPorto/Dron-Firefly",
     technologies: ["C++", "Raspberry Pi", "Zenoh"],
   },
 ];
@@ -77,16 +84,16 @@ export function ProjectsSection() {
       <h3 className="projects-subtitle">{p.sideProjectsTitle}</h3>
       <ul className="side-projects">
         {SIDE_PROJECTS.map(
-          ({ id, name, url, sourceUrl, image, technologies }) => {
+          ({ id, name, liveUrl, sourceUrl, image, technologies }) => {
             const project = p.sideProjects[id];
             return (
               <li key={id} className="side-project">
                 <h4>
                   <a
-                    href={url}
+                    href={liveUrl ?? sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={sourceUrl ? undefined : p.sourceCode(name)}
+                    aria-label={liveUrl ? undefined : p.sourceCode(name)}
                   >
                     {name}
                   </a>
@@ -94,25 +101,27 @@ export function ProjectsSection() {
                 <span className="side-project-label">{project.label}</span>
                 <p>{project.description}</p>
                 <p className="side-project-stack">{technologies.join(" · ")}</p>
-                {sourceUrl && (
+                {liveUrl && (
                   <p className="side-project-links">
                     <a
                       className="side-project-try"
-                      href={url}
+                      href={liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={p.tryProject(name)}
                     >
                       {p.tryLink} <span aria-hidden="true">→</span>
                     </a>
-                    <a
-                      href={sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={p.sourceCode(name)}
-                    >
-                      {p.sourceLink}
-                    </a>
+                    {sourceUrl && (
+                      <a
+                        href={sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={p.sourceCode(name)}
+                      >
+                        {p.sourceLink}
+                      </a>
+                    )}
                   </p>
                 )}
                 {image && (
