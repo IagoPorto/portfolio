@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { ProjectsSection } from "../../components/ProjectsSection";
 
 const CASE_STUDY_COUNT = 4;
-const SIDE_PROJECT_COUNT = 4;
+const SIDE_PROJECT_COUNT = 5;
 
 describe("ProjectsSection", () => {
   it("renders the section with case studies first, then side projects", () => {
@@ -85,6 +85,26 @@ describe("ProjectsSection", () => {
     expect(
       screen.getByRole("img", { name: /^Anaquel with Moby-Dick open/ }),
     ).toHaveAttribute("src", "/projects/anaquel.webp");
+  });
+
+  it("links 128 to the live site only: its code is not public", () => {
+    render(<ProjectsSection />);
+
+    expect(screen.getByRole("link", { name: "128" })).toHaveAttribute(
+      "href",
+      "https://128.iagoporto.com/",
+    );
+    expect(screen.getByRole("link", { name: "Try it: 128" })).toHaveAttribute(
+      "href",
+      "https://128.iagoporto.com/",
+    );
+    expect(
+      screen.queryByRole("link", { name: "128 source code on GitHub" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^The 128 logo/ })).toHaveAttribute(
+      "src",
+      "/projects/128.webp",
+    );
   });
 
   it("does not show a 'Coming soon' placeholder", () => {

@@ -206,6 +206,13 @@ const es = {
     tryLink: "Pruébalo",
     tryProject: (name) => `Pruébalo: ${name}`,
     sideProjects: {
+      oneTwoEight: {
+        label: "Proyecto personal",
+        description:
+          "Una pregunta tech al día, la misma para todo el mundo. Escribes la respuesta: tienes 8 intentos, y cada fallo te quita la mitad de los 128 puntos, pero te da una pista.",
+        imageAlt:
+          "El logo de 128 sobre un registro de 8 bits con el bit de 128 encendido y el texto «One tech question a day»",
+      },
       anaquel: {
         label: "Proyecto personal",
         description:
